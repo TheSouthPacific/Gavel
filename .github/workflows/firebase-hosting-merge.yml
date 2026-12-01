@@ -11,10 +11,12 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: tsc -b && vite build
+      - run: npm ci && npx tsc -b && npx vite build
+        working-directory: gavel
       - uses: FirebaseExtended/action-hosting-deploy@v0
         with:
           repoToken: ${{ secrets.GITHUB_TOKEN }}
           firebaseServiceAccount: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_GAVEL_TSP }}
           channelId: live
           projectId: gavel-tsp
+          entryPoint: gavel
