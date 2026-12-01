@@ -1,7 +1,16 @@
 @import "tailwindcss";
 
 :root {
+  /* Text and font setup */
+  --font-family: "Inter", sans-serif;
+  --font-colour: black;
+  --h1-size: 36px;
+  --h2-size: 28px;
+  --h3-size: 20px;
+  --p-size: 14px;
 
-
-
+  /* Colour(s) setup */
+  --primary-colour: #109AED;
+  --secondary-colour: #FF9900;
+  --tertiary-colour: #FFFFFF;
 }
