@@ -10,7 +10,7 @@ export default defineConfig({
     react(),
     VitePWA({
       registerType: 'autoUpdate',
-      includeAssets: ['favicon.ico'],
+      includeAssets: ['icons/favicon.ico', 'icons/icon-152x152.png', 'icons/icon-180x180.png', 'icons/icon-192x192.png', 'icons/icon-512x512.png'],
       manifest: {
         name: 'Gavel',
         short_name: 'Gavel',
@@ -52,6 +52,12 @@ export default defineConfig({
             src: '/icons/icon-152x152.png',
             sizes: '152x152',
             type: 'image/png',
+          },
+          {
+            src: '/icons/icon-180x180.png',
+            sizes: '180x180',
+            type: 'image/png',
+            purpose: 'any maskable',
           },
           {
             src: '/icons/icon-192x192.png',
