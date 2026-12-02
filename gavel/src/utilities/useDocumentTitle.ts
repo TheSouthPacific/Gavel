@@ -5,7 +5,7 @@ interface RouteHandle {
   title?: string;
 }
 
-export function useDocumentTitle(defaultTitle = 'Cable') {
+export function useDocumentTitle(defaultTitle = 'Gavel') {
   const matches = useMatches();
 
   useEffect(() => {
@@ -17,7 +17,7 @@ export function useDocumentTitle(defaultTitle = 'Cable') {
     const handle = currentMatch?.handle as RouteHandle | undefined;
 
     if (handle?.title) {
-      document.title = `${handle.title} | Cable`;
+      document.title = `${handle.title} | Gavel`;
     } else {
       document.title = defaultTitle;
     }

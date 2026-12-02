@@ -44,6 +44,6 @@ export const router = createBrowserRouter([
   // Catch-all fallback
   {
     path: "*",
-    element: <Navigate to="/chats" replace />,
+    element: <Navigate to="/dashboard" replace />,
   },
 ]);
