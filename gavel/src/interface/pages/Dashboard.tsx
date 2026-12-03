@@ -1,5 +1,5 @@
-import { Footer } from '@/interface/layout/Footer';
-import { Header } from '@/interface/layout/Header';
+import { Footer } from '@/interface/layout/app/Footer';
+import { Header } from '@/interface/layout/app/Header';
 
 export function Dashboard() {
   return (
@@ -9,7 +9,7 @@ export function Dashboard() {
       <div className="h-full w-full flex-1 border-r border-border-subtle min-h-0">
       </div>
 
-      <Footer text="© 2026 The South Pacific. All rights reserved." />
+      <Footer />
     </div>
   );
 }

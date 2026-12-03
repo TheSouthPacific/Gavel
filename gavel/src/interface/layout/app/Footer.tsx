@@ -1,11 +1,7 @@
-interface FooterProps {
-  text: string;
-}
-
-export function Footer({ text }: FooterProps) {
+export function Footer() {
   return (
     <footer className="border-t border-border-subtle p-4 text-center text-xs text-text-main">
-      {text}
+      <p className="text-sm"></p>
     </footer>
   );
 }

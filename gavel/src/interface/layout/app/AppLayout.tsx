@@ -1,4 +1,4 @@
-import { Navbar } from '@/interface/layout/Navbar';
+import { Navbar } from '@/interface/layout/app/Navbar';
 import { AlphaBanner } from '@/interface/layout/AlphaBanner';
 import { useDocumentTitle } from '@/utilities/useDocumentTitle';
 import { Outlet } from 'react-router-dom';
@@ -7,7 +7,7 @@ export function AppLayout() {
   useDocumentTitle();
 
   return (
-    <div className="flex flex-col h-screen w-full overflow-hidden">
+    <div className="flex flex-col h-full w-full overflow-hidden">
       <AlphaBanner />
       <div className="flex flex-col flex-1 md:flex-row min-h-0 overflow-hidden">
         <Navbar />
