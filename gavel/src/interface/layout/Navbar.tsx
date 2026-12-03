@@ -48,9 +48,9 @@ export function Navbar({ onLogout, settingsPath = '/settings' }: NavbarProps) {
   });
 
   return (
-    <nav className="z-50 bg-surface fixed bottom-0 left-0 right-0 grid grid-cols-3 border-t border-border-subtle md:static md:flex md:flex-col md:h-full md:w-48 md:border-t-0 md:border-r md:gap-3 md:p-4">
+    <nav className="z-50 bg-surface fixed bottom-0 left-0 right-0 grid grid-cols-3 border-t border-border-subtle md:static md:flex md:flex-col md:h-full md:w-48 md:border-t-0 md:border-r">
       {/* Main navigation items */}
-      <div className="contents md:flex md:flex-1 md:flex-col md:gap-3 md:overflow-y-auto">
+      <div className="contents md:flex md:flex-1 md:flex-col md:gap-2 md:p-4 md:overflow-y-auto">
         {navigation.map((item) => {
           const Icon = item.icon;
           const isOpen = openMenu === item.title;
@@ -93,7 +93,7 @@ export function Navbar({ onLogout, settingsPath = '/settings' }: NavbarProps) {
         })}
       </div>
 
-      <div className="contents md:flex md:flex-col md:gap-1 md:mt-auto md:pt-3 md:border-t md:border-border-subtle">
+      <div className="contents md:flex md:flex-col md:mt-auto md:gap-2 md:p-4 md:border-t md:border-border-subtle">
         <NavLink to={settingsPath} className={({ isActive }) => `flex items-center gap-2 rounded-md p-2 text-sm transition-colors ${isActive ? 'bg-surface-hover font-semibold' : 'hover:bg-surface-hover'}`}>
           <Settings className="size-4 shrink-0" />
           <span className="truncate">Settings</span>
