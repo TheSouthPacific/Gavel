@@ -1,13 +1,9 @@
 @import "tailwindcss";
 
 :root {
-  /* Text and font setup */
+  /* Font setup */
   --font-family: "Inter", sans-serif;
   --font-colour: black;
-  --h1-size: 36px;
-  --h2-size: 28px;
-  --h3-size: 20px;
-  --p-size: 14px;
 
   /* Colour(s) setup */
   --primary-colour: #109AED;
@@ -23,5 +19,5 @@ html, body, #root {
   overflow: hidden;
   overscroll-behavior: none;
   touch-action: manipulation;
-  font-family: var(--font-sans);
+  font-family: var(--font-family);
 }
