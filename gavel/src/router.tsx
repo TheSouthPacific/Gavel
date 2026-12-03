@@ -1,49 +1,47 @@
 import { createBrowserRouter, Navigate } from 'react-router-dom';
 import { AppLayout } from '@/interface/layout/app/AppLayout';
 import { AuthLayout } from '@/interface/layout/login/AuthLayout';
+import { Login } from '@/interface/layout/login/Login';
 import { Dashboard } from '@/interface/pages/Dashboard';
-import { Login } from '@/features/auth/Login';
+import { PublicOnly, RequireAuth } from '@/features/auth/RouteGuards';
 
 export const router = createBrowserRouter([
-  // Public auth routes
   {
+    element: <AuthLayout />,
     children: [
       {
-        element: <AuthLayout />,
+        element: <PublicOnly />,
         children: [
           {
-            path: "/login",
+            path: '/login',
             element: <Login />,
-            handle: { title: "Login" },
+            handle: { title: 'Login' },
           },
         ],
       },
     ],
   },
-
-  // Protected routes
   {
+    element: <RequireAuth />,
     children: [
       {
         element: <AppLayout />,
         children: [
           {
-            path: "/",
+            path: '/',
             element: <Navigate to="/dashboard" replace />,
           },
           {
-            path: "/dashboard",
+            path: '/dashboard',
             element: <Dashboard />,
-            handle: { title: "Dashboard" },
+            handle: { title: 'Dashboard' },
           },
         ],
       },
     ],
   },
-
-  // Catch-all fallback
   {
-    path: "*",
+    path: '*',
     element: <Navigate to="/dashboard" replace />,
   },
 ]);
