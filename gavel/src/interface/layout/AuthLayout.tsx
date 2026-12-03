@@ -1,5 +1,5 @@
 import { Outlet } from 'react-router-dom';
-import { AlphaBanner } from '@/interface/pages/AlphaBanner';
+import { AlphaBanner } from '@/interface/layout/AlphaBanner';
 import { useDocumentTitle } from '@/utilities/useDocumentTitle';
 
 export function AuthLayout() {
