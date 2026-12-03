@@ -1,14 +1,14 @@
 @import "tailwindcss";
 
-:root {
+@theme {
   /* Font setup */
   --font-family: "Inter", sans-serif;
   --font-colour: black;
 
   /* Colour(s) setup */
-  --primary-colour: #109AED;
-  --secondary-colour: #FF9900;
-  --tertiary-colour: #FFFFFF;
+  --color-primary: #109AED;
+  --color-secondary: #FF9900;
+  --color-tertiary: #FFFFFF;
 }
 
 html, body, #root {
