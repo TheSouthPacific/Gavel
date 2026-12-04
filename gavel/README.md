@@ -1,5 +1,17 @@
 # React + TypeScript + Vite
 
+## Local development auth bypass
+
+To view protected UI routes without signing in, use `.env.development.local`:
+
+```env
+VITE_AUTH_BYPASS=true
+```
+
+This repository's local development file enables the bypass. Restart `npm run dev` after changing it. The bypass only works in Vite development mode, does not create a Firebase user, and does not grant access to Firestore. Production builds continue to require real Firebase authentication.
+
+Copy `.env.example` to `.env.development.local` if the local file is missing.
+
 This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
 
 Currently, two official plugins are available:

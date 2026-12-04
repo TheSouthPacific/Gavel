@@ -6,14 +6,14 @@ function AuthLoading() {
 }
 
 export function RequireAuth() {
-  const { user, loading } = useAuth();
+  const { isAuthenticated, loading } = useAuth();
   const location = useLocation();
 
   if (loading) {
     return <AuthLoading />;
   }
 
-  if (!user) {
+  if (!isAuthenticated) {
     const from = `${location.pathname}${location.search}${location.hash}`;
     return <Navigate to="/login" replace state={{ from }} />;
   }
@@ -22,14 +22,14 @@ export function RequireAuth() {
 }
 
 export function PublicOnly() {
-  const { user, loading } = useAuth();
+  const { isAuthenticated, loading } = useAuth();
   const location = useLocation();
 
   if (loading) {
     return <AuthLoading />;
   }
 
-  if (user) {
+  if (isAuthenticated) {
     const state = location.state as { from?: unknown } | null;
     const from = typeof state?.from === 'string' && state.from.startsWith('/') && !state.from.startsWith('//')
       ? state.from

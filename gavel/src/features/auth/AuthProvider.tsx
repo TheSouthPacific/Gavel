@@ -2,12 +2,18 @@ import { useEffect, useState, type ReactNode } from 'react';
 import { onAuthStateChanged, type User } from 'firebase/auth';
 import { auth } from '@/firebase';
 import { AuthContext } from '@/features/auth/authContext';
+import { devAuthBypass } from '@/features/auth/devAuthBypass';
 
 export function AuthProvider({ children }: { children: ReactNode }) {
   const [user, setUser] = useState<User | null>(null);
-  const [loading, setLoading] = useState(true);
+  const [loading, setLoading] = useState(!devAuthBypass);
+  const isAuthenticated = user !== null || devAuthBypass;
 
   useEffect(() => {
+    if (devAuthBypass) {
+      return;
+    }
+
     return onAuthStateChanged(
       auth,
       (authenticatedUser) => {
@@ -22,5 +28,9 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     );
   }, []);
 
-  return <AuthContext.Provider value={{ user, loading }}>{children}</AuthContext.Provider>;
+  return (
+    <AuthContext.Provider value={{ user, loading, isAuthenticated, devAuthBypass }}>
+      {children}
+    </AuthContext.Provider>
+  );
 }

@@ -3,11 +3,10 @@ import { Header } from '@/interface/layout/app/Header';
 
 export function Dashboard() {
   return (
-    <div className="flex flex-col h-full w-full overflow-hidden">
+    <div className="flex h-full min-h-0 w-full flex-col overflow-hidden">
       <Header title="Dashboard" />
 
-      <div className="h-full w-full flex-1 border-r border-border-subtle min-h-0">
-      </div>
+      <div className="min-h-0 flex-1 overflow-y-auto md:border-r md:border-border-subtle" />
 
       <Footer />
     </div>

@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { NavLink, useLocation } from 'react-router-dom';
-import { LayoutGrid, PencilRuler, FolderCheck, FolderSymlink, UserRoundGroup, Newspaper, MessagesCircle, Presentation, Vote, Table2, Pencil, PencilSparkles, PencilOff, ChevronRight, Settings, LogOut } from 'lucide-react';
+import { ChevronRight, FolderCheck, FolderSymlink, LayoutGrid, LogOut, MessagesCircle, Newspaper, Pencil, PencilOff, PencilRuler, PencilSparkles, Presentation, Settings, Table2, UserRoundGroup, Vote } from 'lucide-react';
 
 const navigation = [
   { title: 'Dashboard', icon: LayoutGrid, path: '/dashboard' },
@@ -19,7 +19,7 @@ const navigation = [
       { title: 'Delete Vote', path: '/votes/delete', icon: PencilOff },
     ],
   },
-  { title: 'Debates', icon: FolderSymlink, path: '/debates', children: [
+  { title: 'Debates', icon: FolderSymlink,path: '/debates', children: [
       { title: 'Spreadsheet', path: '/debates', icon: Table2 },
       { title: 'Add Debate', path: '/debates/add', icon: Pencil },
       { title: 'Edit Debate', path: '/debates/add', icon: PencilSparkles },
@@ -42,67 +42,85 @@ interface NavbarProps {
 
 export function Navbar({ onLogout, settingsPath = '/settings' }: NavbarProps) {
   const location = useLocation();
-  const [openMenu, setOpenMenu] = useState<string | null>(() => {
-    return (
-      navigation.find((item) => item.children && location.pathname.startsWith(item.path + '/'))?.title ?? null);
-  });
+  const [openMenu, setOpenMenu] = useState<string | null>(() =>
+    navigation.find((item) => item.children && location.pathname.startsWith(`${item.path}/`))?.title ?? null,
+  );
 
   return (
-    <nav className="z-50 bg-surface fixed bottom-0 left-0 right-0 grid grid-cols-3 border-t border-border-subtle md:static md:flex md:flex-col md:h-full md:w-48 md:border-t-0 md:border-r">
-      {/* Main navigation items */}
-      <div className="contents md:flex md:flex-1 md:flex-col md:gap-2 md:p-4 md:overflow-y-auto">
+    <nav aria-label="Main navigation" className="fixed inset-x-0 bottom-0 z-50 flex items-center border-t border-border-subtle bg-surface pb-[env(safe-area-inset-bottom)] md:static md:h-full md:w-48 md:flex-col md:items-stretch md:border-r md:border-t-0">
+      <div className="hide-scrollbar flex min-w-0 flex-1 items-center overflow-x-auto overscroll-x-contain px-2 py-1.5 md:flex md:flex-col md:items-stretch md:gap-2 md:overflow-x-hidden md:overflow-y-auto md:p-4">
         {navigation.map((item) => {
           const Icon = item.icon;
+          const hasChildren = Boolean(item.children);
           const isOpen = openMenu === item.title;
-          const hasChildren = !!item.children;
+          const submenuId = `submenu-${item.title.toLowerCase()}`;
 
           return (
-            <div key={item.title} className="flex flex-col w-full">
-              <div className="flex items-center justify-between w-full">
-                <NavLink to={item.path} end={!hasChildren} className={({ isActive }) => `flex flex-1 min-w-0 items-center gap-2 rounded-md p-2 text-sm transition-colors ${isActive ? 'bg-surface-hover font-semibold' : 'hover:bg-surface-hover'}`}>
-                  <Icon className="size-4 shrink-0" />
-                  <span className="truncate">{item.title}</span>
+            <div key={item.title} className="relative flex shrink-0 items-center md:w-full md:flex-col md:items-stretch">
+              <div className="flex shrink-0 items-center md:w-full">
+                <NavLink to={item.path} end={!hasChildren} onClick={() => setOpenMenu(null)} className={({ isActive }) => `flex min-w-18 flex-col items-center gap-1 rounded-md px-2 py-1.5 text-[0.7rem] leading-tight transition-colors md:min-w-0 md:flex-1 md:flex-row md:gap-2 md:p-2 md:text-sm ${isActive ? 'bg-surface-hover font-semibold' : 'hover:bg-surface-hover'}`}>
+                  <Icon className="size-5 shrink-0 md:size-4" />
+                  <span className="max-w-20 truncate md:max-w-none">{item.title}</span>
                 </NavLink>
 
                 {hasChildren && (
-                  <button type="button" onClick={() => setOpenMenu(isOpen ? null : item.title)} aria-label={`Toggle ${item.title} submenu`} aria-expanded={isOpen} className="flex size-8 shrink-0 items-center justify-center rounded-md hover:bg-surface-hover transition-colors">
-                    <ChevronRight className={`size-4 transition-transform duration-300 ${isOpen ? 'rotate-90' : 'rotate-0'}`}/>
+                  <button type="button" onClick={() => setOpenMenu(isOpen ? null : item.title)} aria-label={`Toggle ${item.title} submenu`} aria-expanded={isOpen} aria-controls={submenuId} className="flex size-8 shrink-0 items-center justify-center rounded-md transition-colors hover:bg-surface-hover">
+                    <ChevronRight className={`size-4 transition-transform ${isOpen ? 'rotate-90 md:rotate-90' : 'rotate-90 md:rotate-0'}`} />
                   </button>
                 )}
               </div>
 
               {hasChildren && (
-                <div className={`grid transition-[grid-template-rows,opacity] duration-300 ease-in-out ${isOpen ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0'}`}>
-                  <div className="overflow-hidden">
-                    <div className="mt-1 ml-2 flex flex-col gap-1">
-                      {item.children.map((child) => {const ChildIcon = child.icon;
+                <>
+                  <div id={submenuId} className={`hidden transition-[grid-template-rows,opacity] duration-300 ease-in-out md:grid ${ isOpen ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0' }`}>
+                    <div className="overflow-hidden">
+                      <div className="mt-1 ml-2 flex flex-col gap-1">
+                        {item.children?.map((child) => {
+                          const ChildIcon = child.icon;
 
-                        return (
-                          <NavLink key={`${item.title}-${child.title}`} to={child.path} className={({ isActive }) => `flex items-center gap-2 rounded-md px-2 py-2 text-xs transition-colors duration-200 ${isActive ? 'bg-surface-hover font-semibold' : 'hover:bg-surface-hover'}`}>
-                            <ChildIcon className="size-3.5 shrink-0" />
-                            <span className="truncate">{child.title}</span>
-                          </NavLink>
-                        );
-                      })}
+                          return (
+                            <NavLink key={`${item.title}-${child.title}`} to={child.path} onClick={() => setOpenMenu(null)} className={({ isActive }) => `flex items-center gap-2 rounded-md px-2 py-2 text-xs transition-colors duration-200 ${isActive ? 'bg-surface-hover font-semibold' : 'hover:bg-surface-hover'}`}>
+                              <ChildIcon className="size-3.5 shrink-0" />
+                              <span className="truncate">{child.title}</span>
+                            </NavLink>
+                          );
+                        })}
+                      </div>
                     </div>
                   </div>
-                </div>
+
+                  <div className={`fixed inset-x-2 bottom-20 z-60 max-h-[60dvh] overflow-y-auto rounded-xl border border-border-subtle bg-surface p-2 shadow-lg md:hidden ${isOpen ? 'block' : 'hidden'}`}>
+                    <p className="px-2 py-1 text-xs font-semibold text-text-main">{item.title}</p>
+                    {item.children?.map((child) => {
+                      const ChildIcon = child.icon;
+
+                      return (
+                        <NavLink key={`mobile-${item.title}-${child.title}`} to={child.path} onClick={() => setOpenMenu(null)} className={({ isActive }) => `flex min-h-11 items-center gap-3 rounded-md px-3 py-2 text-sm ${isActive ? 'bg-surface-hover font-semibold' : 'hover:bg-surface-hover'}`}>
+                          <ChildIcon className="size-4 shrink-0" />
+                          <span>{child.title}</span>
+                        </NavLink>
+                      );
+                    })}
+                  </div>
+                </>
               )}
             </div>
           );
         })}
       </div>
 
-      <div className="contents md:flex md:flex-col md:mt-auto md:gap-2 md:p-4 md:border-t md:border-border-subtle">
-        <NavLink to={settingsPath} className={({ isActive }) => `flex items-center gap-2 rounded-md p-2 text-sm transition-colors ${isActive ? 'bg-surface-hover font-semibold' : 'hover:bg-surface-hover'}`}>
-          <Settings className="size-4 shrink-0" />
-          <span className="truncate">Settings</span>
+      <div className="flex shrink-0 items-center gap-1 border-l border-border-subtle px-2 py-1.5 md:mt-auto md:flex-col md:items-stretch md:gap-2 md:border-l-0 md:border-t md:p-4">
+        <NavLink to={settingsPath} className={({ isActive }) => `flex min-w-18 flex-col items-center gap-1 rounded-md px-2 py-1.5 text-[0.7rem] leading-tight transition-colors md:min-w-0 md:flex-row md:gap-2 md:p-2 md:text-sm ${isActive ? 'bg-surface-hover font-semibold' : 'hover:bg-surface-hover'}`}>
+          <Settings className="size-5 shrink-0 md:size-4" />
+          <span className="max-w-20 truncate md:max-w-none">Settings</span>
         </NavLink>
 
-        <button type="button" onClick={onLogout} className="flex items-center gap-2 rounded-md p-2 text-sm text-left transition-colors hover:bg-surface-hover">
-          <LogOut className="size-4 shrink-0" />
-          <span className="truncate">Logout</span>
-        </button>
+        {onLogout && (
+          <button type="button" onClick={onLogout} className="flex min-w-18 flex-col items-center gap-1 rounded-md px-2 py-1.5 text-[0.7rem] leading-tight transition-colors hover:bg-surface-hover md:min-w-0 md:flex-row md:gap-2 md:p-2 md:text-sm">
+            <LogOut className="size-5 shrink-0 md:size-4" />
+            <span className="max-w-20 truncate md:max-w-none">Logout</span>
+          </button>
+        )}
       </div>
     </nav>
   );

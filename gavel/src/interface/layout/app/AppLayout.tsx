@@ -4,9 +4,11 @@ import { AlphaBanner } from '@/interface/layout/AlphaBanner';
 import { useDocumentTitle } from '@/utilities/useDocumentTitle';
 import { Outlet } from 'react-router-dom';
 import { logout } from '@/features/auth/logout';
+import { useAuth } from '@/features/auth/useAuth';
 
 export function AppLayout() {
   const [logoutError, setLogoutError] = useState<string | null>(null);
+  const { devAuthBypass } = useAuth();
 
   useDocumentTitle();
 
@@ -25,8 +27,8 @@ export function AppLayout() {
     <div className="flex flex-col h-full w-full overflow-hidden">
       <AlphaBanner />
       <div className="flex flex-col flex-1 md:flex-row min-h-0 overflow-hidden">
-        <Navbar onLogout={handleLogout} />
-        <main className="flex-1 min-h-0 overflow-hidden relative z-0 pb-20 md:pb-0">
+        <Navbar onLogout={devAuthBypass ? undefined : handleLogout} />
+        <main className="relative z-0 min-h-0 flex-1 overflow-x-hidden overflow-y-auto pb-20 md:pb-0">
           {logoutError && <p className="p-3 text-sm text-red-700" role="alert">{logoutError}</p>}
           <Outlet />
         </main>
