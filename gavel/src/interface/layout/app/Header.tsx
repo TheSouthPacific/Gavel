@@ -1,10 +1,12 @@
 import { useAuth } from '@/features/auth/useAuth';
 
-const roleByEmailDomain: Record<string, string> = {
-  'chair.gavel-tsp.web.app': 'Chair of the Assembly',
-  'deputychair.gavel-tsp.web.app': 'Deputy Chair of the Assembly',
-  'clerk.gavel-tsp.web.app': 'Clerk of the Assembly',
-};
+const roleBySuffix: Record<string, string> = {
+  service: 'Service Account',
+  chair: 'Chair of the Assembly',
+  deputychair: 'Deputy Chair of the Assembly',
+  clerk: 'Clerk of the Assembly',
+}
+
 
 interface HeaderProps {
   title: string;
@@ -13,11 +15,15 @@ interface HeaderProps {
 export function Header({ title }: HeaderProps) {
   const { user, devAuthBypass } = useAuth();
   const email = user?.email;
+  const emailLocalPart = email?.slice(0, email.indexOf('@'));
+  const suffix = emailLocalPart?.match(/\.([^.]+)$/)?.[1]?.toLowerCase();
+  const role =
+    (suffix ? roleBySuffix[suffix] : undefined);
   const name = devAuthBypass
     ? 'Development Mode Active'
-    : email?.replace(/(?:@|\.)gavel-tsp\.web\.app$/i, '') ?? user?.displayName ?? '';
-  const emailDomain = email?.slice(email.lastIndexOf('@') + 1).toLowerCase();
-  const role = emailDomain ? roleByEmailDomain[emailDomain] : undefined;
+    : suffix && roleBySuffix[suffix]
+      ? emailLocalPart?.replace(/\.[^.]+$/, '') ?? user?.displayName ?? ''
+      : email?.replace(/(?:@|\.)gavel-tsp\.web\.app$/i, '') ?? user?.displayName ?? '';
 
   return (
     <header className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 border-b border-border-subtle px-3 py-3 sm:px-4">

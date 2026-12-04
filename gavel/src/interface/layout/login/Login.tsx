@@ -33,7 +33,7 @@ export function Login() {
         <p className="text-sm text-text-main">Welcome back, come on in!</p>
       </div>
       <form onSubmit={handleSubmit}>
-        <input className="mb-3 border text-sm rounded-xl block w-full px-3 py-2.5 text-black placeholder:text-black" type="text" placeholder="Please enter your username or email" name="username" required/>
+        <input className="mb-3 border text-sm rounded-xl block w-full px-3 py-2.5 text-black placeholder:text-black" type="text" placeholder="Please enter your username" name="username" required/>
         <input className="mt-3 mb-1.5 border text-sm rounded-xl block w-full px-3 py-2.5 text-black placeholder:text-black" type="password" placeholder="Please enter your password" name="password" required/>
         {errorMessage && <p className="mt-3 text-sm text-red-700" role="alert">{errorMessage}</p>}
         <button type="submit" disabled={submitting} className="mt-1.5 float-right bg-primary rounded-xl box-border border border-transparent rounded-base text-sm px-4 py-2.5 text-white disabled:opacity-60">

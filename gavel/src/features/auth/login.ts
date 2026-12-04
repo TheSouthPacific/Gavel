@@ -10,8 +10,6 @@ export async function login(formData: FormData): Promise<void> {
   }
 
   const usernameOrEmail = rawUsername.trim();
-  const email = usernameOrEmail.includes('@')
-    ? usernameOrEmail
-    : `${usernameOrEmail}@gavel-tsp.web.app`;
+  const email = usernameOrEmail.includes('@') ? usernameOrEmail : `${usernameOrEmail}@gavel-tsp.web.app`;
   await signInWithEmailAndPassword(auth, email, password);
 }
