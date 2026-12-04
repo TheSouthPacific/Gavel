@@ -9,6 +9,9 @@ export async function login(formData: FormData): Promise<void> {
     throw new Error('Username and password are required.');
   }
 
-  const email = `${rawUsername.trim()}@gavel-tsp.web.app`;
+  const usernameOrEmail = rawUsername.trim();
+  const email = usernameOrEmail.includes('@')
+    ? usernameOrEmail
+    : `${usernameOrEmail}@gavel-tsp.web.app`;
   await signInWithEmailAndPassword(auth, email, password);
 }
