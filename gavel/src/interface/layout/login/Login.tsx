@@ -27,7 +27,7 @@ export function Login() {
   }
 
   return (
-    <div className="h-full w-full max-w-md bg-white p-6 rounded-xl shadow-md border border-border-subtle">
+    <div className="w-full max-w-md bg-white p-6 rounded-xl shadow-md border border-border-subtle">
       <div className="mb-6 text-center">
         <h1 className="text-3xl text-text-main font-bold">Gavel</h1>
         <p className="text-sm text-text-main">Welcome back, come on in!</p>
