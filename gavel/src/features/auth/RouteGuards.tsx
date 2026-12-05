@@ -2,7 +2,7 @@ import { Navigate, Outlet, useLocation } from 'react-router-dom';
 import { useAuth } from '@/features/auth/useAuth';
 
 function AuthLoading() {
-  return <div role="status" className="p-4 text-center">Checking sign-in status...</div>;
+  return <div role="status" className="p-4 text-center"></div>;
 }
 
 export function RequireAuth() {
