@@ -28,7 +28,7 @@ export function Header({ title }: HeaderProps) {
   return (
     <header className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 border-b border-border-subtle px-3 py-3 sm:px-4">
       <h1 className="text-2xl font-bold sm:text-3xl">{title}</h1>
-      <div className="flex max-w-[45%] flex-col items-end text-right sm:max-w-none">
+      <div className="flex flex-col items-end text-right sm:max-w-none">
         <span className="max-w-full truncate text-xs font-bold sm:text-sm">{name}</span>
         {role && <span className="max-w-full text-[0.7rem] sm:text-xs">{role}</span>}
       </div>
