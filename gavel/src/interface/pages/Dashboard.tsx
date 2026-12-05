@@ -6,7 +6,7 @@ export function Dashboard() {
     <div className="flex h-full min-h-0 w-full flex-col overflow-hidden">
       <Header title="Dashboard" />
 
-      <div className="min-h-0 flex-1 overflow-y-auto md:border-r md:border-border-subtle" />
+      <div className="min-h-0 flex-1 overflow-y-auto md:border-border-subtle" />
 
       <Footer />
     </div>

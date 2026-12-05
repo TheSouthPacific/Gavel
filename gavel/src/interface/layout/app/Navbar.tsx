@@ -65,7 +65,7 @@ export function Navbar({ onLogout, settingsPath = '/settings' }: NavbarProps) {
 
                 {hasChildren && (
                   <button type="button" onClick={() => setOpenMenu(isOpen ? null : item.title)} aria-label={`Toggle ${item.title} submenu`} aria-expanded={isOpen} aria-controls={submenuId} className="flex size-8 shrink-0 items-center justify-center rounded-md transition-colors hover:bg-surface-hover">
-                    <ChevronRight className={`size-4 transition-transform ${isOpen ? 'rotate-90 md:rotate-90' : 'rotate-90 md:rotate-0'}`} />
+                    <ChevronRight className={`size-4 transition-transform ${isOpen ? 'rotate-270 md:rotate-90' : 'rotate-90 md:rotate-0'}`} />
                   </button>
                 )}
               </div>
