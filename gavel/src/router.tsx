@@ -1,7 +1,7 @@
 import { createBrowserRouter, Navigate } from 'react-router-dom';
 import { AppLayout } from '@/interface/layout/app/AppLayout';
 import { AuthLayout } from '@/interface/layout/login/AuthLayout';
-import { Login } from '@/interface/layout/login/Login';
+import { Login } from '@/interface/pages/Login';
 import { Dashboard } from '@/interface/pages/Dashboard';
 import { PublicOnly, RequireAuth } from '@/features/auth/RouteGuards';
 
