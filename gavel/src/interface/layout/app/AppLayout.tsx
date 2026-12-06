@@ -24,7 +24,7 @@ export function AppLayout() {
   }
 
   return (
-    <div className="flex flex-col h-full w-full overflow-hidden">
+    <div className="flex flex-col h-screen w-full overflow-hidden">
       <AlphaBanner />
       <div className="flex-1 flex flex-col md:flex-row min-h-0 overflow-hidden">
         <Navbar onLogout={devAuthBypass ? undefined : handleLogout} />
