@@ -3,7 +3,7 @@ interface TextFieldProps {
   name: string;
   required: boolean;
   disabled: boolean;
-  type: "text" | "integer"
+  type: "text" | "integer" | "password"
   customStyling: string;
 }
 

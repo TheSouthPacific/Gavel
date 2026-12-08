@@ -36,9 +36,9 @@ export function Login() {
       </div>
       <form onSubmit={handleSubmit}>
         <TextField placeholder="Please enter your username" name="username" required={true} type="text" disabled={false} customStyling="mb-3" />
-        <TextField placeholder="Please enter your password" name="password" required={true} type="text" disabled={false} customStyling="mt-3 mb-1.5" />
+        <TextField placeholder="Please enter your password" name="password" required={true} type="password" disabled={false} customStyling="mt-3 mb-1.5" />
         {errorMessage && <p className="mt-3 text-sm text-red-700" role="alert">{errorMessage}</p>}
-        <PrimaryButton text="{submitting ? 'Signing in...' : 'Submit'}" disabled={submitting} customStyling="mt-1.5 float-right disabled:opacity-60" />
+        <PrimaryButton text={submitting ? 'Signing in...' : 'Submit'} disabled={submitting} customStyling="mt-1.5 float-right disabled:opacity-60" />
       </form>
     </div>
   )
