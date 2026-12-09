@@ -1,17 +1,17 @@
 import { Footer } from '@/interface/layout/app/Footer';
 import { Header } from '@/interface/layout/app/Header';
-import { ConstructionOverlay } from '@/interface/layout/ConstructionOverlay'
-// import { PrimaryButton } from '@/components/buttons/PrimaryButton'
-// import { SecondaryButton } from '@/components/buttons/SecondaryButton'
-// import { Field } from '@/components/fields/Field'
-// import { Select } from '@/components/fields/Select'
+// import { ConstructionOverlay } from '@/interface/layout/ConstructionOverlay'
+import { PrimaryButton } from '@/components/buttons/PrimaryButton'
+import { SecondaryButton } from '@/components/buttons/SecondaryButton'
+import { Field } from '@/components/fields/Field'
+import { Select } from '@/components/fields/Select'
 
 export function Votes() {
   return (
     <div className="flex h-full w-full min-h-0 flex-col overflow-hidden">
       <Header title="Votes" />
 
-      {/* <div className="min-h-0 flex-1 overflow-y-auto gap-y-1.5 md:border-border-subtle">
+      <div className="min-h-0 flex-1 overflow-y-auto gap-y-1.5 md:border-border-subtle">
         <div className="justify-between invisible md:visible md:flex md:flex-col md:w-70 md:h-full md:border-r border-border-subtle px-3 py-3 sm:px-4">
           <div className="md:flex md:flex-col gap-y-1.5">
             <Field placeholder="Please enter a vote title" name="title" id="title" type="text" customStyling="w-full" />
@@ -27,9 +27,9 @@ export function Votes() {
             <PrimaryButton text="Submit" disabled={false} customStyling="w-full" />
           </div>
         </div>
-      </div> */}
+      </div>
 
-      <ConstructionOverlay />
+      {/* <ConstructionOverlay /> */}
 
       <Footer />
     </div>

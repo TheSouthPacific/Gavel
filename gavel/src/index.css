@@ -2,13 +2,14 @@
 
 @theme {
   /* Font setup */
-  --font-family: "Inter", sans-serif;
-  --font-colour: black;
+  --font-family: "Inter", sans-serif;   /* Primary font family for project */
+  --font-colour: black;                 /* Primary font colour for project */
 
   /* Colour(s) setup */
-  --color-primary: #109AED;
-  --color-secondary: #FF9900;
-  --color-tertiary: #FFFFFF;
+  --color-primaryprimary: #109AED;      /* Primary blue for project */
+  --color-primarysecondary: #0D7EBD;    /* Hover/focus state for primary blue */
+  --color-secondaryprimary: #FF9900;    /* Secondary orange for project */
+  --color-secondarysecondary: #E08500;  /* Hover/focus state for secondary orange */
 }
 
 html, body, #root {
@@ -20,6 +21,7 @@ html, body, #root {
   overscroll-behavior: none;
   touch-action: manipulation;
   font-family: var(--font-family);
+  color: var(--font-colour);
 }
 
 .hide-scrollbar {
