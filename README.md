@@ -12,9 +12,11 @@
   </p>
 
   <p>
-    <img src="https://img.shields.io/badge/License-MIT-blue.svg" alt="License: MIT" />
-    <img src="https://img.shields.io/badge/PRs-welcome-brightgreen.svg" alt="PRs Welcome" />
-    <img src="https://img.shields.io/badge/Status-Active-success.svg" alt="Status: Active" />
+    <img alt="GitHub Actions Workflow Status" src="https://img.shields.io/github/actions/workflow/status/thesouthpacific/gavel/firebase-hosting-merge.yml?label=merge%20build">
+    <img alt="GitHub Actions Workflow Status" src="https://img.shields.io/github/actions/workflow/status/thesouthpacific/gavel/firebase-hosting-pull-request.yml?label=pull%20request%20build">
+    <img alt="GitHub License" src="https://img.shields.io/github/license/thesouthpacific/gavel">
+    <img alt="Website" src="https://img.shields.io/website?url=https%3A%2F%2Fgavel-tsp.web.app">
+
   </p>
 </div>
 
