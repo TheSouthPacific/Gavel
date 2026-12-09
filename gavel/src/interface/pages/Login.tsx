@@ -38,7 +38,7 @@ export function Login() {
         <Field placeholder="Please enter your username" name="username" id="username" required={true} type="text" customStyling="mb-3 w-full" />
         <Field placeholder="Please enter your password" name="password" id="password" required={true} type="password" customStyling="mt-3 mb-1.5 w-full" />
         {errorMessage && <p className="mt-3 text-sm text-red-700" role="alert">{errorMessage}</p>}
-        <PrimaryButton text={submitting ? 'Signing in...' : 'Submit'} disabled={submitting} customStyling="mt-1.5 float-right disabled:opacity-60" />
+        <PrimaryButton text={submitting ? 'Signing in...' : 'Submit'} form="votesSearchForm" type="submit" disabled={submitting} customStyling="mt-1.5 float-right disabled:opacity-60" />
       </form>
     </div>
   )
