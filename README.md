@@ -12,8 +12,7 @@
   </p>
 
   <p>
-    <img alt="GitHub Actions Workflow Status" src="https://img.shields.io/github/actions/workflow/status/thesouthpacific/gavel/firebase-hosting-merge.yml?label=merge%20build">
-    <img alt="GitHub Actions Workflow Status" src="https://img.shields.io/github/actions/workflow/status/thesouthpacific/gavel/firebase-hosting-pull-request.yml?label=pull%20request%20build">
+    <img alt="GitHub Actions Workflow Status" src="https://img.shields.io/github/actions/workflow/status/thesouthpacific/gavel/firebase-hosting.yml?label=build%20%26%20deployment">
     <img alt="GitHub License" src="https://img.shields.io/github/license/thesouthpacific/gavel">
     <img alt="Website" src="https://img.shields.io/website?url=https%3A%2F%2Fgavel-tsp.web.app">
 
