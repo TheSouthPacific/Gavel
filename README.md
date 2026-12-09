@@ -26,7 +26,7 @@
   <li><strong>Votes & Debates Tracker:</strong> Tracking votes and debates, holding their records in one streamlined location.</li>
   <li><strong>Legislators Tracker:</strong> Tracking legislators, holding key information about them and their contact.</li>
   <li><strong>Formatter Utility:</strong> A unified formatter for all Assembly posts and communications.</li>
-  <li><strong>Progressive Web Application (PWA):</strong> Ability to work offline with the benefits of Progressive Web Applications (PWAs)</li>
+  <li><strong>Progressive Web Application:</strong> Ability to work offline with the benefits of Progressive Web Applications.</li>
   <li><strong>Modern Architecture:</strong> Fast, responsive, and designed for reliability across desktop and mobile devices.</li>
 </ul>
 
