@@ -9,17 +9,24 @@ import { ConstructionOverlay } from '@/interface/layout/ConstructionOverlay';
 // import { useState } from "react";
 
 export function Votes() {
-//   const [voteTitle, setVoteTitle] = useState("");
-//   const [voteID, setVoteID] = useState("");
-//   const [startDate, setStartDate] = useState("");
-//   const [endDate, setEndDate] = useState("");
+  // const [voteTitle, setVoteTitle] = useState("");
+  // const [voteID, setVoteID] = useState("");
+  // const [startDate, setStartDate] = useState("");
+  // const [endDate, setEndDate] = useState("");
+
+  // function handleReset() {
+  //   setVoteTitle("");
+  //   setVoteID("");
+  //   setStartDate("");
+  //   setEndDate("");
+  // }
 
   return (
     <div className="flex h-full w-full min-h-0 flex-col overflow-hidden">
       <Header title="Votes" />
 
       {/* <div className="min-h-0 flex-1 overflow-y-auto gap-y-1.5 md:border-border-subtle">
-        <form id="votesSearchForm" className="justify-between invisible md:visible md:flex md:flex-col md:w-60 md:h-full md:border-r border-border-subtle px-3 py-3 sm:px-4">
+        <form id="votesSearchForm" onSubmit={} onReset={handleReset} className="justify-between invisible md:visible md:flex md:flex-col md:w-60 md:h-full md:border-r border-border-subtle px-3 py-3 sm:px-4">
           <div className="md:flex md:flex-col gap-y-7.5">
             <div className="md:flex md:flex-col gap-y-1.5">
               <Field placeholder="Please enter a vote title" name="title" id="title" type="text" value={voteTitle} onChange={(e) => setVoteTitle(e.target.value)} customStyling="w-full" />
