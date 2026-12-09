@@ -3,10 +3,10 @@ import { AppLayout } from '@/interface/layout/app/AppLayout';
 import { AuthLayout } from '@/interface/layout/login/AuthLayout';
 import { Login } from '@/interface/pages/Login';
 import { Dashboard } from '@/interface/pages/Dashboard';
-// import { Formatter } from '@/interface/pages/Formatter';
+import { Formatter } from '@/interface/pages/Formatter';
 import { Votes } from '@/interface/pages/Votes';
-// import { Debates } from '@/interface/pages/Debates';
-// import { Legislators } from '@/interface/pages/Legislators';
+import { Debates } from '@/interface/pages/Debates';
+import { Legislators } from '@/interface/pages/Legislators';
 import { PublicOnly, RequireAuth } from '@/features/auth/RouteGuards';
 
 export const router = createBrowserRouter([
@@ -40,26 +40,26 @@ export const router = createBrowserRouter([
             element: <Dashboard />,
             handle: { title: 'Dashboard' },
           },
-          // {
-          //   path: '/formatter',
-          //   element: <Formatter />,
-          //   handle: { title: 'Formatter' },
-          // },
+          {
+            path: '/formatter',
+            element: <Formatter />,
+            handle: { title: 'Formatter' },
+          },
           {
             path: '/votes',
             element: <Votes />,
             handle: { title: 'Votes' },
           },
-          // {
-          //   path: '/debates',
-          //   element: <Debates />,
-          //   handle: { title: 'Debates' },
-          // },
-          // {
-          //   path: '/legislators',
-          //   element: <Legislators />,
-          //   handle: { title: 'Legislators' },
-          // },
+          {
+            path: '/debates',
+            element: <Debates />,
+            handle: { title: 'Debates' },
+          },
+          {
+            path: '/legislators',
+            element: <Legislators />,
+            handle: { title: 'Legislators' },
+          },
         ],
       },
     ],

@@ -2,7 +2,7 @@ import { useState, type FormEvent } from 'react';
 import { FirebaseError } from 'firebase/app';
 import { login } from '@/features/auth/login';
 import { PrimaryButton } from '@/components/buttons/PrimaryButton';
-import { TextField } from '@/components/fields/TextField';
+import { Field } from '@/components/fields/Field';
 
 export function Login() {
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
@@ -35,10 +35,10 @@ export function Login() {
         <p className="text-sm text-text-main">Welcome back, come on in!</p>
       </div>
       <form onSubmit={handleSubmit}>
-        <TextField placeholder="Please enter your username" name="username" required={true} type="text" disabled={false} customStyling="mb-3" />
-        <TextField placeholder="Please enter your password" name="password" required={true} type="text" disabled={false} customStyling="mt-3 mb-1.5" />
+        <Field placeholder="Please enter your username" name="username" id="username" required={true} type="text" customStyling="mb-3 w-full" />
+        <Field placeholder="Please enter your password" name="password" id="password" required={true} type="password" customStyling="mt-3 mb-1.5 w-full" />
         {errorMessage && <p className="mt-3 text-sm text-red-700" role="alert">{errorMessage}</p>}
-        <PrimaryButton text="{submitting ? 'Signing in...' : 'Submit'}" disabled={submitting} customStyling="mt-1.5 float-right disabled:opacity-60" />
+        <PrimaryButton text={submitting ? 'Signing in...' : 'Submit'} disabled={submitting} customStyling="mt-1.5 float-right disabled:opacity-60" />
       </form>
     </div>
   )
