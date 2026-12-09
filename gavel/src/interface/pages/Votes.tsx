@@ -1,24 +1,24 @@
 import { Footer } from '@/interface/layout/app/Footer';
 import { Header } from '@/interface/layout/app/Header';
-// import { ConstructionOverlay } from '@/interface/layout/ConstructionOverlay';
-import { PrimaryButton } from '@/components/buttons/PrimaryButton';
-import { SecondaryButton } from '@/components/buttons/SecondaryButton';
-import { Label } from '@/components/fields/Label';
-import { Field } from '@/components/fields/Field';
-import { Select } from '@/components/fields/Select';
-import { useState } from "react";
+import { ConstructionOverlay } from '@/interface/layout/ConstructionOverlay';
+// import { PrimaryButton } from '@/components/buttons/PrimaryButton';
+// import { SecondaryButton } from '@/components/buttons/SecondaryButton';
+// import { Label } from '@/components/fields/Label';
+// import { Field } from '@/components/fields/Field';
+// import { Select } from '@/components/fields/Select';
+// import { useState } from "react";
 
 export function Votes() {
-  const [voteTitle, setVoteTitle] = useState("");
-  const [voteID, setVoteID] = useState("");
-  const [startDate, setStartDate] = useState("");
-  const [endDate, setEndDate] = useState("");
+//   const [voteTitle, setVoteTitle] = useState("");
+//   const [voteID, setVoteID] = useState("");
+//   const [startDate, setStartDate] = useState("");
+//   const [endDate, setEndDate] = useState("");
 
   return (
     <div className="flex h-full w-full min-h-0 flex-col overflow-hidden">
       <Header title="Votes" />
 
-      <div className="min-h-0 flex-1 overflow-y-auto gap-y-1.5 md:border-border-subtle">
+      {/* <div className="min-h-0 flex-1 overflow-y-auto gap-y-1.5 md:border-border-subtle">
         <form id="votesSearchForm" className="justify-between invisible md:visible md:flex md:flex-col md:w-60 md:h-full md:border-r border-border-subtle px-3 py-3 sm:px-4">
           <div className="md:flex md:flex-col gap-y-7.5">
             <div className="md:flex md:flex-col gap-y-1.5">
@@ -42,9 +42,9 @@ export function Votes() {
             <PrimaryButton text="Submit" name="submitButton" form="votesSearchForm" type="submit" customStyling="w-full" />
           </div>
         </form>
-      </div>
+      </div> */}
 
-      {/* <ConstructionOverlay /> */}
+      <ConstructionOverlay />
 
       <Footer />
     </div>
