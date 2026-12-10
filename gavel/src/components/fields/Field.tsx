@@ -17,6 +17,6 @@ interface FieldProps {
 
 export function Field({ placeholder = "", name, id, onChange, checked = false, required = false, disabled = false, type, customStyling = "", value = "", min = "", max = "" } : FieldProps) {
   return (
-    <input className={`border text-sm rounded-xl block px-3 py-2.5 text-black placeholder:text-black ${customStyling}`} type={type} placeholder={placeholder} name={name} id={id} onChange={onChange} value={value} min={min} max={max} checked={checked} required={required} disabled={disabled}/>
+    <input className={`block w-full min-w-0 rounded-xl border px-3 py-2.5 text-sm text-black placeholder:text-black disabled:cursor-not-allowed disabled:opacity-60 ${customStyling}`} type={type} placeholder={placeholder} name={name} id={id} onChange={onChange} value={value} min={min} max={max} checked={checked} required={required} disabled={disabled}/>
   )
 }

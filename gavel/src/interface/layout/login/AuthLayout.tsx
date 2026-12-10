@@ -6,9 +6,9 @@ export function AuthLayout() {
   useDocumentTitle();
 
   return (
-    <div className="flex flex-col h-screen w-full overflow-hidden bg-linear-to-br from-primary to-secondary">
+    <div className="flex h-dvh w-full flex-col overflow-hidden bg-linear-to-br from-primary to-secondary">
       <AlphaBanner />
-      <div className="flex-1 flex flex-col items-center justify-center min-h-0">
+      <div className="flex min-h-0 w-full flex-1 flex-col items-center justify-center px-4">
         <Outlet />
       </div>
     </div>

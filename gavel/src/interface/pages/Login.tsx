@@ -29,16 +29,16 @@ export function Login() {
   }
 
   return (
-    <div className="w-full max-w-md bg-white p-6 rounded-xl shadow-md border border-border-subtle">
+    <div className="w-full max-w-md rounded-xl border border-border-subtle bg-white p-6 shadow-md">
       <div className="mb-6 text-center">
         <h1 className="text-3xl text-text-main font-bold">Gavel</h1>
         <p className="text-sm text-text-main">Welcome back, come on in!</p>
       </div>
-      <form onSubmit={handleSubmit}>
-        <Field placeholder="Please enter your username" name="username" id="username" required={true} type="text" customStyling="mb-3 w-full" />
-        <Field placeholder="Please enter your password" name="password" id="password" required={true} type="password" customStyling="mt-3 mb-1.5 w-full" />
+      <form id="loginForm" onSubmit={handleSubmit}>
+        <Field placeholder="Please enter your username" name="username" id="username" required={true} type="text" customStyling="mb-3" />
+        <Field placeholder="Please enter your password" name="password" id="password" required={true} type="password" customStyling="mt-3 mb-1.5" />
         {errorMessage && <p className="mt-3 text-sm text-red-700" role="alert">{errorMessage}</p>}
-        <PrimaryButton text={submitting ? 'Signing in...' : 'Submit'} form="votesSearchForm" type="submit" disabled={submitting} customStyling="mt-1.5 float-right disabled:opacity-60" />
+        <PrimaryButton text={submitting ? 'Signing in...' : 'Submit'} form="loginForm" type="submit" disabled={submitting} customStyling="mt-1.5 ml-auto block" />
       </form>
     </div>
   )

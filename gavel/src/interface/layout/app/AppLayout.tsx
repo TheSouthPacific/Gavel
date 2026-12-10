@@ -24,11 +24,11 @@ export function AppLayout() {
   }
 
   return (
-    <div className="flex flex-col h-screen w-full overflow-hidden">
+    <div className="flex h-dvh w-full flex-col overflow-hidden">
       <AlphaBanner />
-      <div className="flex-1 flex flex-col md:flex-row min-h-0 overflow-hidden">
+      <div className="flex min-h-0 flex-1 flex-col overflow-hidden md:flex-row">
         <Navbar onLogout={devAuthBypass ? undefined : handleLogout} />
-        <main className="relative z-0 min-h-0 flex-1 overflow-x-hidden overflow-y-auto pb-20 md:pb-0">
+        <main className="relative z-0 min-h-0 min-w-0 flex-1 overflow-hidden pb-[calc(4rem+env(safe-area-inset-bottom))] md:pb-0">
           {logoutError && <p className="p-3 text-sm text-red-700" role="alert">{logoutError}</p>}
           <Outlet />
         </main>
