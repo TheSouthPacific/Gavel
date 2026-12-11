@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { NavLink, useLocation } from 'react-router-dom';
 import { ChevronRight, FolderCheck, FolderSymlink, LayoutGrid, LogOut, MessagesCircle, Newspaper, Pencil, PencilOff, PencilRuler, PencilSparkles, Presentation, Settings, Table2, UserRoundGroup, Vote } from 'lucide-react';
+import { NavButton } from '@/components/buttons/NavButton';
 
 const navigation = [
   { title: 'Dashboard', icon: LayoutGrid, path: '/dashboard' },
@@ -58,10 +59,7 @@ export function Navbar({ onLogout, settingsPath = '/settings' }: NavbarProps) {
           return (
             <div key={item.title} className="relative flex h-full shrink-0 items-center md:h-auto md:w-full md:flex-col md:items-stretch">
               <div className="flex h-full shrink-0 items-center md:h-auto md:w-full">
-                <NavLink to={item.path} end={!hasChildren} onClick={() => setOpenMenu(null)} className={({ isActive }) => `flex h-full min-w-18 flex-col items-center justify-center gap-1 rounded-md px-2 text-[0.7rem] leading-tight transition-colors md:h-auto md:min-w-0 md:flex-1 md:flex-row md:justify-start md:gap-2 md:p-2 md:text-sm ${isActive ? 'bg-surface-hover font-semibold' : 'hover:bg-surface-hover'}`}>
-                  <Icon className="size-5 shrink-0 md:size-4" />
-                  <span className="max-w-20 truncate md:max-w-none">{item.title}</span>
-                </NavLink>
+                <NavButton icon={Icon} label={item.title} to={item.path} end={!hasChildren} onClick={() => setOpenMenu(null)} />
 
                 {hasChildren && (
                   <button type="button" onClick={() => setOpenMenu(isOpen ? null : item.title)} aria-label={`Toggle ${item.title} submenu`} aria-expanded={isOpen} aria-controls={submenuId} className="flex size-8 shrink-0 items-center justify-center rounded-md transition-colors hover:bg-surface-hover md:absolute md:right-0">
@@ -110,16 +108,10 @@ export function Navbar({ onLogout, settingsPath = '/settings' }: NavbarProps) {
       </div>
 
       <div className="flex h-full shrink-0 items-stretch gap-1 border-l border-border-subtle px-2 md:h-auto md:w-full md:mt-auto md:flex-col md:items-stretch md:gap-2 md:border-l-0 md:border-t md:p-4">
-        <NavLink to={settingsPath} className={({ isActive }) => `flex h-full min-w-18 flex-col items-center justify-center gap-1 rounded-md px-2 text-[0.7rem] leading-tight transition-colors md:h-auto md:w-full md:min-w-0 md:flex-row md:justify-start md:gap-2 md:p-2 md:text-sm ${isActive ? 'bg-surface-hover font-semibold' : 'hover:bg-surface-hover'}`}>
-          <Settings className="size-5 shrink-0 md:size-4" />
-          <span className="max-w-20 truncate md:max-w-none">Settings</span>
-        </NavLink>
+        <NavButton icon={Settings} label="Settings" to={settingsPath} fullWidth />
 
         {onLogout && (
-          <button type="button" onClick={onLogout} className="flex h-full min-w-18 flex-col items-center justify-center gap-1 rounded-md px-2 text-[0.7rem] leading-tight transition-colors hover:bg-surface-hover md:h-auto md:w-full md:min-w-0 md:flex-row md:justify-start md:gap-2 md:p-2 md:text-sm">
-            <LogOut className="size-5 shrink-0 md:size-4" />
-            <span className="max-w-20 truncate md:max-w-none">Logout</span>
-          </button>
+          <NavButton icon={LogOut} label="Logout" fullWidth onClick={onLogout} />
         )}
       </div>
     </nav>
