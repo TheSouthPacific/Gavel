@@ -31,3 +31,27 @@ html, body, #root {
 .hide-scrollbar::-webkit-scrollbar {
   display: none;
 }
+
+/* CSS for nav element view transitions and their fade in and out */
+
+.page-content {
+  view-transition-name: page-content;
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+}
+
+::view-transition-old(page-content),
+::view-transition-new(page-content) {
+  animation-duration: 200ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}

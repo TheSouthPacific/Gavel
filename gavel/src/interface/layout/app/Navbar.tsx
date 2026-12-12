@@ -77,7 +77,7 @@ export function Navbar({ onLogout, settingsPath = '/settings' }: NavbarProps) {
                           const ChildIcon = child.icon;
 
                           return (
-                            <NavLink key={`${item.title}-${child.title}`} to={child.path} onClick={() => setOpenMenu(null)} className={({ isActive }) => `flex items-center gap-2 rounded-md px-2 py-2 text-xs transition-colors duration-200 ${isActive ? 'bg-surface-hover font-semibold' : 'hover:bg-surface-hover'}`}>
+                            <NavLink viewTransition key={`${item.title}-${child.title}`} to={child.path} onClick={() => setOpenMenu(null)} className={({ isActive }) => `flex items-center gap-2 rounded-md px-2 py-2 text-xs transition-colors duration-200 ${isActive ? 'bg-surface-hover font-semibold' : 'hover:bg-surface-hover'}`}>
                               <ChildIcon className="size-3.5 shrink-0" />
                               <span className="truncate">{child.title}</span>
                             </NavLink>
@@ -93,7 +93,7 @@ export function Navbar({ onLogout, settingsPath = '/settings' }: NavbarProps) {
                       const ChildIcon = child.icon;
 
                       return (
-                        <NavLink key={`mobile-${item.title}-${child.title}`} to={child.path} onClick={() => setOpenMenu(null)} className={({ isActive }) => `flex min-h-11 items-center gap-3 rounded-md px-3 py-2 text-sm ${isActive ? 'bg-surface-hover font-semibold' : 'hover:bg-surface-hover'}`}>
+                        <NavLink viewTransition key={`mobile-${item.title}-${child.title}`} to={child.path} onClick={() => setOpenMenu(null)} className={({ isActive }) => `flex min-h-11 items-center gap-3 rounded-md px-3 py-2 text-sm ${isActive ? 'bg-surface-hover font-semibold' : 'hover:bg-surface-hover'}`}>
                           <ChildIcon className="size-4 shrink-0" />
                           <span>{child.title}</span>
                         </NavLink>

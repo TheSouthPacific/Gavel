@@ -22,7 +22,7 @@ export function NavButton({ icon: Icon, label, to, end, fullWidth = false, onCli
 
   if (to) {
     return (
-      <NavLink to={to} end={end} onClick={onClick} className={({ isActive }) => `${buttonClasses} ${fullWidth ? 'md:w-full' : 'md:flex-1'} ${isActive ? 'bg-surface-hover font-semibold' : 'hover:bg-surface-hover'}`}>
+      <NavLink to={to} viewTransition end={end} onClick={onClick} className={({ isActive }) => `${buttonClasses} ${fullWidth ? 'md:w-full' : 'md:flex-1'} ${isActive ? 'bg-surface-hover font-semibold' : 'hover:bg-surface-hover'}`}>
         {content}
       </NavLink>
     );
