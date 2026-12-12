@@ -52,7 +52,7 @@ export function Votes() {
           </div>
         </form>
 
-        <div className="min-h-0 min-w-0 overflow-x-auto overflow-y-hidden p-3 sm:p-4 md:overflow-auto">
+        <div className="min-h-0 min-w-0 overflow-x-auto overflow-y-hidden px-3 py-3 sm:px-4 md:overflow-auto">
           <table className="w-full h-full min-w-6xl table-auto border-separate border-spacing-0 rounded-xl border text-sm">
             <thead>
               <tr>
