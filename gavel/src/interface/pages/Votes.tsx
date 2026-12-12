@@ -8,7 +8,7 @@ import { Field } from '@/components/fields/Field';
 import { Select } from '@/components/fields/Select';
 import { useState } from "react";
 
-const tableHeaders = ["ID", "Title", "Type", "Status", "Motion", "Second", "Start", "End", "Turnout", "Aye", "Nay", "Abstain", "Did Not Vote", "Vote Topic", "Debate Topic"]
+const tableHeaders = ["ID", "Title", "Type", "Status", "Start", "End", "Turnout", "Aye", "Nay", "Abstain", "Did Not Vote", "Vote Topic", "Debate Topic"]
 
 export function Votes() {
   const [voteTitle, setVoteTitle] = useState("");
@@ -53,7 +53,7 @@ export function Votes() {
         </form>
 
         <div className="min-h-0 min-w-0 overflow-x-auto overflow-y-hidden p-3 sm:p-4 md:overflow-auto">
-          <table className="w-full min-w-6xl table-auto border-separate border-spacing-0 rounded-xl border text-sm">
+          <table className="w-full h-full min-w-6xl table-auto border-separate border-spacing-0 rounded-xl border text-sm">
             <thead>
               <tr>
                 {tableHeaders.map((header) => (
@@ -64,7 +64,7 @@ export function Votes() {
               </tr>
             </thead>
             <tbody>
-              <tr>
+              <tr className="align-top">
                 <td className="px-3 py-2.5">A0000.00</td>
                 <td className="px-3 py-2.5">Test Vote Entry</td>
                 <td className="px-3 py-2.5">Test</td>
