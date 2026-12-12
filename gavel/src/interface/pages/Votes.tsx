@@ -28,7 +28,7 @@ export function Votes() {
       <Header title="Votes" />
 
       <div className="grid min-h-0 flex-1 overflow-y-auto md:grid-cols-[12rem_minmax(0,1fr)] md:overflow-hidden">
-        <form id="votesSearchForm" onReset={handleReset} className="hidden min-h-0 min-w-0 flex-col justify-between border-border-subtle px-3 py-3 sm:px-4 md:flex md:overflow-y-auto md:border-r">
+        <form aria-label="Votes search form" id="votesSearchForm" onReset={handleReset} className="hidden min-h-0 min-w-0 flex-col justify-between border-border-subtle px-3 py-3 sm:px-4 md:flex md:overflow-y-auto md:border-r">
           <div className="md:flex md:flex-col gap-y-7.5">
             <div className="md:flex md:flex-col gap-y-1.5">
               <Field placeholder="Vote Title" name="title" id="title" type="text" value={voteTitle} onChange={(e) => setVoteTitle(e.target.value)} />
@@ -53,7 +53,7 @@ export function Votes() {
         </form>
 
         <div className="min-h-0 min-w-0 overflow-x-auto overflow-y-hidden px-3 py-3 sm:px-4 md:overflow-auto">
-          <table className="w-full h-full min-w-6xl table-auto border-separate border-spacing-0 rounded-xl border text-sm">
+          <table aria-label="Votes table" className="w-full h-full min-w-6xl table-auto border-separate border-spacing-0 rounded-xl border text-sm">
             <thead>
               <tr>
                 {tableHeaders.map((header) => (

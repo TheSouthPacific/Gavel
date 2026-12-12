@@ -87,7 +87,7 @@ export function Navbar({ onLogout, settingsPath = '/settings' }: NavbarProps) {
                     </div>
                   </div>
 
-                  <div className={`fixed inset-x-2 bottom-[calc(4rem+env(safe-area-inset-bottom)+0.5rem)] z-60 max-h-[60dvh] overflow-y-auto rounded-xl border border-border-subtle bg-surface p-2 shadow-lg md:hidden ${isOpen ? 'block' : 'hidden'}`}>
+                  <div className={`fixed inset-x-2 bottom-[calc(4rem+env(safe-area-inset-bottom)+0.5rem)] z-60 max-h-[60dvh] overflow-y-auto rounded-xl border border-border-subtle bg-white md:bg-surface p-2 shadow-lg md:hidden ${isOpen ? 'block' : 'hidden'}`}>
                     <p className="px-2 py-1 text-xs font-semibold text-text-main">{item.title}</p>
                     {item.children?.map((child) => {
                       const ChildIcon = child.icon;
