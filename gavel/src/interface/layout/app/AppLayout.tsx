@@ -29,7 +29,7 @@ export function AppLayout() {
       <div className="flex min-h-0 flex-1 flex-col overflow-hidden md:flex-row">
         <Navbar onLogout={devAuthBypass ? undefined : handleLogout} />
         <main className="page-content relative z-0 min-h-0 min-w-0 flex-1 overflow-hidden pb-[calc(4rem+env(safe-area-inset-bottom))] md:pb-0">
-          {logoutError && <p className="p-3 text-sm text-red-700" role="alert">{logoutError}</p>}
+          {logoutError && <p className="p-3 text-sm text-primaryred" role="alert">{logoutError}</p>}
           <Outlet />
         </main>
       </div>

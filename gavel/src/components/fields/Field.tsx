@@ -11,11 +11,11 @@ interface FieldProps {
   checked?: boolean;
   required?: boolean;
   disabled?: boolean;
-  type: "text" | "integer" | "date" | "password"
+  type: "text" | "integer" | "date" | "password";
   customStyling?: string;
 }
 
-export function Field({ placeholder = "", name, id, onChange, checked = false, required = false, disabled = false, type, customStyling = "", value = "", min = "", max = "" } : FieldProps) {
+export function Field({ placeholder = "", name, id, onChange, checked = false, required = false, disabled = false, type, customStyling = "", value = "", min = "", max = "" }: FieldProps) {
   return (
     <input className={`block w-full min-w-0 rounded-xl border px-3 py-2.5 text-sm text-black placeholder:text-black disabled:cursor-not-allowed disabled:opacity-60 ${customStyling}`} type={type} placeholder={placeholder} name={name} id={id} onChange={onChange} value={value} min={min} max={max} checked={checked} required={required} disabled={disabled}/>
   )

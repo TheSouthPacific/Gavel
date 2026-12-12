@@ -6,6 +6,7 @@ import { SecondaryButton } from '@/components/buttons/SecondaryButton';
 import { Label } from '@/components/fields/Label';
 import { Field } from '@/components/fields/Field';
 import { Select } from '@/components/fields/Select';
+import { VoteEntry } from '@/components/entries/VoteEntry';
 import { useState } from "react";
 
 const tableHeaders = ["ID", "Title", "Type", "Status", "Start", "End", "Turnout", "Aye", "Nay", "Abstain", "Did Not Vote", "Vote Topic", "Debate Topic"]
@@ -64,12 +65,6 @@ export function Votes() {
               </tr>
             </thead>
             <tbody>
-              <tr className="align-top">
-                <td className="px-3 py-2.5">A0000.00</td>
-                <td className="px-3 py-2.5">Test Vote Entry</td>
-                <td className="px-3 py-2.5">Test</td>
-                <td className="px-3 py-2.5"></td>
-              </tr>
             </tbody>
           </table>
         </div>
