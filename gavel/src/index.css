@@ -10,6 +10,9 @@
   --color-primarysecondary: #0D7EBD;    /* Hover/focus state for primary blue */
   --color-secondaryprimary: #FF9900;    /* Secondary orange for project */
   --color-secondarysecondary: #E08500;  /* Hover/focus state for secondary orange */
+  --color-primarygreen: #10B981;        /* Green for project */
+  --color-primaryred: #F43F5E;          /* Red for project */
+  --color-primaryamber: #F59E0B;        /* Amber for project */
 }
 
 html, body, #root {
@@ -30,4 +33,28 @@ html, body, #root {
 
 .hide-scrollbar::-webkit-scrollbar {
   display: none;
+}
+
+/* CSS for nav element view transitions and their fade in and out */
+
+.page-content {
+  view-transition-name: page-content;
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+}
+
+::view-transition-old(page-content),
+::view-transition-new(page-content) {
+  animation-duration: 200ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
 }

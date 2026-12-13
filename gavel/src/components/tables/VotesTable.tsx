@@ -1,0 +1,63 @@
+import { useEffect, useState } from 'react';
+import { getVotes } from '@/features/votes/fetchVotes';
+import { VoteEntry, type VoteEntryProps } from '@/components/entries/VoteEntry';
+import { LoadingOverlay } from '@/interface/layout/LoadingOverlay';
+import { ErrorOverlay } from '@/interface/layout/ErrorOverlay';
+
+export function VotesTable() {
+  const [votes, setVotes] = useState<VoteEntryProps[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState<string | null>(null);
+
+  useEffect(() => {
+    async function loadVotes() {
+      try {
+        console.log("Fetching votes.")
+        const data = await getVotes();
+        setVotes(data);
+      } catch (err) {
+        console.error("There was an error fetching votes:", err);
+        setError("Failed to fetch votes.");
+      } finally {
+        setLoading(false);
+      }
+    }
+
+    loadVotes();
+  }, []);
+
+  if (loading) {
+    return <LoadingOverlay text="Loading votes..." />;
+  }
+
+  if (error) {
+    return <ErrorOverlay text="There was an error fetching votes" />;
+  }
+
+  return (
+
+    <table aria-label="Votes table" className="w-full h-full min-w-6xl table-auto border-separate border-spacing-0 rounded-xl border text-sm">
+      <thead>
+        <tr className="border-b">
+          <th className="px-3 py-2.5">ID</th>
+          <th className="px-3 py-2.5">Title</th>
+          <th className="px-3 py-2.5">Status</th>
+          <th className="px-3 py-2.5">Start</th>
+          <th className="px-3 py-2.5">End</th>
+          <th className="px-3 py-2.5">Turnout</th>
+          <th className="px-3 py-2.5">Aye</th>
+          <th className="px-3 py-2.5">Nay</th>
+          <th className="px-3 py-2.5">Abstain</th>
+          <th className="px-3 py-2.5">DNV</th>
+          <th className="px-3 py-2.5">Vote</th>
+          <th className="px-3 py-2.5">Debate</th>
+        </tr>
+      </thead>
+      <tbody className="divide-y">
+        {votes.map((vote) => (
+          <VoteEntry key={vote.id} {...vote} />
+        ))}
+      </tbody>
+    </table>
+  );
+}

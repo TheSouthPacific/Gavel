@@ -26,9 +26,9 @@ export function Header({ title }: HeaderProps) {
       : email?.replace(/(?:@|\.)gavel-tsp\.web\.app$/i, '') ?? user?.displayName ?? '';
 
   return (
-    <header className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 border-b border-border-subtle px-3 py-3 sm:px-4">
-      <h1 className="text-2xl font-bold sm:text-3xl">{title}</h1>
-      <div className="flex flex-col items-end text-right sm:max-w-none">
+    <header className="flex min-w-0 flex-wrap items-center justify-between gap-x-3 gap-y-1 border-b border-border-subtle px-3 py-3 sm:px-4">
+      <h1 className="min-w-0 text-2xl font-bold sm:text-3xl">{title}</h1>
+      <div className="flex min-w-0 flex-col items-end text-right sm:max-w-[50%]">
         <span className="max-w-full truncate text-xs font-bold sm:text-sm">{name}</span>
         {role && <span className="max-w-full text-[0.7rem] sm:text-xs">{role}</span>}
       </div>
