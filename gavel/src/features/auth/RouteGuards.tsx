@@ -22,14 +22,14 @@ export function RequireAuth() {
 }
 
 export function PublicOnly() {
-  const { isAuthenticated, loading } = useAuth();
+  const { isAuthenticated, loading, devAuthBypass } = useAuth();
   const location = useLocation();
 
   if (loading) {
     return <AuthLoading />;
   }
 
-  if (isAuthenticated) {
+  if (isAuthenticated && !devAuthBypass) {
     const state = location.state as { from?: unknown } | null;
     const from = typeof state?.from === 'string' && state.from.startsWith('/') && !state.from.startsWith('//')
       ? state.from
