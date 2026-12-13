@@ -1,4 +1,4 @@
-interface VoteEntryProps {
+export interface VoteEntryProps {
   id: `A${string}`;
   title: string;
   status: "Passed" | "Failed";
