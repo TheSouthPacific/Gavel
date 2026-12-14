@@ -12,7 +12,7 @@ export function VotesTable() {
   useEffect(() => {
     async function loadVotes() {
       try {
-        console.log("Fetching votes.")
+        console.log("Fetching votes.");
         const data = await getVotes();
         setVotes(data);
       } catch (err) {
@@ -35,26 +35,25 @@ export function VotesTable() {
   }
 
   return (
-
-    <div className="h-full w-full min-w-6xl overflow-auto rounded-xl border">
-      <table aria-label="Votes table" className="w-full min-w-6xl table-auto border-separate border-spacing-0 text-sm">
+    <div className="h-full w-full min-w-6xl overflow-hidden rounded-xl border border-border-subtle">
+      <table aria-label="Votes table" className="w-full min-w-6xl table-auto border-collapse text-sm">
         <thead>
-          <tr className="border-b">
-            <th className="px-3 py-2.5">ID</th>
-            <th className="px-3 py-2.5">Title</th>
-            <th className="px-3 py-2.5">Status</th>
-            <th className="px-3 py-2.5">Start</th>
-            <th className="px-3 py-2.5">End</th>
-            <th className="px-3 py-2.5">Turnout</th>
-            <th className="px-3 py-2.5">Aye</th>
-            <th className="px-3 py-2.5">Nay</th>
-            <th className="px-3 py-2.5">Abstain</th>
-            <th className="px-3 py-2.5">No Vote</th>
-            <th className="px-3 py-2.5">Vote</th>
-            <th className="px-3 py-2.5">Debate</th>
+          <tr className="border-b border-border-subtle">
+            <th className="text-center px-3 py-2.5">ID</th>
+            <th className="text-center px-3 py-2.5">Title</th>
+            <th className="text-center px-3 py-2.5">Status</th>
+            <th className="text-center px-3 py-2.5">Start</th>
+            <th className="text-center px-3 py-2.5">End</th>
+            <th className="text-center px-3 py-2.5">Turnout</th>
+            <th className="text-center px-3 py-2.5">Aye</th>
+            <th className="text-center px-3 py-2.5">Nay</th>
+            <th className="text-center px-3 py-2.5">Abstain</th>
+            <th className="text-center px-3 py-2.5">No Vote</th>
+            <th className="text-center px-3 py-2.5">Vote</th>
+            <th className="text-center px-3 py-2.5">Debate</th>
           </tr>
         </thead>
-        <tbody className="divide-y">
+        <tbody className="divide-y divide-border-subtle align-top">
           {votes.map((vote) => (
             <VoteEntry key={vote.id} {...vote} />
           ))}
