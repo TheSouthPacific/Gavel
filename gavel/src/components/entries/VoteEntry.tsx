@@ -1,3 +1,5 @@
+import { LinkButton } from '@/components/buttons/LinkButton'
+
 export interface VoteEntryProps {
   id: `A${string}`;
   title: string;
@@ -13,7 +15,7 @@ export interface VoteEntryProps {
   debatetopic: `https://thesouthpacific.org/t/${number}`;
 }
 
-const cellClass = "text-center px-3 py-2.5";
+const cellClass = "align-middle text-center px-3 py-2.5";
 
 function formatDateTime(date: Date) {
   return date.toLocaleString("en-GB", {
@@ -26,10 +28,6 @@ function formatDateTime(date: Date) {
     hour12: false,
     timeZoneName: "short",
   });
-}
-
-function getTopicId(url: string) {
-  return url.split("/").pop() ?? url;
 }
 
 export function VoteEntry({ id, title, status, start, end, turnout, aye, nay, abstain, didnotvote, votetopic, debatetopic }: VoteEntryProps) {
@@ -46,14 +44,10 @@ export function VoteEntry({ id, title, status, start, end, turnout, aye, nay, ab
       <td className={`font-bold text-primaryamber ${cellClass}`}>{abstain}</td>
       <td className={`font-bold ${cellClass}`}>{didnotvote}</td>
       <td className={cellClass}>
-        <a href={votetopic}target="_blank" rel="noopener noreferrer" className="underline">
-          #{getTopicId(votetopic)}
-        </a>
+        <LinkButton link={votetopic} />
       </td>
       <td className={cellClass}>
-        <a href={debatetopic} target="_blank" rel="noopener noreferrer" className="underline">
-          #{getTopicId(debatetopic)}
-        </a>
+        <LinkButton link={debatetopic} />
       </td>
     </tr>
   );
