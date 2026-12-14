@@ -3,7 +3,7 @@ import { LinkButton } from '@/components/buttons/LinkButton'
 export interface VoteEntryProps {
   id: `A${string}`;
   title: string;
-  status: "Passed" | "Failed";
+  status: "Passed" | "At Vote" | "Failed";
   start: Date;
   end: Date;
   turnout: number;
@@ -30,12 +30,27 @@ function formatDateTime(date: Date) {
   });
 }
 
+function setStatusColour(status: "Passed" | "At Vote" | "Failed") {
+  if (status === "Passed") {
+    return "text-primarygreen";
+  }
+  else if (status === "At Vote") {
+    return "text-primaryamber";
+  }
+  else if (status === "Failed") {
+    return "text-primaryred";
+  }
+  else {
+    return "";
+  }
+}
+
 export function VoteEntry({ id, title, status, start, end, turnout, aye, nay, abstain, didnotvote, votetopic, debatetopic }: VoteEntryProps) {
   return (
     <tr className="align-top border-b border-border-subtle">
       <td className={cellClass}>{id}</td>
       <td className={cellClass}>{title}</td>
-      <td className={cellClass}>{status}</td>
+      <td className={`${setStatusColour(status)} ${cellClass}`}>{status}</td>
       <td className={cellClass}>{formatDateTime(start)}</td>
       <td className={cellClass}>{formatDateTime(end)}</td>
       <td className={`font-bold ${cellClass}`}>{turnout}</td>
