@@ -36,28 +36,30 @@ export function VotesTable() {
 
   return (
 
-    <table aria-label="Votes table" className="w-full h-full min-w-6xl table-auto border-separate border-spacing-0 rounded-xl border text-sm">
-      <thead>
-        <tr className="border-b">
-          <th className="px-3 py-2.5">ID</th>
-          <th className="px-3 py-2.5">Title</th>
-          <th className="px-3 py-2.5">Status</th>
-          <th className="px-3 py-2.5">Start</th>
-          <th className="px-3 py-2.5">End</th>
-          <th className="px-3 py-2.5">Turnout</th>
-          <th className="px-3 py-2.5">Aye</th>
-          <th className="px-3 py-2.5">Nay</th>
-          <th className="px-3 py-2.5">Abstain</th>
-          <th className="px-3 py-2.5">DNV</th>
-          <th className="px-3 py-2.5">Vote</th>
-          <th className="px-3 py-2.5">Debate</th>
-        </tr>
-      </thead>
-      <tbody className="divide-y">
-        {votes.map((vote) => (
-          <VoteEntry key={vote.id} {...vote} />
-        ))}
-      </tbody>
-    </table>
+    <div className="h-full w-full min-w-6xl overflow-auto rounded-xl border">
+      <table aria-label="Votes table" className="w-full min-w-6xl table-auto border-separate border-spacing-0 text-sm">
+        <thead>
+          <tr className="border-b">
+            <th className="px-3 py-2.5">ID</th>
+            <th className="px-3 py-2.5">Title</th>
+            <th className="px-3 py-2.5">Status</th>
+            <th className="px-3 py-2.5">Start</th>
+            <th className="px-3 py-2.5">End</th>
+            <th className="px-3 py-2.5">Turnout</th>
+            <th className="px-3 py-2.5">Aye</th>
+            <th className="px-3 py-2.5">Nay</th>
+            <th className="px-3 py-2.5">Abstain</th>
+            <th className="px-3 py-2.5">No Vote</th>
+            <th className="px-3 py-2.5">Vote</th>
+            <th className="px-3 py-2.5">Debate</th>
+          </tr>
+        </thead>
+        <tbody className="divide-y">
+          {votes.map((vote) => (
+            <VoteEntry key={vote.id} {...vote} />
+          ))}
+        </tbody>
+      </table>
+    </div>
   );
 }
