@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { getVotes } from '@/features/votes/fetchVotes';
-import { VoteEntry, type VoteEntryProps } from '@/components/entries/VoteEntry';
+import { VoteEntry, type VoteEntryProps } from '@/components/entries/votes/VoteEntry';
 import { LoadingOverlay } from '@/interface/layout/LoadingOverlay';
 import { ErrorOverlay } from '@/interface/layout/ErrorOverlay';
 

@@ -1,6 +1,6 @@
 import { Footer } from '@/interface/layout/app/Footer';
 import { Header } from '@/interface/layout/app/Header';
-import { VotesTable } from '@/components/tables/VotesTable';
+import { VotesTable } from '@/components/tables/votes/VotesTable';
 // import { VotesSearchForm } from '@/components/forms/VotesSearchForm';
 // import { ConstructionOverlay } from '@/interface/layout/ConstructionOverlay';
 

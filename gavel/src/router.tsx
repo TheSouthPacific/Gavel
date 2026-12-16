@@ -4,9 +4,9 @@ import { AuthLayout } from '@/interface/layout/login/AuthLayout';
 import { Login } from '@/interface/pages/Login';
 import { Dashboard } from '@/interface/pages/Dashboard';
 import { Formatter } from '@/interface/pages/Formatter';
-import { Votes } from '@/interface/pages/Votes';
-import { Debates } from '@/interface/pages/Debates';
-import { Legislators } from '@/interface/pages/Legislators';
+import { Votes } from '@/interface/pages/votes/Votes';
+import { Debates } from '@/interface/pages/debates/Debates';
+import { Legislators } from '@/interface/pages/legislators/Legislators';
 import { PublicOnly, RequireAuth } from '@/features/auth/RouteGuards';
 
 export const router = createBrowserRouter([

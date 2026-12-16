@@ -1,6 +1,6 @@
 import { collection, getDocs, Timestamp } from 'firebase/firestore';
 import { firestore } from '@/firebase';
-import type { VoteEntryProps } from '@/components/entries/VoteEntry';
+import type { VoteEntryProps } from '@/components/entries/votes/VoteEntry';
 
 function parseFirestoreDate(value: unknown): Date {
   if (value instanceof Timestamp) return value.toDate();
