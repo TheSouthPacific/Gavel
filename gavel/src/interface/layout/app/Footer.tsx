@@ -1,7 +1,7 @@
 export function Footer() {
   return (
     <footer className="hidden md:flex flex-wrap items-center justify-between border-t border-border-subtle px-3 py-3 sm:px-4 text-center text-xs text-text-main">
-      <p className="text-sm font-bold">v0.1.0</p>
+      <p className="text-sm font-bold">&copy; 2026 The South Pacific</p>
       <p className="text-sm font-bold">Developed and maintained by BlockBuster2K43</p>
     </footer>
   );
