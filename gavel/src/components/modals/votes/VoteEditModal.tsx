@@ -7,8 +7,8 @@ import { useState } from "react";
 
 export function VoteAddModal() {
   return (
-    <dialog id="voteEditModal" className="flex flex-col max-h-md max-w-md bg-white rounded-xl border border-border-subtle">
-
+    <dialog aria-label="voteEditModal" id="voteEditModal" className="flex flex-col max-h-md max-w-md bg-white rounded-xl border border-border-subtle">
+      <div aria-label="voteEditModalInfo"></div>
     </dialog>
   )
 }
