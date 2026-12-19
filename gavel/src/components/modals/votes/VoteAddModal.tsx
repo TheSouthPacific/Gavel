@@ -7,7 +7,7 @@ import { useState } from "react";
 
 export function VoteAddModal() {
   return (
-    <dialog id="voteAddModal" className="max-h-md max-w-md bg-white rounded-xl border border-border-subtle">
+    <dialog id="voteAddModal" className="flex flex-col max-h-md max-w-md bg-white rounded-xl border border-border-subtle">
 
     </dialog>
   )
