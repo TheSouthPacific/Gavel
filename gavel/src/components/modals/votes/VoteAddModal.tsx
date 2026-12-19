@@ -5,16 +5,10 @@ import { PrimaryButton } from '@/components/buttons/PrimaryButton';
 import { SecondaryButton } from '@/components/buttons/SecondaryButton';
 import { useState } from "react";
 
-function handleOpen() {
-
-}
-
-function handleClose() {
-
-}
-
 export function VoteAddModal() {
   return (
-    
+    <dialog id="voteAddModal" className="max-h-md max-w-md bg-white rounded-xl border border-border-subtle">
+
+    </dialog>
   )
 }

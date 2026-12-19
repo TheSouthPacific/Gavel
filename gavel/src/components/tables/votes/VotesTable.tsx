@@ -51,6 +51,8 @@ export function VotesTable() {
             <th className="text-center px-3 py-2.5">No Vote</th>
             <th className="text-center px-3 py-2.5">Vote</th>
             <th className="text-center px-3 py-2.5">Debate</th>
+            <th className="text-center px-3 py-2.5">Edit</th>
+            <th className="text-center px-3 py-2.5">Delete</th>
           </tr>
         </thead>
         <tbody className="divide-y divide-border-subtle align-top">

@@ -1,4 +1,6 @@
 import { LinkButton } from '@/components/buttons/LinkButton'
+import { EditButton } from '@/components/buttons/EditButton'
+import { DeleteButton } from '@/components/buttons/DeleteButton'
 
 export interface VoteEntryProps {
   id: `A${string}`;
@@ -59,10 +61,16 @@ export function VoteEntry({ id, title, status, start, end, turnout, aye, nay, ab
       <td className={`font-bold text-primaryamber ${cellClass}`}>{abstain}</td>
       <td className={`font-bold ${cellClass}`}>{didnotvote}</td>
       <td className={cellClass}>
-        <LinkButton link={votetopic} />
+        <LinkButton link={votetopic} type="Vote" />
       </td>
       <td className={cellClass}>
-        <LinkButton link={debatetopic} />
+        <LinkButton link={debatetopic} type="Debate" />
+      </td>
+      <td className={cellClass}>
+        <EditButton />
+      </td>
+      <td className={cellClass}>
+        <DeleteButton />
       </td>
     </tr>
   );
