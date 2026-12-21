@@ -27,9 +27,9 @@ export function Header({ title }: HeaderProps) {
       : email?.replace(/(?:@|\.)gavel-tsp\.web\.app$/i, '') ?? user?.displayName ?? '';
 
   return (
-    <header className="flex min-w-0 flex-wrap items-center justify-between gap-x-3 gap-y-1 border-b border-border-subtle px-3 py-3 sm:px-4">
+    <header className="flex min-h-16 min-w-0 items-center justify-between gap-x-3 border-b border-border-subtle px-3 py-3 sm:px-4">
       <h1 className="min-w-0 text-2xl font-bold sm:text-3xl">{title}</h1>
-      <div className="flex min-w-0 items-center gap-2">
+      <div className="flex min-w-0 items-center gap-x-2">
         {title === 'Votes' && <AddButton />}
         <div className="flex min-w-0 flex-col items-end text-right">
           <span className="whitespace-nowrap text-xs font-bold sm:text-sm">{name}</span>
