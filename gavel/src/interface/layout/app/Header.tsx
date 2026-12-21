@@ -30,7 +30,7 @@ export function Header({ title }: HeaderProps) {
     <header className="flex min-h-16 min-w-0 items-center justify-between gap-x-3 border-b border-border-subtle px-3 py-3 sm:px-4">
       <h1 className="min-w-0 text-2xl font-bold sm:text-3xl">{title}</h1>
       <div className="flex min-w-0 items-center gap-x-2">
-        {title === 'Votes' && <AddButton />}
+        {title === 'Votes' && <AddButton modalID="voteAddModal" />}
         <div className="flex min-w-0 flex-col items-end text-right">
           <span className="whitespace-nowrap text-xs font-bold sm:text-sm">{name}</span>
           {role && <span className="whitespace-nowrap text-[0.7rem] sm:text-xs">{role}</span>}

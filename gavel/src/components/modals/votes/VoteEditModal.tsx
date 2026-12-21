@@ -5,7 +5,7 @@ import { PrimaryButton } from '@/components/buttons/PrimaryButton';
 import { SecondaryButton } from '@/components/buttons/SecondaryButton';
 import { useState } from "react";
 
-export function VoteAddModal() {
+export function VoteEditModal() {
   return (
     <dialog aria-label="voteEditModal" id="voteEditModal" className="flex flex-col max-h-md max-w-md bg-white rounded-xl border border-border-subtle">
       <form id="voteEditForm">
@@ -30,7 +30,7 @@ export function VoteAddModal() {
           <Field name="voteAbstain" id="voteAbstain" required type="integer" />
         </div>
         <div className="">
-          <PrimaryButton text="Submit" name="submitButton" form="votesSearchForm" type="submit" customStyling="" />
+          <PrimaryButton text="Submit" name="submitButton" form="voteAddForm" type="submit" customStyling="" />
         </div>
       </form>
     </dialog>

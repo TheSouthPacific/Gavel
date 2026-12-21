@@ -1,6 +1,7 @@
 import { Footer } from '@/interface/layout/app/Footer';
 import { Header } from '@/interface/layout/app/Header';
 import { VotesTable } from '@/components/tables/votes/VotesTable';
+import { VoteAddModal } from '@/components/modals/votes/VoteAddModal';
 // import { VotesSearchForm } from '@/components/forms/VotesSearchForm';
 // import { ConstructionOverlay } from '@/interface/layout/ConstructionOverlay';
 
@@ -24,6 +25,8 @@ export function Votes() {
       </div> */}
 
       {/* <ConstructionOverlay /> */}
+
+      <VoteAddModal />
 
       <Footer />
     </div>
