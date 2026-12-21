@@ -4,6 +4,7 @@ import { Select } from '@/components/fields/Select';
 import { PrimaryButton } from '@/components/buttons/PrimaryButton';
 import { X } from 'lucide-react';
 import { useRef } from 'react';
+import { SecondaryButton } from '@/components/buttons/SecondaryButton';
 
 export function VoteAddModal() {
   const dialogRef = useRef<HTMLDialogElement>(null);
@@ -19,7 +20,7 @@ export function VoteAddModal() {
             <h2 id="voteAddModalTitle" className="text-lg font-bold text-black">Add Vote</h2>
             <p className="mt-0.5 text-sm text-gray-500">Please enter vote information below</p>
           </div>
-          <button type="button" aria-label="Close add vote modal" onClick={() => dialogRef.current?.close()} className="inline-flex size-9 shrink-0 items-center justify-center rounded-lg text-gray-500 hover:bg-surface-hover hover:text-black focus:outline-2 focus:outline-offset-2 focus:outline-text-black">
+          <button type="button" aria-label="Close add vote modal" onClick={() => dialogRef.current?.close()} className="inline-flex size-9 shrink-0 items-center justify-center rounded-lg text-gray-500 hover:bg-text-black hover:text-black focus:outline-2 focus:outline-offset-2 focus:outline-text-black">
             <X size={18} />
           </button>
         </div>
@@ -62,8 +63,9 @@ export function VoteAddModal() {
 
           <fieldset className="grid gap-3">
             <legend className="mb-1 text-sm font-semibold text-black">Vote totals</legend>
-            <div className="grid gap-3 sm:grid-cols-4">
+            <div className="grid gap-3 sm:grid-cols-5">
               {[
+                { label: 'Turnout', name: 'voteTurnout', id: 'voteTurnout' },
                 { label: 'No vote', name: 'voteNoVote', id: 'voteNoVote' },
                 { label: 'Abstain', name: 'voteAbstain', id: 'voteAbstain' },
                 { label: 'Aye', name: 'voteAye', id: 'voteAye' },
@@ -82,21 +84,19 @@ export function VoteAddModal() {
             <div className="grid gap-4 sm:grid-cols-2">
               <div className="grid gap-1.5">
                 <Label text="Vote vote topic" htmlFor="voteVoteTopic" />
-                <Field name="voteVoteTopic" id="voteVoteTopic" required type="text" />
+                <Field name="voteVoteTopic" id="voteVoteTopic" placeholder="Please enter the specific topic ID" required type="text" />
               </div>
               <div className="grid gap-1.5">
                 <Label text="Vote debate topic" htmlFor="voteDebateTopic" />
-                <Field name="voteDebateTopic" id="voteDebateTopic" required type="text" />
+                <Field name="voteDebateTopic" id="voteDebateTopic" placeholder="Please enter the specific topic ID" required type="text" />
               </div>
             </div>
           </fieldset>
         </div>
 
         <div className="flex justify-end gap-2 border-t border-border-subtle px-5 py-4">
-          <button type="button" onClick={() => dialogRef.current?.close()} className="rounded-xl border border-border-subtle bg-white px-4 py-2.5 text-sm text-black hover:bg-surface-hover">
-            Cancel
-          </button>
-          <PrimaryButton text="Add vote" name="submitButton" form="voteAddForm" type="submit" />
+          <SecondaryButton text="Cancel" name="cancelButton" type="button" onClick={() => dialogRef.current?.close()} />
+          <PrimaryButton text="Submit" name="submitButton" form="voteAddForm" type="submit" />
         </div>
       </form>
     </dialog>
