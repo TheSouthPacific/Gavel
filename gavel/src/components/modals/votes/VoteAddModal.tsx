@@ -8,6 +8,7 @@ import { X } from 'lucide-react';
 import { addVote } from '@/features/votes/addVote';
 import { LoadingOverlay } from '@/interface/layout/LoadingOverlay';
 import { ErrorOverlay } from '@/interface/layout/ErrorOverlay';
+import { SuccessOverlay } from '@/interface/layout/SuccessOverlay';
 
 export function VoteAddModal() {
   const [voteID, setVoteID] = useState("");
@@ -25,6 +26,7 @@ export function VoteAddModal() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(false);
   const [errorMessage, setErrorMessage] = useState("");
+  const [success, setSuccess] = useState(false);
 
   function handleReset() {
     setVoteID("");
@@ -44,39 +46,44 @@ export function VoteAddModal() {
   const dialogRef = useRef<HTMLDialogElement>(null);
 
   useEffect(() => {
-    if (!error) return;
+    if (!error && !success) return;
 
     const timeoutID = window.setTimeout(() => {
       setError(false);
       setErrorMessage("");
       setLoading(false);
+      setSuccess(false);
       dialogRef.current?.close();
     }, 10_000);
 
     return () => window.clearTimeout(timeoutID);
-  }, [error]);
+  }, [error, success]);
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
 
     try {
-      console.log("Submitting new vote entry");
       setError(false);
+      setErrorMessage("");
+      setSuccess(false);
       setLoading(true);
+      console.log("Submitting new vote entry");
       await addVote(new FormData(event.currentTarget));
-      setLoading(false);
+      console.log("New vote entry submitted");
       handleReset();
-      dialogRef.current?.close();
+      setLoading(false);
+      setSuccess(true);
     } catch (error: unknown) {
       console.error('Error adding vote entry:', error);
       setLoading(false);
+      setSuccess(false);
       setError(true);
       setErrorMessage(error instanceof Error ? error.message : String(error));
     }
   }
 
   return (
-    <dialog ref={dialogRef} aria-labelledby="voteAddModalTitle" id="voteAddModal" onClose={() => {setLoading(false); setError(false); handleReset();}} className="fixed m-auto max-h-[calc(100dvh-2rem)] w-[calc(100%-2rem)] max-w-xl overflow-y-auto rounded-xl border border-border-subtle bg-white p-0 shadow-xl backdrop:bg-black/40" onClick={(event) => {if (event.target === event.currentTarget) dialogRef.current?.close()}}>
+    <dialog ref={dialogRef} aria-labelledby="voteAddModalTitle" id="voteAddModal" onClose={() => {setLoading(false); setError(false); setErrorMessage(""); setSuccess(false); handleReset();}} className="fixed m-auto max-h-[calc(100dvh-2rem)] w-[calc(100%-2rem)] max-w-xl overflow-y-auto rounded-xl border border-border-subtle bg-white p-0 shadow-xl backdrop:bg-black/40" onClick={(event) => {if (event.target === event.currentTarget) dialogRef.current?.close()}}>
       <form id="voteAddForm" onSubmit={handleSubmit} onReset={handleReset} aria-busy={loading} className="flex min-h-80 flex-col">
         <div className="flex items-center justify-between border-b border-border-subtle px-5 py-4">
           <div>
@@ -92,6 +99,8 @@ export function VoteAddModal() {
           <LoadingOverlay text="Submitting new vote entry..." />
         ) : error ? (
           <ErrorOverlay text={errorMessage} />
+        ) : success ? (
+          <SuccessOverlay text="New vote entry successfully submitted" />
         ) : (
           <div className="grid gap-5 px-5 py-5">
           <fieldset className="grid gap-3">
@@ -163,7 +172,7 @@ export function VoteAddModal() {
           </div>
         )}
 
-        {!loading && !error && (
+        {!loading && !error && !success && (
           <div className="flex justify-end gap-2 border-t border-border-subtle px-5 py-4">
             <SecondaryButton text="Cancel" name="cancelButton" type="button" onClick={() => {handleReset(); dialogRef.current?.close()}} />
             <PrimaryButton text="Submit" name="submitButton" form="voteAddForm" type="submit" />
