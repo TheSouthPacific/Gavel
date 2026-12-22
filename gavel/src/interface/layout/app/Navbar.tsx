@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { NavLink, useLocation } from 'react-router-dom';
-import { ChevronRight, FolderCheck, FolderSymlink, LayoutGrid, LogOut, MessagesCircle, Newspaper, Pencil, PencilOff, PencilRuler, PencilSparkles, Presentation, Settings, Table2, UserRoundGroup, Vote } from 'lucide-react';
+import { ChevronRight, FolderCheck, FolderSymlink, LayoutGrid, LogOut, MessagesCircle, Newspaper, PencilRuler, Presentation, Settings, UserRoundGroup, Vote } from 'lucide-react';
 import { NavButton } from '@/components/buttons/NavButton';
 
 const navigation = [
