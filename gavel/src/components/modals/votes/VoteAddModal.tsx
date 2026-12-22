@@ -67,9 +67,9 @@ export function VoteAddModal() {
       setErrorMessage("");
       setSuccess(false);
       setLoading(true);
-      console.log("Submitting new vote entry");
+      console.log('Submitting new vote entry');
       await addVote(new FormData(event.currentTarget));
-      console.log("New vote entry submitted");
+      console.log('New vote entry submitted');
       handleReset();
       setLoading(false);
       setSuccess(true);
@@ -161,11 +161,11 @@ export function VoteAddModal() {
             <div className="grid gap-4 sm:grid-cols-2">
               <div className="grid gap-1.5">
                 <Label text="Vote vote topic" htmlFor="voteVoteTopic" />
-                <Field name="votetopic" id="voteVoteTopic" placeholder="Please enter the specific topic ID" required type="text" value={voteVoteTopic} onChange={(e) => setVoteVoteTopic(e.target.value)} />
+                <Field name="votetopic" id="voteVoteTopic" placeholder="Please enter the specific topic ID" required type="integer" value={voteVoteTopic} onChange={(e) => setVoteVoteTopic(e.target.value)} />
               </div>
               <div className="grid gap-1.5">
                 <Label text="Vote debate topic" htmlFor="voteDebateTopic" />
-                <Field name="debatetopic" id="voteDebateTopic" placeholder="Please enter the specific topic ID" required type="text" value={voteDebateTopic} onChange={(e) => setVoteDebateTopic(e.target.value)} />
+                <Field name="debatetopic" id="voteDebateTopic" placeholder="Please enter the specific topic ID" required type="integer" value={voteDebateTopic} onChange={(e) => setVoteDebateTopic(e.target.value)} />
               </div>
             </div>
           </fieldset>
