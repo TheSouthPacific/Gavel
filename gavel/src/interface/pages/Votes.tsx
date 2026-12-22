@@ -1,9 +1,9 @@
 import { Footer } from '@/interface/layout/app/Footer';
 import { Header } from '@/interface/layout/app/Header';
-import { VotesTable } from '@/components/tables/votes/VotesTable';
-import { VoteAddModal } from '@/components/modals/votes/VoteAddModal';
+// import { VotesTable } from '@/components/tables/votes/VotesTable';
+// import { VoteAddModal } from '@/components/modals/votes/VoteAddModal';
 // import { VotesSearchForm } from '@/components/forms/VotesSearchForm';
-// import { ConstructionOverlay } from '@/interface/layout/ConstructionOverlay';
+import { ConstructionOverlay } from '@/interface/layout/ConstructionOverlay';
 
 export function Votes() {
 
@@ -11,9 +11,9 @@ export function Votes() {
     <div className="flex h-full w-full min-h-0 flex-col overflow-hidden">
       <Header title="Votes" />
 
-      <div className="flex flex-col h-full w-full min-h-0 min-w-0 overflow-x-auto overflow-y-hidden px-3 py-3 sm:px-4 md:overflow-auto">
+      {/* <div className="flex flex-col h-full w-full min-h-0 min-w-0 overflow-x-auto overflow-y-hidden px-3 py-3 sm:px-4 md:overflow-auto">
         <VotesTable />
-      </div>
+      </div> */}
 
       {/* <div className="grid min-h-0 flex-1 overflow-y-auto md:grid-cols-[12rem_minmax(0,1fr)] md:overflow-hidden">
         <VotesSearchForm />
@@ -24,9 +24,9 @@ export function Votes() {
 
       </div> */}
 
-      {/* <ConstructionOverlay /> */}
+      <ConstructionOverlay />
 
-      <VoteAddModal />
+      {/* <VoteAddModal /> */}
 
       <Footer />
     </div>
