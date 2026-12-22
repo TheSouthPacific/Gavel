@@ -42,7 +42,6 @@ export function VoteAddModal() {
 
     try {
       await addVote(new FormData(event.currentTarget));
-      handleReset();
     } catch (error: unknown) {
       console.error('Adding new vote entry failed:', error)
     }
@@ -51,10 +50,7 @@ export function VoteAddModal() {
   const dialogRef = useRef<HTMLDialogElement>(null);
 
   return (
-    <dialog ref={dialogRef} aria-labelledby="voteAddModalTitle" id="voteAddModal" className="fixed m-auto max-h-[calc(100dvh-2rem)] w-[calc(100%-2rem)] max-w-xl overflow-y-auto rounded-xl border border-border-subtle bg-white p-0 shadow-xl backdrop:bg-black/40"
-      onClick={(event) => {
-        if (event.target === event.currentTarget) dialogRef.current?.close();
-      }}>
+    <dialog ref={dialogRef} aria-labelledby="voteAddModalTitle" id="voteAddModal" className="fixed m-auto max-h-[calc(100dvh-2rem)] w-[calc(100%-2rem)] max-w-xl overflow-y-auto rounded-xl border border-border-subtle bg-white p-0 shadow-xl backdrop:bg-black/40" onClick={(event) => {if (event.target === event.currentTarget) dialogRef.current?.close()}}>
       <form id="voteAddForm" onSubmit={handleSubmit} onReset={handleReset} className="flex flex-col">
         <div className="flex items-center justify-between border-b border-border-subtle px-5 py-4">
           <div>
