@@ -1,7 +1,11 @@
+import { LinkButton } from '@/components/buttons/LinkButton'
+import { EditButton } from '@/components/buttons/EditButton'
+import { DeleteButton } from '@/components/buttons/DeleteButton'
+
 export interface VoteEntryProps {
   id: `A${string}`;
   title: string;
-  status: "Passed" | "Failed";
+  status: "Passed" | "At Vote" | "Failed";
   start: Date;
   end: Date;
   turnout: number;
@@ -13,7 +17,7 @@ export interface VoteEntryProps {
   debatetopic: `https://thesouthpacific.org/t/${number}`;
 }
 
-const cellClass = "px-3 py-2.5";
+const cellClass = "align-middle text-center px-3 py-2.5";
 
 function formatDateTime(date: Date) {
   return date.toLocaleString("en-GB", {
@@ -28,32 +32,45 @@ function formatDateTime(date: Date) {
   });
 }
 
-function getTopicId(url: string) {
-  return url.split("/").pop() ?? url;
+function setStatusColour(status: "Passed" | "At Vote" | "Failed") {
+  if (status === "Passed") {
+    return "text-primarygreen";
+  }
+  else if (status === "At Vote") {
+    return "text-primaryamber";
+  }
+  else if (status === "Failed") {
+    return "text-primaryred";
+  }
+  else {
+    return "";
+  }
 }
 
 export function VoteEntry({ id, title, status, start, end, turnout, aye, nay, abstain, didnotvote, votetopic, debatetopic }: VoteEntryProps) {
   return (
-    <tr className="align-top">
+    <tr className="align-top border-b border-border-subtle">
       <td className={cellClass}>{id}</td>
       <td className={cellClass}>{title}</td>
-      <td className={cellClass}>{status}</td>
+      <td className={`${setStatusColour(status)} ${cellClass}`}>{status}</td>
       <td className={cellClass}>{formatDateTime(start)}</td>
       <td className={cellClass}>{formatDateTime(end)}</td>
-      <td className={cellClass}>{turnout}</td>
+      <td className={`font-bold ${cellClass}`}>{turnout}</td>
       <td className={`font-bold text-primarygreen ${cellClass}`}>{aye}</td>
       <td className={`font-bold text-primaryred ${cellClass}`}>{nay}</td>
       <td className={`font-bold text-primaryamber ${cellClass}`}>{abstain}</td>
       <td className={`font-bold ${cellClass}`}>{didnotvote}</td>
       <td className={cellClass}>
-        <a href={votetopic}target="_blank" rel="noopener noreferrer" className="underline">
-          #{getTopicId(votetopic)}
-        </a>
+        <LinkButton link={votetopic} type="Vote" />
       </td>
       <td className={cellClass}>
-        <a href={debatetopic} target="_blank" rel="noopener noreferrer" className="underline">
-          #{getTopicId(debatetopic)}
-        </a>
+        <LinkButton link={debatetopic} type="Debate" />
+      </td>
+      <td className={cellClass}>
+        <EditButton />
+      </td>
+      <td className={cellClass}>
+        <DeleteButton />
       </td>
     </tr>
   );

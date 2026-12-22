@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { NavLink, useLocation } from 'react-router-dom';
-import { ChevronRight, FolderCheck, FolderSymlink, LayoutGrid, LogOut, MessagesCircle, Newspaper, Pencil, PencilOff, PencilRuler, PencilSparkles, Presentation, Settings, Table2, UserRoundGroup, Vote } from 'lucide-react';
+import { ChevronRight, FolderCheck, FolderSymlink, LayoutGrid, LogOut, MessagesCircle, Newspaper, PencilRuler, Presentation, Settings, UserRoundGroup, Vote } from 'lucide-react';
 import { NavButton } from '@/components/buttons/NavButton';
 
 const navigation = [
@@ -13,27 +13,9 @@ const navigation = [
       { title: 'Vote Formatter', path: '/formatter/vote', icon: Vote },
     ],
   },
-  { title: 'Votes', icon: FolderCheck, path: '/votes', children: [
-      { title: 'Spreadsheet', path: '/votes', icon: Table2 },
-      { title: 'Add Vote', path: '/votes/add', icon: Pencil },
-      { title: 'Edit Vote', path: '/votes/add', icon: PencilSparkles },
-      { title: 'Delete Vote', path: '/votes/delete', icon: PencilOff },
-    ],
-  },
-  { title: 'Debates', icon: FolderSymlink,path: '/debates', children: [
-      { title: 'Spreadsheet', path: '/debates', icon: Table2 },
-      { title: 'Add Debate', path: '/debates/add', icon: Pencil },
-      { title: 'Edit Debate', path: '/debates/add', icon: PencilSparkles },
-      { title: 'Delete Debate', path: '/debates/delete', icon: PencilOff },
-    ],
-  },
-  { title: 'Legislators', icon: UserRoundGroup, path: '/legislators', children: [
-      { title: 'Spreadsheet', path: '/legislators', icon: Table2 },
-      { title: 'Add Legislator', path: '/debates/add', icon: Pencil },
-      { title: 'Edit Legislator', path: '/debates/add', icon: PencilSparkles },
-      { title: 'Delete Legislator', path: '/debates/delete', icon: PencilOff },
-    ],
-  },
+  { title: 'Votes', icon: FolderCheck, path: '/votes' },
+  { title: 'Debates', icon: FolderSymlink,path: '/debates' },
+  { title: 'Legislators', icon: UserRoundGroup, path: '/legislators' },
 ];
 
 interface NavbarProps {

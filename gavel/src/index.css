@@ -11,8 +11,11 @@
   --color-secondaryprimary: #FF9900;    /* Secondary orange for project */
   --color-secondarysecondary: #E08500;  /* Hover/focus state for secondary orange */
   --color-primarygreen: #10B981;        /* Green for project */
+  --color-secondarygreen: #059669;      /* Hover/focus state for green */
   --color-primaryred: #F43F5E;          /* Red for project */
+  --color-secondaryred: #E11D48;        /* Hover/focus state for red */
   --color-primaryamber: #F59E0B;        /* Amber for project */
+  --color-secondaryamber: #D97706;      /* Hover/focus state for amber */
 }
 
 html, body, #root {
