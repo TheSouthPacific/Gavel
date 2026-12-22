@@ -4,7 +4,7 @@ interface SuccessOverlayProps{
   text: string;
 }
 
-export function ErrorOverlay({ text }: SuccessOverlayProps) {
+export function SuccessOverlay({ text }: SuccessOverlayProps) {
   return (
     <div className="h-full w-full flex-1 flex flex-col items-center justify-center gap-2">
       <Check size={64} />
