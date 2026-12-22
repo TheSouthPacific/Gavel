@@ -1,4 +1,4 @@
-import { collection, where, query, doc, getDocs, setDoc } from 'firebase/firestore';
+import { collection, where, query, limit, doc, getDocs, setDoc } from 'firebase/firestore';
 import { firestore } from '@/firebase';
 
 export async function addVote(formData: FormData): Promise<void> {
@@ -13,10 +13,10 @@ export async function addVote(formData: FormData): Promise<void> {
   };
 
   const votesRef = collection(firestore, 'votes');
-  const q = query(votesRef, where('id', '!=', id));
+  const q = query(votesRef, where('id', '==', id), limit(1));
   const querySnapshot = await getDocs(q);
 
-  if (querySnapshot.size > 0) {
+  if (!querySnapshot.empty) {
     throw new Error('Vote entry with this Vote ID already exists');
   }
 
