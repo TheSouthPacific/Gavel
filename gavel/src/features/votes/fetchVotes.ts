@@ -30,9 +30,8 @@ export async function getVotes(): Promise<VoteEntryProps[]> {
         nay: data.nay ?? 0,
         abstain: data.abstain ?? 0,
         didnotvote: data.didnotvote ?? 0,
-        votetopic: data.votetopic as `https://thesouthpacific.org/t/${number}` ?? "https://thesouthpacific.org/c/assembly/8/none",
-        debatetopic: data.debatetopic as `https://thesouthpacific.org/t/${number}` ?? "https://thesouthpacific.org/c/assembly/8/none",
-        notes: data.notes ?? '',
+        votetopic: data.votetopic ?? 0,
+        debatetopic: data.debatetopic ?? 0,
       };
     });
 }

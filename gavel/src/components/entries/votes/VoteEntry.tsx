@@ -13,8 +13,8 @@ export interface VoteEntryProps {
   nay: number;
   abstain: number;
   didnotvote: number;
-  votetopic: `https://thesouthpacific.org/t/${number}`;
-  debatetopic: `https://thesouthpacific.org/t/${number}`;
+  votetopic: number;
+  debatetopic: number;
 }
 
 const cellClass = "align-middle text-center px-3 py-2.5";
@@ -61,10 +61,10 @@ export function VoteEntry({ id, title, status, start, end, turnout, aye, nay, ab
       <td className={`font-bold text-primaryamber ${cellClass}`}>{abstain}</td>
       <td className={`font-bold ${cellClass}`}>{didnotvote}</td>
       <td className={cellClass}>
-        <LinkButton link={votetopic} type="Vote" />
+        <LinkButton link={`https://thesouthpacific.org/t/${votetopic}`} type="Vote" />
       </td>
       <td className={cellClass}>
-        <LinkButton link={debatetopic} type="Debate" />
+        <LinkButton link={`https://thesouthpacific.org/t/${debatetopic}`} type="Debate" />
       </td>
       <td className={cellClass}>
         <EditButton />
