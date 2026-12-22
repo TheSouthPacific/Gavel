@@ -2,7 +2,7 @@ import { collection, where, query, limit, doc, getDocs, setDoc } from 'firebase/
 import { firestore } from '@/firebase';
 
 export async function addVote(formData: FormData): Promise<void> {
-  const id = formData.get('id');
+  const id = formData.get('voteID');
   if (typeof id !== 'string') {
     throw new Error('Vote ID is required');
   }
@@ -22,16 +22,16 @@ export async function addVote(formData: FormData): Promise<void> {
 
   await setDoc(doc(firestore, "votes", id), {
     id: id,
-    title: formData.get('title'),
-    status: formData.get('status'),
-    start: formData.get('start'),
-    end: formData.get('end'),
-    turnout: numberFromForm('turnout'),
-    aye: numberFromForm('aye'),
-    nay: numberFromForm('nay'),
-    abstain: numberFromForm('abstain'),
-    didnotvote: numberFromForm('didnotvote'),
-    votetopic: formData.get('votetopic'),
-    debatetopic: formData.get('debatetopic')
+    title: formData.get('voteTitle'),
+    status: formData.get('voteStatus'),
+    start: formData.get('voteStart'),
+    end: formData.get('voteEnd'),
+    turnout: numberFromForm('voteTurnout'),
+    aye: numberFromForm('voteAye'),
+    nay: numberFromForm('voteNay'),
+    abstain: numberFromForm('voteAbstain'),
+    didnotvote: numberFromForm('voteNoVote'),
+    votetopic: formData.get('voteVoteTopic'),
+    debatetopic: formData.get('voteDebateTopic')
   });
 }

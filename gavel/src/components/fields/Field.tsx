@@ -4,7 +4,7 @@ interface FieldProps {
   placeholder?: string;
   name: string;
   id: string;
-  value?: string;
+  value?: string | number;
   onChange?: ChangeEventHandler<HTMLInputElement>;
   min?: string;
   max?: string;
