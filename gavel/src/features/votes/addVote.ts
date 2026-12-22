@@ -13,7 +13,7 @@ export async function addVote(formData: FormData): Promise<void> {
   };
 
   await setDoc(doc(firestore, "votes", id), {
-    id,
+    id: id,
     title: formData.get('title'),
     status: formData.get('status'),
     start: formData.get('start'),
