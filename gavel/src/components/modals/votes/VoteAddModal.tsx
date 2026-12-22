@@ -1,3 +1,4 @@
+import { useState, type FormEvent } from 'react';
 import { Field } from '@/components/fields/Field';
 import { Label } from '@/components/fields/Label';
 import { Select } from '@/components/fields/Select';
@@ -5,8 +6,48 @@ import { PrimaryButton } from '@/components/buttons/PrimaryButton';
 import { X } from 'lucide-react';
 import { useRef } from 'react';
 import { SecondaryButton } from '@/components/buttons/SecondaryButton';
+import { addVote } from '@/features/votes/addVote';
 
 export function VoteAddModal() {
+  const [voteID, setVoteID] = useState("");
+  const [voteStatus, setVoteStatus] = useState("");
+  const [voteTitle, setVoteTitle] = useState("");
+  const [voteStart, setVoteStart] = useState("");
+  const [voteEnd, setVoteEnd] = useState("");
+  const [voteTurnout, setVoteTurnout] = useState(0);
+  const [voteNoVote, setVoteNoVote] = useState(0);
+  const [voteAbstain, setVoteAbstain] = useState(0);
+  const [voteAye, setVoteAye] = useState(0);
+  const [voteNay, setVoteNay] = useState(0);
+  const [voteVoteTopic, setVoteVoteTopic] = useState("");
+  const [voteDebateTopic, setVoteDebateTopic] = useState("");
+
+  function handleReset() {
+    setVoteID("");
+    setVoteStatus("");
+    setVoteTitle("");
+    setVoteStart("");
+    setVoteEnd("");
+    setVoteTurnout(0);
+    setVoteNoVote(0);
+    setVoteAbstain(0);
+    setVoteAye(0);
+    setVoteNay(0);
+    setVoteVoteTopic("");
+    setVoteDebateTopic("");
+  }
+
+  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+
+    try {
+      await addVote(new FormData(event.currentTarget));
+      handleReset();
+    } catch (error: unknown) {
+      console.error('Adding new vote entry failed:', error)
+    }
+  }
+
   const dialogRef = useRef<HTMLDialogElement>(null);
 
   return (
@@ -14,7 +55,7 @@ export function VoteAddModal() {
       onClick={(event) => {
         if (event.target === event.currentTarget) dialogRef.current?.close();
       }}>
-      <form id="voteAddForm" className="flex flex-col">
+      <form id="voteAddForm" onSubmit={handleSubmit} onReset={handleReset} className="flex flex-col">
         <div className="flex items-center justify-between border-b border-border-subtle px-5 py-4">
           <div>
             <h2 id="voteAddModalTitle" className="text-lg font-bold text-black">Add Vote</h2>
@@ -31,11 +72,11 @@ export function VoteAddModal() {
             <div className="grid gap-4 sm:grid-cols-2">
               <div className="grid gap-1.5">
                 <Label text="Vote ID" htmlFor="voteID" />
-                <Field name="voteID" id="voteID" placeholder="Please enter a vote ID" required type="text" />
+                <Field name="id" id="voteID" placeholder="Please enter a vote ID" required type="text" value={voteID} onChange={(e) => setVoteID(e.target.value)} />
               </div>
               <div className="grid gap-1.5">
                 <Label text="Status" htmlFor="voteStatus" />
-                <Select name="voteStatus" id="voteStatus" required options={[
+                <Select name="status" id="voteStatus" required value={voteStatus} onChange={(e) => setVoteStatus(e.target.value)} options={[
                   { label: "Select status", value: "", disabled: true },
                   { label: "At Vote", value: "At Vote" },
                   { label: "Passed", value: "Passed" },
@@ -46,17 +87,17 @@ export function VoteAddModal() {
 
             <div className="grid gap-1.5">
               <Label text="Vote title" htmlFor="voteTitle" />
-              <Field name="voteTitle" id="voteTitle" placeholder="Please enter a vote title" required type="text" />
+              <Field name="title" id="voteTitle" placeholder="Please enter a vote title" required type="text" value={voteTitle} onChange={(e) => setVoteTitle(e.target.value)} />
             </div>
 
             <div className="grid gap-4 sm:grid-cols-2">
               <div className="grid gap-1.5">
                 <Label text="Start date" htmlFor="voteStart" />
-                <Field name="voteStart" id="voteStart" required type="date" />
+                <Field name="start" id="voteStart" required type="date" value={voteStart} onChange={(e) => setVoteStart(e.target.value)} />
               </div>
               <div className="grid gap-1.5">
                 <Label text="End date" htmlFor="voteEnd" />
-                <Field name="voteEnd" id="voteEnd" required type="date" />
+                <Field name="end" id="voteEnd" required type="date" value={voteEnd} onChange={(e) => setVoteEnd(e.target.value)} />
               </div>
             </div>
           </fieldset>
@@ -73,7 +114,7 @@ export function VoteAddModal() {
               ].map((field) => (
                 <div key={field.id} className="grid gap-1.5">
                   <Label text={field.label} htmlFor={field.id} />
-                  <Field name={field.name} id={field.id} placeholder="0" required type="integer" min="0" />
+                  <Field name={field.id === 'voteNoVote' ? 'didnotvote' : field.id === 'voteTurnout' ? 'turnout' : field.id === 'voteAbstain' ? 'abstain' : field.id === 'voteAye' ? 'aye' : 'nay'} id={field.id} placeholder="0" required type="integer" min="0" value={(field.id === 'voteTurnout' ? voteTurnout : field.id === 'voteNoVote' ? voteNoVote : field.id === 'voteAbstain' ? voteAbstain : field.id === 'voteAye' ? voteAye : voteNay).toString()} onChange={(e) => {const value = Number(e.target.value); if (field.id === 'voteTurnout') setVoteTurnout(value); else if (field.id === 'voteNoVote') setVoteNoVote(value); else if (field.id === 'voteAbstain') setVoteAbstain(value); else if (field.id === 'voteAye') setVoteAye(value); else setVoteNay(value)}} />
                 </div>
               ))}
             </div>
@@ -84,18 +125,18 @@ export function VoteAddModal() {
             <div className="grid gap-4 sm:grid-cols-2">
               <div className="grid gap-1.5">
                 <Label text="Vote vote topic" htmlFor="voteVoteTopic" />
-                <Field name="voteVoteTopic" id="voteVoteTopic" placeholder="Please enter the specific topic ID" required type="text" />
+                <Field name="votetopic" id="voteVoteTopic" placeholder="Please enter the specific topic ID" required type="text" value={voteVoteTopic} onChange={(e) => setVoteVoteTopic(e.target.value)} />
               </div>
               <div className="grid gap-1.5">
                 <Label text="Vote debate topic" htmlFor="voteDebateTopic" />
-                <Field name="voteDebateTopic" id="voteDebateTopic" placeholder="Please enter the specific topic ID" required type="text" />
+                <Field name="debatetopic" id="voteDebateTopic" placeholder="Please enter the specific topic ID" required type="text" value={voteDebateTopic} onChange={(e) => setVoteDebateTopic(e.target.value)} />
               </div>
             </div>
           </fieldset>
         </div>
 
         <div className="flex justify-end gap-2 border-t border-border-subtle px-5 py-4">
-          <SecondaryButton text="Cancel" name="cancelButton" type="button" onClick={() => dialogRef.current?.close()} />
+          <SecondaryButton text="Cancel" name="cancelButton" type="button" onClick={() => {handleReset(); dialogRef.current?.close()}} />
           <PrimaryButton text="Submit" name="submitButton" form="voteAddForm" type="submit" />
         </div>
       </form>

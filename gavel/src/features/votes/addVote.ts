@@ -1,20 +1,29 @@
 import { doc, setDoc } from 'firebase/firestore';
 import { firestore } from '@/firebase';
-import type { VoteEntryProps } from '@/components/entries/votes/VoteEntry';
 
-export async function addVote({ id, title, status, start, end, turnout, aye, nay, abstain, didnotvote, votetopic, debatetopic }: VoteEntryProps): Promise<VoteEntryProps[]> {
+export async function addVote(formData: FormData): Promise<void> {
+  const id = formData.get('id');
+  if (typeof id !== 'string') {
+    throw new Error('Vote ID is required');
+  }
+
+  const numberFromForm = (name: string): number => {
+    const value = formData.get(name);
+    return typeof value === 'string' && value !== '' ? Number(value) : 0;
+  };
+
   await setDoc(doc(firestore, "votes", id), {
-    id: id,
-    title: title,
-    status: status,
-    start: start,
-    end: end,
-    turnout: turnout,
-    aye: aye,
-    nay: nay,
-    abstain: abstain,
-    didnotvote: didnotvote,
-    votetopic: votetopic,
-    debatetopic: debatetopic
+    id,
+    title: formData.get('title'),
+    status: formData.get('status'),
+    start: formData.get('start'),
+    end: formData.get('end'),
+    turnout: numberFromForm('turnout'),
+    aye: numberFromForm('aye'),
+    nay: numberFromForm('nay'),
+    abstain: numberFromForm('abstain'),
+    didnotvote: numberFromForm('didnotvote'),
+    votetopic: formData.get('votetopic'),
+    debatetopic: formData.get('debatetopic')
   });
 }
