@@ -16,7 +16,7 @@ interface VoteEditModalProps {
 }
 
 export function VoteEditModal({ entryID, onClose }: VoteEditModalProps) {
-  const [voteID, setVoteID] = useState("");
+  // const [voteID, setVoteID] = useState("");
   const [voteStatus, setVoteStatus] = useState("");
   const [voteTitle, setVoteTitle] = useState("");
   const [voteStart, setVoteStart] = useState("");
@@ -34,7 +34,7 @@ export function VoteEditModal({ entryID, onClose }: VoteEditModalProps) {
   const [success, setSuccess] = useState(false);
 
   function handleReset() {
-    setVoteID("");
+    // setVoteID("");
     setVoteStatus("");
     setVoteTitle("");
     setVoteStart("");
@@ -79,7 +79,7 @@ export function VoteEditModal({ entryID, onClose }: VoteEditModalProps) {
           return;
         }
 
-        setVoteID(vote.id);
+        // setVoteID(vote.id);
         setVoteStatus(vote.status);
         setVoteTitle(vote.title);
         setVoteStart(vote.start.toISOString().split('T')[0]);
@@ -164,16 +164,16 @@ export function VoteEditModal({ entryID, onClose }: VoteEditModalProps) {
         ) : error ? (
           <ErrorOverlay text={errorMessage} />
         ) : success ? (
-          <SuccessOverlay text="Updated vote entry successfully submitted" />
+          <SuccessOverlay text="Updated vote entry successfully submitted." />
         ) : (
           <div className="grid gap-5 px-5 py-5">
             <fieldset className="grid gap-3">
               <legend className="mb-1 text-sm font-semibold text-black">Vote information</legend>
               <div className="grid gap-4 sm:grid-cols-2">
-                <div className="grid gap-1.5">
+                {/* <div className="grid gap-1.5">
                   <Label text="Vote ID" htmlFor="editVoteID" />
-                  <Field name="voteID" id="editVoteID" placeholder="Please enter a vote ID" required type="text" value={voteID} onChange={(e) => setVoteID(e.target.value)} />
-                </div>
+                  <Field name="voteID" id="editVoteID" placeholder="Please enter a vote ID" required readOnly type="text" value={voteID} onChange={(e) => setVoteID(e.target.value)} />
+                </div> */}
                 <div className="grid gap-1.5">
                   <Label text="Status" htmlFor="editVoteStatus" />
                   <Select name="voteStatus" id="editVoteStatus" required value={voteStatus} onChange={(e) => setVoteStatus(e.target.value)}

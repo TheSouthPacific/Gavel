@@ -100,7 +100,7 @@ export function VoteAddModal() {
         ) : error ? (
           <ErrorOverlay text={errorMessage} />
         ) : success ? (
-          <SuccessOverlay text="New vote entry successfully submitted" />
+          <SuccessOverlay text="New vote entry successfully submitted." />
         ) : (
           <div className="grid gap-5 px-5 py-5">
           <fieldset className="grid gap-3">

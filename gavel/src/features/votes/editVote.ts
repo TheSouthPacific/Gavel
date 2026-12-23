@@ -36,7 +36,7 @@ export async function editVote(formData: FormData): Promise<void> {
   const voteRef = doc(firestore, 'votes', voteID);
 
   await updateDoc(voteRef, {
-    id: voteID,
+    // id: voteID,
     title: titleFromForm(formData, 'voteTitle'),
     status: statusFromForm(formData, 'voteStatus'),
     start: validateTimestamp(formData.get('voteStart'), 'Start date'),
