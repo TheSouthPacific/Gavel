@@ -83,7 +83,7 @@ export function VoteDeleteDialogue({ id, onClose, onRefresh }: VoteDeleteDialogu
         ) : success ? (
           <SuccessOverlay text="Desired vote entry successfully deleted" />
         ) : (
-          <div className="flex items-center justify-center px-5 py-5 text-sm text-gray-700">
+          <div className="flex items-center justify-center text-center px-5 py-5 text-sm text-gray-700">
             <p>Are you sure you want to delete vote <span className="font-semibold text-black">{id}</span>?</p>
           </div>
         )}
