@@ -81,13 +81,13 @@ export function VoteDeleteDialogue({ entryID, onClose }: VoteDeleteDialogueProps
         ) : success ? (
           <SuccessOverlay text="Desired vote entry successfully deleted" />
         ) : (
-          <div className="px-5 py-5 text-sm text-gray-700">
-            Are you sure you want to delete vote <span className="font-semibold text-black">{entryID}</span>?
+          <div className="flex items-center justify-center px-5 py-5 text-sm text-gray-700">
+            <p>Are you sure you want to delete vote <span className="font-semibold text-black">{entryID}</span>?</p>
           </div>
         )}
 
         {!loading && !error && !success && (
-          <div className="flex justify-end gap-2 border-t border-border-subtle px-5 py-4">
+          <div className="flex items-center justify-center gap-2 border-t border-border-subtle px-5 py-4">
             <SecondaryButton text="Cancel" name="cancelButton" type="button" onClick={() => dialogRef.current?.close()} />
             <PrimaryButton text="Confirm" name="confirmButton" form="voteDeleteForm" type="submit" />
           </div>
