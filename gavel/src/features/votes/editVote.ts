@@ -15,8 +15,7 @@ export async function getVote({ id }: editVoteProps): Promise<VoteEntryProps[]> 
 
   const data = votesSnap.data();
 
-  return [
-    {
+  return [{
       id: data.id ?? votesSnap.id,
       title: data.title ?? '',
       status: (data.status as 'Passed' | 'At Vote' | 'Failed') ?? 'At Vote',
@@ -29,8 +28,7 @@ export async function getVote({ id }: editVoteProps): Promise<VoteEntryProps[]> 
       didnotvote: data.didnotvote ?? 0,
       votetopicid: data.votetopicid ?? 0,
       debatetopicid: data.debatetopicid ?? 0,
-    },
-  ];
+    },];
 }
 
 export async function editVote(formData: FormData): Promise<void> {
