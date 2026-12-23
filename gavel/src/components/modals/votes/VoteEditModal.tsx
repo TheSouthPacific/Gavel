@@ -86,8 +86,8 @@ export function VoteEditModal({ id, onClose, onRefresh }: VoteEditModalProps) {
         setVoteStatus(vote.status);
         setVoteType(vote.type);
         setVoteTitle(vote.title);
-        setVoteStart(vote.start.toISOString().split('T')[0]);
-        setVoteEnd(vote.end.toISOString().split('T')[0]);
+        // setVoteStart(vote.start.toISOString().slice(0, 16));
+        // setVoteEnd(vote.end.toISOString().slice(0, 16));
         setVoteTurnout(vote.turnout);
         setVoteDidNotVote(vote.didnotvote);
         setVoteAbstain(vote.abstain);
