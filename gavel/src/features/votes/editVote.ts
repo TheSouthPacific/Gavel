@@ -2,7 +2,7 @@ import { getDocs, Timestamp, collection, query, where } from 'firebase/firestore
 import { firestore } from '@/firebase';
 import type { VoteEntryProps } from '@/components/entries/votes/VoteEntry';
 
-interface editVoteProps{
+interface editVoteProps {
   id: string
 }
 
@@ -26,7 +26,7 @@ export async function getVote({ id }: editVoteProps): Promise<VoteEntryProps[]> 
         id: (data.id || doc.id) as `A${string}`,
         title: data.title ?? '',
         type: data.type ?? '',
-        status: data.status ?? '',
+        status: data.status as "Passed" | "At Vote" | "Failed" ?? '',
         motion: data.motion ?? '',
         second: data.second ?? '',
         start: parseFirestoreDate(data.start),
@@ -36,13 +36,8 @@ export async function getVote({ id }: editVoteProps): Promise<VoteEntryProps[]> 
         nay: data.nay ?? 0,
         abstain: data.abstain ?? 0,
         didnotvote: data.didnotvote ?? 0,
-        votetopic: data.votetopic ?? '',
-        debatetopic: data.debatetopic ?? '',
-        notes: data.notes ?? '',
+        votetopic: data.votetopic ?? 0,
+        debatetopic: data.debatetopic ?? 0,
       };
     });
 }
-
-// export async function editVote({ id }: editVoteProps): Promise<VoteEntryProps[]> {
-
-// }

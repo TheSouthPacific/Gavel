@@ -3,7 +3,7 @@ import { EditButton } from '@/components/buttons/EditButton'
 import { DeleteButton } from '@/components/buttons/DeleteButton'
 
 export interface VoteEntryProps {
-  id: `A${string}`;
+  id: string;
   title: string;
   status: "Passed" | "At Vote" | "Failed";
   start: Date;
@@ -67,10 +67,10 @@ export function VoteEntry({ id, title, status, start, end, turnout, aye, nay, ab
         <LinkButton link={`https://thesouthpacific.org/t/${debatetopic}`} type="Debate" />
       </td>
       <td className={cellClass}>
-        <EditButton />
+        <EditButton entryID={id} />
       </td>
       <td className={cellClass}>
-        <DeleteButton />
+        <DeleteButton modalID="voteDeleteDialogue" entryID={id} />
       </td>
     </tr>
   );

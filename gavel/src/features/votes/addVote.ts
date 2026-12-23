@@ -20,7 +20,7 @@ export async function addVote(formData: FormData): Promise<void> {
     throw new Error('Vote entry with this Vote ID already exists');
   }
 
-  await setDoc(doc(firestore, "votes", id), {
+  await setDoc(doc(firestore, 'votes', id), {
     id: id,
     title: formData.get('voteTitle'),
     status: formData.get('voteStatus'),
