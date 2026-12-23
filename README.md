@@ -7,7 +7,6 @@
     <a href="#features">Features</a> &bull;
     <a href="#getting-started">Getting Started</a> &bull;
     <a href="#project-structure">Project Structure</a> &bull;
-    <a href="#contributing">Contributing</a> &bull;
     <a href="#license">License</a>
   </p>
 
@@ -72,16 +71,6 @@ cd gavel</code></pre>
 │   ├── services/       # API and operational logic
 │   └── utilities/      # Helper code for project
 └── README.md</code></pre>
-
-<h2 id="contributing">Contributing</h2>
-<p>Contributions are welcome and appreciated. To contribute:</p>
-<ol>
-  <li>Fork the repository.</li>
-  <li>Create a new feature branch (<code>git checkout -b feature/your-feature</code>).</li>
-  <li>Commit your changes (<code>git commit -m "Add your feature"</code>).</li>
-  <li>Push to the branch (<code>git push origin feature/your-feature</code>).</li>
-  <li>Open a Pull Request.</li>
-</ol>
 
 <h2 id="license">License</h2>
 <p>
