@@ -11,13 +11,18 @@ import { VoteDeleteDialogue } from '@/components/dialogues/votes/VoteDeleteDialo
 export function Votes() {
   const [editVoteID, setEditVoteID] = useState<string | null>(null);
   const [deleteVoteID, setDeleteVoteID] = useState<string | null>(null);
+  const [refreshVersion, setRefreshVersion] = useState(0);
+
+  function refreshVotes() {
+    setRefreshVersion((current) => current + 1);
+  }
 
   return (
     <div className="flex h-full w-full min-h-0 flex-col overflow-hidden">
       <Header title="Votes" />
 
       <div className="flex flex-col h-full w-full min-h-0 min-w-0 overflow-x-auto overflow-y-hidden px-3 py-3 sm:px-4 md:overflow-auto">
-        <VotesTable onEdit={(id) => setEditVoteID(id)} onDelete={(id) => setDeleteVoteID(id)} />
+        <VotesTable refreshVersion={refreshVersion} onEdit={(id) => setEditVoteID(id)} onDelete={(id) => setDeleteVoteID(id)} />
       </div>
 
       {/* <div className="grid min-h-0 flex-1 overflow-y-auto md:grid-cols-[12rem_minmax(0,1fr)] md:overflow-hidden">
@@ -31,9 +36,9 @@ export function Votes() {
 
       {/* <ConstructionOverlay /> */}
 
-      <VoteAddModal />
-      <VoteEditModal entryID={editVoteID} onClose={() => setEditVoteID(null)} />
-      <VoteDeleteDialogue entryID={deleteVoteID} onClose={() => setDeleteVoteID(null)} />
+      <VoteAddModal onRefresh={refreshVotes} />
+      <VoteEditModal entryID={editVoteID} onClose={() => setEditVoteID(null)} onRefresh={refreshVotes} />
+      <VoteDeleteDialogue entryID={deleteVoteID} onClose={() => setDeleteVoteID(null)} onRefresh={refreshVotes} />
 
       <Footer />
     </div>

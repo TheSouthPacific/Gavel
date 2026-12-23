@@ -10,9 +10,10 @@ import { SuccessOverlay } from '@/interface/layout/SuccessOverlay';
 interface VoteDeleteDialogueProps {
   entryID: string | null;
   onClose: () => void;
+  onRefresh: () => void;
 }
 
-export function VoteDeleteDialogue({ entryID, onClose }: VoteDeleteDialogueProps) {
+export function VoteDeleteDialogue({ entryID, onClose, onRefresh }: VoteDeleteDialogueProps) {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(false);
   const [errorMessage, setErrorMessage] = useState("");
@@ -53,6 +54,7 @@ export function VoteDeleteDialogue({ entryID, onClose }: VoteDeleteDialogueProps
       await deleteVote({ entryID });
       setLoading(false);
       setSuccess(true);
+      onRefresh();
     } catch (error: unknown) {
       setLoading(false);
       setSuccess(false);
