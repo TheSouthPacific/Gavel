@@ -1,21 +1,23 @@
 import { collection, where, query, limit, doc, getDocs, setDoc } from 'firebase/firestore';
 import { firestore } from '@/firebase';
-import { validateVoteID, validateTimestamp, numberFromForm, titleFromForm, statusFromForm } from '@/utilities/votesUtilities'
+import { validateVoteID, validateTimestamp, numberFromForm, titleFromForm, statusFromForm, typeFromForm } from '@/utilities/votesUtilities'
 
 export async function addVote(formData: FormData): Promise<void> {
+  const voteID = validateVoteID(formData.get('voteID'));
   const votesRef = collection(firestore, 'votes');
-  const q = query(votesRef, where('id', '==', validateVoteID(formData.get('voteID'))), limit(1));
+  const q = query(votesRef, where('id', '==', voteID), limit(1));
   const querySnapshot = await getDocs(q);
 
   if (!querySnapshot.empty) {
     throw new Error('Vote entry with this Vote ID already exists');
   }
 
-  const voteRef = doc(firestore, 'votes', validateVoteID(formData.get('voteID')));
+  const voteRef = doc(firestore, 'votes', voteID);
   await setDoc(voteRef, {
-    id: validateVoteID(formData.get('voteID')),
+    id: voteID,
     title: titleFromForm(formData, 'voteTitle'),
     status: statusFromForm(formData, 'voteStatus'),
+    type: typeFromForm(formData, 'voteType'),
     start: validateTimestamp(formData.get('voteStart'), 'Start date'),
     end: validateTimestamp(formData.get('voteEnd'), 'End date'),
     turnout: numberFromForm(formData, 'voteTurnout', 'Turnout'),

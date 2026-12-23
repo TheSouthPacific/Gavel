@@ -10,9 +10,14 @@ import { LoadingOverlay } from '@/interface/layout/LoadingOverlay';
 import { ErrorOverlay } from '@/interface/layout/ErrorOverlay';
 import { SuccessOverlay } from '@/interface/layout/SuccessOverlay';
 
-export function VoteAddModal() {
+interface VoteAddModalProps {
+  onRefresh: () => void;
+}
+
+export function VoteAddModal({ onRefresh }: VoteAddModalProps) {
   const [voteID, setVoteID] = useState("");
   const [voteStatus, setVoteStatus] = useState("");
+  const [voteType, setVoteType] = useState("");
   const [voteTitle, setVoteTitle] = useState("");
   const [voteStart, setVoteStart] = useState("");
   const [voteEnd, setVoteEnd] = useState("");
@@ -31,6 +36,7 @@ export function VoteAddModal() {
   function handleReset() {
     setVoteID("");
     setVoteStatus("");
+    setVoteType("");
     setVoteTitle("");
     setVoteStart("");
     setVoteEnd("");
@@ -73,6 +79,7 @@ export function VoteAddModal() {
       handleReset();
       setLoading(false);
       setSuccess(true);
+      onRefresh();
     } catch (error: unknown) {
       console.error('Error adding vote entry:', error);
       setLoading(false);
@@ -100,15 +107,15 @@ export function VoteAddModal() {
         ) : error ? (
           <ErrorOverlay text={errorMessage} />
         ) : success ? (
-          <SuccessOverlay text="New vote entry successfully submitted" />
+          <SuccessOverlay text="New vote entry successfully submitted." />
         ) : (
           <div className="grid gap-5 px-5 py-5">
           <fieldset className="grid gap-3">
             <legend className="mb-1 text-sm font-semibold text-black">Vote information</legend>
-            <div className="grid gap-4 sm:grid-cols-2">
+            <div className="grid gap-4 sm:grid-cols-3">
               <div className="grid gap-1.5">
                 <Label text="Vote ID" htmlFor="voteID" />
-                <Field name="voteID" id="voteID" placeholder="Please enter a vote ID" required type="text" value={voteID} onChange={(e) => setVoteID(e.target.value)} />
+                <Field name="voteID" id="voteID" placeholder="Please enter an ID" required type="text" value={voteID} onChange={(e) => setVoteID(e.target.value)} />
               </div>
               <div className="grid gap-1.5">
                 <Label text="Status" htmlFor="voteStatus" />
@@ -119,21 +126,33 @@ export function VoteAddModal() {
                   { label: "Failed", value: "Failed" }
                 ]}/>
               </div>
+              <div className="grid gap-1.5">
+                <Label text="Type" htmlFor="voteType" />
+                <Select name="voteType" id="voteType" required value={voteType} onChange={(e) => setVoteType(e.target.value)}
+                  options={[
+                    { label: "Select type", value: "", disabled: true },
+                    { label: "Standard", value: "Standard" },
+                    { label: "Constitutional", value: "Constitutional" },
+                    { label: "Appointment", value: "Appointment" },
+                    { label: "Nomination", value: "Nomination" },
+                  ]}
+                />
+              </div>
             </div>
 
             <div className="grid gap-1.5">
               <Label text="Vote title" htmlFor="voteTitle" />
-              <Field name="voteTitle" id="voteTitle" placeholder="Please enter a vote title" required type="text" value={voteTitle} onChange={(e) => setVoteTitle(e.target.value)} />
+              <Field name="voteTitle" id="voteTitle" placeholder="Please enter a title" required type="text" value={voteTitle} onChange={(e) => setVoteTitle(e.target.value)} />
             </div>
 
             <div className="grid gap-4 sm:grid-cols-2">
               <div className="grid gap-1.5">
                 <Label text="Start date" htmlFor="voteStart" />
-                <Field name="voteStart" id="voteStart" required type="date" value={voteStart} onChange={(e) => setVoteStart(e.target.value)} />
+                <Field name="voteStart" id="voteStart" required type="datetime-local" value={voteStart} onChange={(e) => setVoteStart(e.target.value)} />
               </div>
               <div className="grid gap-1.5">
                 <Label text="End date" htmlFor="voteEnd" />
-                <Field name="voteEnd" id="voteEnd" required type="date" value={voteEnd} onChange={(e) => setVoteEnd(e.target.value)} />
+                <Field name="voteEnd" id="voteEnd" required type="datetime-local" value={voteEnd} onChange={(e) => setVoteEnd(e.target.value)} />
               </div>
             </div>
           </fieldset>
@@ -161,11 +180,11 @@ export function VoteAddModal() {
             <div className="grid gap-4 sm:grid-cols-2">
               <div className="grid gap-1.5">
                 <Label text="Vote vote topic" htmlFor="voteVoteTopic" />
-                <Field name="voteVoteTopic" id="voteVoteTopic" placeholder="Please enter the specific topic ID" required type="integer" min="0" step="1" value={voteVoteTopic} onChange={(e) => setVoteVoteTopic(Number(e.target.value))} />
+                <Field name="voteVoteTopic" id="voteVoteTopic" placeholder="Please enter the topic ID" required type="integer" min="0" step="1" value={voteVoteTopic} onChange={(e) => setVoteVoteTopic(Number(e.target.value))} />
               </div>
               <div className="grid gap-1.5">
                 <Label text="Vote debate topic" htmlFor="voteDebateTopic" />
-                <Field name="voteDebateTopic" id="voteDebateTopic" placeholder="Please enter the specific topic ID" required type="integer" min="0" step="1" value={voteDebateTopic} onChange={(e) => setVoteDebateTopic(Number(e.target.value))} />
+                <Field name="voteDebateTopic" id="voteDebateTopic" placeholder="Please enter the topic ID" required type="integer" min="0" step="1" value={voteDebateTopic} onChange={(e) => setVoteDebateTopic(Number(e.target.value))} />
               </div>
             </div>
           </fieldset>

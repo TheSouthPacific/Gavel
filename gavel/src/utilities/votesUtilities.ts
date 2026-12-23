@@ -44,7 +44,9 @@ export function numberFromForm(formData: FormData, fieldName: string, name: stri
 }
 
 const VALID_STATUSES = ['Passed', 'At Vote', 'Failed'] as const;
+const VALID_TYPES = ['Standard', 'Constitutional', 'Appointment', 'Nomination'] as const;
 export type VoteStatus = (typeof VALID_STATUSES)[number];
+export type VoteType = (typeof VALID_TYPES)[number];
 
 export function titleFromForm(formData: FormData, name: string): string {
   const raw = formData.get(name);
@@ -62,6 +64,14 @@ export function statusFromForm(formData: FormData, name: string): VoteStatus {
     return raw as VoteStatus;
   }
   throw new Error('Vote status must be Passed, At Vote, or Failed');
+}
+
+export function typeFromForm(formData: FormData, name: string): VoteType {
+  const raw = formData.get(name);
+  if (typeof raw === 'string' && (VALID_TYPES as readonly string[]).includes(raw)) {
+    return raw as VoteType;
+  }
+  throw new Error('Vote type must be Standard, Constitutional, Appointment or Nomination');
 }
 
 export function parseFirestoreDate(value: unknown): Date {

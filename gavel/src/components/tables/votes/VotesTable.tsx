@@ -5,11 +5,12 @@ import { LoadingOverlay } from '@/interface/layout/LoadingOverlay';
 import { ErrorOverlay } from '@/interface/layout/ErrorOverlay';
 
 interface VotesTableProps {
+  refreshVersion: number;
   onEdit: (id: string) => void;
   onDelete: (id: string) => void;
 }
 
-export function VotesTable({ onEdit, onDelete }: VotesTableProps) {
+export function VotesTable({ refreshVersion, onEdit, onDelete }: VotesTableProps) {
   const [votes, setVotes] = useState<VoteEntryProps[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -20,6 +21,7 @@ export function VotesTable({ onEdit, onDelete }: VotesTableProps) {
         console.log("Fetching votes");
         const data = await getVotes();
         setVotes(data);
+        setError(null);
       } catch (err) {
         console.error("There was an error fetching votes:", err);
         setError("Failed to fetch votes");
@@ -29,7 +31,7 @@ export function VotesTable({ onEdit, onDelete }: VotesTableProps) {
     }
 
     loadVotes();
-  }, []);
+  }, [refreshVersion]);
 
   if (loading) {
     return <LoadingOverlay text="Loading votes..." />;
@@ -47,6 +49,7 @@ export function VotesTable({ onEdit, onDelete }: VotesTableProps) {
             <th className="text-center px-3 py-2.5">ID</th>
             <th className="text-center px-3 py-2.5">Title</th>
             <th className="text-center px-3 py-2.5">Status</th>
+            <th className="text-center px-3 py-2.5">Type</th>
             <th className="text-center px-3 py-2.5">Start</th>
             <th className="text-center px-3 py-2.5">End</th>
             <th className="text-center px-3 py-2.5">Turnout</th>
