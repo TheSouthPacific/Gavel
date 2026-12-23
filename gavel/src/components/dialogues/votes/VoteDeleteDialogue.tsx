@@ -8,12 +8,12 @@ import { ErrorOverlay } from '@/interface/layout/ErrorOverlay';
 import { SuccessOverlay } from '@/interface/layout/SuccessOverlay';
 
 interface VoteDeleteDialogueProps {
-  entryID: string | null;
+  id: string | null;
   onClose: () => void;
   onRefresh: () => void;
 }
 
-export function VoteDeleteDialogue({ entryID, onClose, onRefresh }: VoteDeleteDialogueProps) {
+export function VoteDeleteDialogue({ id, onClose, onRefresh }: VoteDeleteDialogueProps) {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(false);
   const [errorMessage, setErrorMessage] = useState("");
@@ -25,12 +25,12 @@ export function VoteDeleteDialogue({ entryID, onClose, onRefresh }: VoteDeleteDi
     const modal = dialogRef.current;
     if (!modal) return;
 
-    if (entryID) {
+    if (id) {
       if (!modal.open) modal.showModal();
     } else if (modal.open) {
       modal.close();
     }
-  }, [entryID]);
+  }, [id]);
 
   useEffect(() => {
     if (!error && !success) return;
@@ -44,14 +44,14 @@ export function VoteDeleteDialogue({ entryID, onClose, onRefresh }: VoteDeleteDi
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    if (!entryID) return;
+    if (!id) return;
 
     try {
       setError(false);
       setErrorMessage("");
       setSuccess(false);
       setLoading(true);
-      await deleteVote({ entryID });
+      await deleteVote({ id });
       setLoading(false);
       setSuccess(true);
       onRefresh();
@@ -84,7 +84,7 @@ export function VoteDeleteDialogue({ entryID, onClose, onRefresh }: VoteDeleteDi
           <SuccessOverlay text="Desired vote entry successfully deleted" />
         ) : (
           <div className="flex items-center justify-center px-5 py-5 text-sm text-gray-700">
-            <p>Are you sure you want to delete vote <span className="font-semibold text-black">{entryID}</span>?</p>
+            <p>Are you sure you want to delete vote <span className="font-semibold text-black">{id}</span>?</p>
           </div>
         )}
 

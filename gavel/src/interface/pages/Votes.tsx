@@ -37,8 +37,8 @@ export function Votes() {
       {/* <ConstructionOverlay /> */}
 
       <VoteAddModal onRefresh={refreshVotes} />
-      <VoteEditModal entryID={editVoteID} onClose={() => setEditVoteID(null)} onRefresh={refreshVotes} />
-      <VoteDeleteDialogue entryID={deleteVoteID} onClose={() => setDeleteVoteID(null)} onRefresh={refreshVotes} />
+      <VoteEditModal id={editVoteID} onClose={() => setEditVoteID(null)} onRefresh={refreshVotes} />
+      <VoteDeleteDialogue id={deleteVoteID} onClose={() => setDeleteVoteID(null)} onRefresh={refreshVotes} />
 
       <Footer />
     </div>
