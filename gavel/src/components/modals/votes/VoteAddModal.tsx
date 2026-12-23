@@ -116,7 +116,7 @@ export function VoteAddModal() {
             <div className="grid gap-4 sm:grid-cols-3">
               <div className="grid gap-1.5">
                 <Label text="Vote ID" htmlFor="voteID" />
-                <Field name="voteID" id="voteID" placeholder="Please enter a vote ID" required type="text" value={voteID} onChange={(e) => setVoteID(e.target.value)} />
+                <Field name="voteID" id="voteID" placeholder="Please enter an ID" required type="text" value={voteID} onChange={(e) => setVoteID(e.target.value)} />
               </div>
               <div className="grid gap-1.5">
                 <Label text="Status" htmlFor="voteStatus" />
@@ -143,7 +143,7 @@ export function VoteAddModal() {
 
             <div className="grid gap-1.5">
               <Label text="Vote title" htmlFor="voteTitle" />
-              <Field name="voteTitle" id="voteTitle" placeholder="Please enter a vote title" required type="text" value={voteTitle} onChange={(e) => setVoteTitle(e.target.value)} />
+              <Field name="voteTitle" id="voteTitle" placeholder="Please enter a title" required type="text" value={voteTitle} onChange={(e) => setVoteTitle(e.target.value)} />
             </div>
 
             <div className="grid gap-4 sm:grid-cols-2">
@@ -181,11 +181,11 @@ export function VoteAddModal() {
             <div className="grid gap-4 sm:grid-cols-2">
               <div className="grid gap-1.5">
                 <Label text="Vote vote topic" htmlFor="voteVoteTopic" />
-                <Field name="voteVoteTopic" id="voteVoteTopic" placeholder="Please enter the specific topic ID" required type="integer" min="0" step="1" value={voteVoteTopic} onChange={(e) => setVoteVoteTopic(Number(e.target.value))} />
+                <Field name="voteVoteTopic" id="voteVoteTopic" placeholder="Please enter the topic ID" required type="integer" min="0" step="1" value={voteVoteTopic} onChange={(e) => setVoteVoteTopic(Number(e.target.value))} />
               </div>
               <div className="grid gap-1.5">
                 <Label text="Vote debate topic" htmlFor="voteDebateTopic" />
-                <Field name="voteDebateTopic" id="voteDebateTopic" placeholder="Please enter the specific topic ID" required type="integer" min="0" step="1" value={voteDebateTopic} onChange={(e) => setVoteDebateTopic(Number(e.target.value))} />
+                <Field name="voteDebateTopic" id="voteDebateTopic" placeholder="Please enter the topic ID" required type="integer" min="0" step="1" value={voteDebateTopic} onChange={(e) => setVoteDebateTopic(Number(e.target.value))} />
               </div>
             </div>
           </fieldset>

@@ -180,7 +180,7 @@ export function VoteEditModal({ entryID, onClose }: VoteEditModalProps) {
               <div className="grid gap-4 sm:grid-cols-2">
                 {/* <div className="grid gap-1.5">
                   <Label text="Vote ID" htmlFor="editVoteID" />
-                  <Field name="voteID" id="editVoteID" placeholder="Please enter a vote ID" required readOnly type="text" value={voteID} onChange={(e) => setVoteID(e.target.value)} />
+                  <Field name="voteID" id="editVoteID" placeholder="Please enter an ID" required readOnly type="text" value={voteID} onChange={(e) => setVoteID(e.target.value)} />
                 </div> */}
                 <div className="grid gap-1.5">
                   <Label text="Status" htmlFor="editVoteStatus" />
@@ -209,7 +209,7 @@ export function VoteEditModal({ entryID, onClose }: VoteEditModalProps) {
 
               <div className="grid gap-1.5">
                 <Label text="Vote title" htmlFor="editVoteTitle" />
-                <Field name="voteTitle" id="editVoteTitle" placeholder="Please enter a vote title" required type="text" value={voteTitle} onChange={(e) => setVoteTitle(e.target.value)} />
+                <Field name="voteTitle" id="editVoteTitle" placeholder="Please enter a title" required type="text" value={voteTitle} onChange={(e) => setVoteTitle(e.target.value)} />
               </div>
 
               <div className="grid gap-4 sm:grid-cols-2">
@@ -247,11 +247,11 @@ export function VoteEditModal({ entryID, onClose }: VoteEditModalProps) {
               <div className="grid gap-4 sm:grid-cols-2">
                 <div className="grid gap-1.5">
                   <Label text="Vote vote topic" htmlFor="editVoteVoteTopic" />
-                  <Field name="voteVoteTopic" id="editVoteVoteTopic" placeholder="Please enter the specific topic ID" required type="integer" min="0" step="1" value={voteVoteTopic} onChange={(e) => setVoteVoteTopic(Number(e.target.value))} />
+                  <Field name="voteVoteTopic" id="editVoteVoteTopic" placeholder="Please enter the topic ID" required type="integer" min="0" step="1" value={voteVoteTopic} onChange={(e) => setVoteVoteTopic(Number(e.target.value))} />
                 </div>
                 <div className="grid gap-1.5">
                   <Label text="Vote debate topic" htmlFor="editVoteDebateTopic" />
-                  <Field name="voteDebateTopic" id="editVoteDebateTopic" placeholder="Please enter the specific topic ID" required type="integer" min="0" step="1" value={voteDebateTopic} onChange={(e) => setVoteDebateTopic(Number(e.target.value))} />
+                  <Field name="voteDebateTopic" id="editVoteDebateTopic" placeholder="Please enter the topic ID" required type="integer" min="0" step="1" value={voteDebateTopic} onChange={(e) => setVoteDebateTopic(Number(e.target.value))} />
                 </div>
               </div>
             </fieldset>
