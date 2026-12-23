@@ -11,12 +11,12 @@ import { ErrorOverlay } from '@/interface/layout/ErrorOverlay';
 import { SuccessOverlay } from '@/interface/layout/SuccessOverlay';
 
 interface VoteEditModalProps {
-  entryID: string | null;
+  id: string | null;
   onClose: () => void;
   onRefresh: () => void;
 }
 
-export function VoteEditModal({ entryID, onClose, onRefresh }: VoteEditModalProps) {
+export function VoteEditModal({ id, onClose, onRefresh }: VoteEditModalProps) {
   // const [voteID, setVoteID] = useState("");
   const [voteStatus, setVoteStatus] = useState("");
   const [voteType, setVoteType] = useState("");
@@ -57,7 +57,7 @@ export function VoteEditModal({ entryID, onClose, onRefresh }: VoteEditModalProp
     const modal = dialogRef.current;
     if (!modal) return;
 
-    if (!entryID) {
+    if (!id) {
       if (modal.open) modal.close();
       return;
     }
@@ -72,12 +72,12 @@ export function VoteEditModal({ entryID, onClose, onRefresh }: VoteEditModalProp
       setSuccess(false);
 
       try {
-        const [vote] = await getVote({ id: entryID! });
+        const [vote] = await getVote({ id: id! });
         if (cancelled) return;
 
         if (!vote) {
           setError(true);
-          setErrorMessage(`Vote "${entryID}" could not be found.`);
+          setErrorMessage(`Vote "${id}" could not be found.`);
           setLoading(false);
           return;
         }
@@ -109,7 +109,7 @@ export function VoteEditModal({ entryID, onClose, onRefresh }: VoteEditModalProp
     return () => {
       cancelled = true;
     };
-  }, [entryID]);
+  }, [id]);
 
   useEffect(() => {
     if (!error && !success) return;
@@ -134,7 +134,7 @@ export function VoteEditModal({ entryID, onClose, onRefresh }: VoteEditModalProp
       setSuccess(false);
       setLoading(true);
       console.log('Submitting updated vote entry');
-      await editVote(new FormData(event.currentTarget));
+      await editVote(new FormData(event.currentTarget), { id: id! });
       console.log('Updated vote entry submitted');
       handleReset();
       setLoading(false);

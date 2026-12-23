@@ -1,6 +1,6 @@
 import { doc, updateDoc, getDoc } from 'firebase/firestore';
 import { firestore } from '@/firebase';
-import { parseFirestoreDate, validateVoteID, validateTimestamp, numberFromForm, titleFromForm, statusFromForm, typeFromForm } from '@/utilities/votesUtilities'
+import { parseFirestoreDate, validateTimestamp, numberFromForm, titleFromForm, statusFromForm, typeFromForm } from '@/utilities/votesUtilities'
 import type { VoteEntryProps } from '@/components/entries/votes/VoteEntry';
 
 interface editVoteProps {
@@ -32,12 +32,11 @@ export async function getVote({ id }: editVoteProps): Promise<VoteEntryProps[]> 
     },];
 }
 
-export async function editVote(formData: FormData): Promise<void> {
-  const voteID = validateVoteID(formData.get('voteID'));
-  const voteRef = doc(firestore, 'votes', voteID);
+export async function editVote(formData: FormData, { id }: editVoteProps): Promise<void> {
+  const voteRef = doc(firestore, 'votes', id);
 
   await updateDoc(voteRef, {
-    // id: voteID,
+    id: id,
     title: titleFromForm(formData, 'voteTitle'),
     status: statusFromForm(formData, 'voteStatus'),
     type: typeFromForm(formData, 'voteType'),
