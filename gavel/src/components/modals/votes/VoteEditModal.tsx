@@ -1,54 +1,118 @@
+import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { Field } from '@/components/fields/Field';
 import { Label } from '@/components/fields/Label';
 import { Select } from '@/components/fields/Select';
 import { PrimaryButton } from '@/components/buttons/PrimaryButton';
-import { X } from 'lucide-react';
-import { useEffect, useRef } from 'react';
 import { SecondaryButton } from '@/components/buttons/SecondaryButton';
+import { X } from 'lucide-react';
+import { addVote } from '@/features/votes/addVote';
+import { LoadingOverlay } from '@/interface/layout/LoadingOverlay';
+import { ErrorOverlay } from '@/interface/layout/ErrorOverlay';
+import { SuccessOverlay } from '@/interface/layout/SuccessOverlay';
 
-interface VoteEditModalProps {
-  entryID: string | null;
-  onClose: () => void;
-}
+export function VoteEditModal() {
+  const [voteID, setVoteID] = useState("");
+  const [voteStatus, setVoteStatus] = useState("");
+  const [voteTitle, setVoteTitle] = useState("");
+  const [voteStart, setVoteStart] = useState("");
+  const [voteEnd, setVoteEnd] = useState("");
+  const [voteTurnout, setVoteTurnout] = useState(0);
+  const [voteDidNotVote, setVoteDidNotVote] = useState(0);
+  const [voteAbstain, setVoteAbstain] = useState(0);
+  const [voteAye, setVoteAye] = useState(0);
+  const [voteNay, setVoteNay] = useState(0);
+  const [voteVoteTopic, setVoteVoteTopic] = useState(0);
+  const [voteDebateTopic, setVoteDebateTopic] = useState(0);
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState(false);
+  const [errorMessage, setErrorMessage] = useState("");
+  const [success, setSuccess] = useState(false);
 
-export function VoteEditModal({ entryID, onClose }: VoteEditModalProps) {
+  function handleReset() {
+    setVoteID("");
+    setVoteStatus("");
+    setVoteTitle("");
+    setVoteStart("");
+    setVoteEnd("");
+    setVoteTurnout(0);
+    setVoteDidNotVote(0);
+    setVoteAbstain(0);
+    setVoteAye(0);
+    setVoteNay(0);
+    setVoteVoteTopic(0);
+    setVoteDebateTopic(0);
+  }
+
   const dialogRef = useRef<HTMLDialogElement>(null);
 
   useEffect(() => {
-    const modal = dialogRef.current;
-    if (!modal) return;
+    if (!error && !success) return;
 
-    if (entryID) {
-      if (!modal.open) modal.showModal();
-    } else if (modal.open) {
-      modal.close();
+    const timeoutID = window.setTimeout(() => {
+      setError(false);
+      setErrorMessage("");
+      setLoading(false);
+      setSuccess(false);
+      dialogRef.current?.close();
+    }, 10_000);
+
+    return () => window.clearTimeout(timeoutID);
+  }, [error, success]);
+
+  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+
+    try {
+      setError(false);
+      setErrorMessage("");
+      setSuccess(false);
+      setLoading(true);
+      console.log('Submitting updated vote entry');
+      await addVote(new FormData(event.currentTarget));
+      console.log('Updated vote entry submitted');
+      handleReset();
+      setLoading(false);
+      setSuccess(true);
+    } catch (error: unknown) {
+      console.error('Error updating vote entry:', error);
+      setLoading(false);
+      setSuccess(false);
+      setError(true);
+      setErrorMessage(error instanceof Error ? error.message : String(error));
     }
-  }, [entryID]);
+  }
 
   return (
-    <dialog ref={dialogRef} aria-labelledby="voteEditModalTitle" id="voteEditModal" onClose={onClose} className="fixed m-auto max-h-[calc(100dvh-2rem)] w-[calc(100%-2rem)] max-w-xl overflow-y-auto rounded-xl border border-border-subtle bg-white p-0 shadow-xl backdrop:bg-black/40" onClick={(event) => {if (event.target === event.currentTarget) dialogRef.current?.close()}}>
-      <form id="voteEditForm" className="flex flex-col">
+    <dialog ref={dialogRef} aria-labelledby="voteEditModalTitle" id="voteEditModal" onClose={() => {setLoading(false); setError(false); setErrorMessage(""); setSuccess(false); handleReset();}} className="fixed m-auto max-h-[calc(100dvh-2rem)] w-[calc(100%-2rem)] max-w-xl overflow-y-auto rounded-xl border border-border-subtle bg-white p-0 shadow-xl backdrop:bg-black/40" onClick={(event) => {if (event.target === event.currentTarget) dialogRef.current?.close()}}>
+      <form id="voteEditForm" onSubmit={handleSubmit} onReset={handleReset} aria-busy={loading} className="flex min-h-80 flex-col">
         <div className="flex items-center justify-between border-b border-border-subtle px-5 py-4">
           <div>
             <h2 id="voteEditModalTitle" className="text-lg font-bold text-black">Edit Vote</h2>
-            <p className="mt-0.5 text-sm text-gray-500">Please edit vote information below</p>
+            <p className="mt-0.5 text-sm text-gray-500">Please amend vote information below</p>
           </div>
           <button type="button" aria-label="Close edit vote modal" onClick={() => dialogRef.current?.close()} className="inline-flex size-9 shrink-0 items-center justify-center rounded-lg text-gray-500 hover:bg-text-black hover:text-black focus:outline-2 focus:outline-offset-2 focus:outline-text-black">
             <X size={18} />
           </button>
         </div>
 
-        <div className="grid gap-5 px-5 py-5">
+        {loading ? (
+          <LoadingOverlay text="Submitting updated vote entry..." />
+        ) : error ? (
+          <ErrorOverlay text={errorMessage} />
+        ) : success ? (
+          <SuccessOverlay text="Updated vote entry successfully submitted" />
+        ) : (
+          <div className="grid gap-5 px-5 py-5">
           <fieldset className="grid gap-3">
             <legend className="mb-1 text-sm font-semibold text-black">Vote information</legend>
             <div className="grid gap-4 sm:grid-cols-2">
               <div className="grid gap-1.5">
                 <Label text="Vote ID" htmlFor="voteID" />
-                <Field name="voteID" id="voteID" placeholder="Please enter a vote ID" required type="text" />
+                <Field name="voteID" id="voteID" placeholder="Please enter a vote ID" required type="text" value={voteID} onChange={(e) => setVoteID(e.target.value)} />
               </div>
               <div className="grid gap-1.5">
                 <Label text="Status" htmlFor="voteStatus" />
-                <Select name="voteStatus" id="voteStatus" required options={[
+                <Select name="voteStatus" id="voteStatus" required value={voteStatus} onChange={(e) => setVoteStatus(e.target.value)} options={[
                   { label: "Select status", value: "", disabled: true },
                   { label: "At Vote", value: "At Vote" },
                   { label: "Passed", value: "Passed" },
@@ -59,17 +123,17 @@ export function VoteEditModal({ entryID, onClose }: VoteEditModalProps) {
 
             <div className="grid gap-1.5">
               <Label text="Vote title" htmlFor="voteTitle" />
-              <Field name="voteTitle" id="voteTitle" placeholder="Please edit the vote" required type="text" />
+              <Field name="voteTitle" id="voteTitle" placeholder="Please enter a vote title" required type="text" value={voteTitle} onChange={(e) => setVoteTitle(e.target.value)} />
             </div>
 
             <div className="grid gap-4 sm:grid-cols-2">
               <div className="grid gap-1.5">
                 <Label text="Start date" htmlFor="voteStart" />
-                <Field name="voteStart" id="voteStart" required type="date" />
+                <Field name="voteStart" id="voteStart" required type="date" value={voteStart} onChange={(e) => setVoteStart(e.target.value)} />
               </div>
               <div className="grid gap-1.5">
                 <Label text="End date" htmlFor="voteEnd" />
-                <Field name="voteEnd" id="voteEnd" required type="date" />
+                <Field name="voteEnd" id="voteEnd" required type="date" value={voteEnd} onChange={(e) => setVoteEnd(e.target.value)} />
               </div>
             </div>
           </fieldset>
@@ -78,15 +142,15 @@ export function VoteEditModal({ entryID, onClose }: VoteEditModalProps) {
             <legend className="mb-1 text-sm font-semibold text-black">Vote totals</legend>
             <div className="grid gap-3 sm:grid-cols-5">
               {[
-                { label: 'Turnout', name: 'voteTurnout', id: 'voteTurnout' },
-                { label: 'No vote', name: 'voteNoVote', id: 'voteNoVote' },
-                { label: 'Abstain', name: 'voteAbstain', id: 'voteAbstain' },
-                { label: 'Aye', name: 'voteAye', id: 'voteAye' },
-                { label: 'Nay', name: 'voteNay', id: 'voteNay' },
+                { label: 'Turnout', name: 'voteTurnout', id: 'voteTurnout', value: voteTurnout, setValue: setVoteTurnout },
+                { label: 'No Vote', name: 'voteDidNotVote', id: 'voteDidNotVote', value: voteDidNotVote, setValue: setVoteDidNotVote },
+                { label: 'Abstain', name: 'voteAbstain', id: 'voteAbstain', value: voteAbstain, setValue: setVoteAbstain },
+                { label: 'Aye', name: 'voteAye', id: 'voteAye', value: voteAye, setValue: setVoteAye },
+                { label: 'Nay', name: 'voteNay', id: 'voteNay', value: voteNay, setValue: setVoteNay },
               ].map((field) => (
                 <div key={field.id} className="grid gap-1.5">
                   <Label text={field.label} htmlFor={field.id} />
-                  <Field name={field.name} id={field.id} placeholder="0" required type="integer" min="0" />
+                  <Field name={field.name} id={field.id} placeholder="0" required type="integer" min="0" step="1" value={field.value.toString()} onChange={(e) => field.setValue(Number(e.target.value))} />
                 </div>
               ))}
             </div>
@@ -97,20 +161,23 @@ export function VoteEditModal({ entryID, onClose }: VoteEditModalProps) {
             <div className="grid gap-4 sm:grid-cols-2">
               <div className="grid gap-1.5">
                 <Label text="Vote vote topic" htmlFor="voteVoteTopic" />
-                <Field name="voteVoteTopic" id="voteVoteTopic" placeholder="Please edit the specific topic ID" required type="text" />
+                <Field name="voteVoteTopic" id="voteVoteTopic" placeholder="Please enter the specific topic ID" required type="integer" min="0" step="1" value={voteVoteTopic} onChange={(e) => setVoteVoteTopic(Number(e.target.value))} />
               </div>
               <div className="grid gap-1.5">
                 <Label text="Vote debate topic" htmlFor="voteDebateTopic" />
-                <Field name="voteDebateTopic" id="voteDebateTopic" placeholder="Please edit the specific topic ID" required type="text" />
+                <Field name="voteDebateTopic" id="voteDebateTopic" placeholder="Please enter the specific topic ID" required type="integer" min="0" step="1" value={voteDebateTopic} onChange={(e) => setVoteDebateTopic(Number(e.target.value))} />
               </div>
             </div>
           </fieldset>
-        </div>
+          </div>
+        )}
 
-        <div className="flex justify-end gap-2 border-t border-border-subtle px-5 py-4">
-          <SecondaryButton text="Cancel" name="cancelButton" type="button" onClick={() => dialogRef.current?.close()} />
-          <PrimaryButton text="Submit" name="submitButton" form="voteEditForm" type="submit" />
-        </div>
+        {!loading && !error && !success && (
+          <div className="flex justify-end gap-2 border-t border-border-subtle px-5 py-4">
+            <SecondaryButton text="Cancel" name="cancelButton" type="button" onClick={() => {handleReset(); dialogRef.current?.close()}} />
+            <PrimaryButton text="Submit" name="submitButton" form="voteEditForm" type="submit" />
+          </div>
+        )}
       </form>
     </dialog>
   )
