@@ -148,11 +148,11 @@ export function VoteAddModal({ onRefresh }: VoteAddModalProps) {
             <div className="grid gap-4 sm:grid-cols-2">
               <div className="grid gap-1.5">
                 <Label text="Start date" htmlFor="voteStart" />
-                <Field name="voteStart" id="voteStart" required type="date" value={voteStart} onChange={(e) => setVoteStart(e.target.value)} />
+                <Field name="voteStart" id="voteStart" required type="datetime-local" value={voteStart} onChange={(e) => setVoteStart(e.target.value)} />
               </div>
               <div className="grid gap-1.5">
                 <Label text="End date" htmlFor="voteEnd" />
-                <Field name="voteEnd" id="voteEnd" required type="date" value={voteEnd} onChange={(e) => setVoteEnd(e.target.value)} />
+                <Field name="voteEnd" id="voteEnd" required type="datetime-local" value={voteEnd} onChange={(e) => setVoteEnd(e.target.value)} />
               </div>
             </div>
           </fieldset>

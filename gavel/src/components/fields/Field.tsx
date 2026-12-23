@@ -13,7 +13,7 @@ interface FieldProps {
   required?: boolean;
   disabled?: boolean;
   readOnly?: boolean
-  type: "text" | "integer" | "date" | "password";
+  type: "text" | "integer" | "date" | "datetime-local" | "password";
   customStyling?: string;
 }
 
