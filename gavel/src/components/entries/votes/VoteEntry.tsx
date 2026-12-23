@@ -3,7 +3,7 @@ import { EditButton } from '@/components/buttons/EditButton'
 import { DeleteButton } from '@/components/buttons/DeleteButton'
 
 export interface VoteEntryProps {
-  id: `A${string}`;
+  id: string;
   title: string;
   status: "Passed" | "At Vote" | "Failed";
   start: Date;
@@ -15,6 +15,11 @@ export interface VoteEntryProps {
   didnotvote: number;
   votetopic: number;
   debatetopic: number;
+}
+
+interface VoteEntryFunctionsProps extends VoteEntryProps {
+  onEdit: (id: string) => void;
+  onDelete: (id: string) => void;
 }
 
 const cellClass = "align-middle text-center px-3 py-2.5";
@@ -47,7 +52,7 @@ function setStatusColour(status: "Passed" | "At Vote" | "Failed") {
   }
 }
 
-export function VoteEntry({ id, title, status, start, end, turnout, aye, nay, abstain, didnotvote, votetopic, debatetopic }: VoteEntryProps) {
+export function VoteEntry({ id, title, status, start, end, turnout, aye, nay, abstain, didnotvote, votetopic, debatetopic, onEdit, onDelete }: VoteEntryFunctionsProps) {
   return (
     <tr className="align-top border-b border-border-subtle">
       <td className={cellClass}>{id}</td>
@@ -67,10 +72,10 @@ export function VoteEntry({ id, title, status, start, end, turnout, aye, nay, ab
         <LinkButton link={`https://thesouthpacific.org/t/${debatetopic}`} type="Debate" />
       </td>
       <td className={cellClass}>
-        <EditButton />
+        <EditButton onClick={() => onEdit(id)} />
       </td>
       <td className={cellClass}>
-        <DeleteButton />
+        <DeleteButton onClick={() => onDelete(id)} />
       </td>
     </tr>
   );
