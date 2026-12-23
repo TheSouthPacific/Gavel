@@ -5,7 +5,8 @@ import { DeleteButton } from '@/components/buttons/DeleteButton'
 export interface VoteEntryProps {
   id: string;
   title: string;
-  status: "Passed" | "At Vote" | "Failed";
+  status: 'Passed' | 'At Vote' | 'Failed';
+  type: 'Standard' | 'Constitutional' | 'Appointment' | 'Nomination';
   start: Date;
   end: Date;
   turnout: number;
@@ -52,12 +53,13 @@ function setStatusColour(status: "Passed" | "At Vote" | "Failed") {
   }
 }
 
-export function VoteEntry({ id, title, status, start, end, turnout, aye, nay, abstain, didnotvote, votetopicid, debatetopicid, onEdit, onDelete }: VoteEntryFunctionsProps) {
+export function VoteEntry({ id, title, status, type, start, end, turnout, aye, nay, abstain, didnotvote, votetopicid, debatetopicid, onEdit, onDelete }: VoteEntryFunctionsProps) {
   return (
     <tr className="align-top border-b border-border-subtle">
       <td className={cellClass}>{id}</td>
       <td className={cellClass}>{title}</td>
       <td className={`${setStatusColour(status)} ${cellClass}`}>{status}</td>
+      <td className={`font-italic ${cellClass}`}>{type}</td>
       <td className={cellClass}>{formatDateTime(start)}</td>
       <td className={cellClass}>{formatDateTime(end)}</td>
       <td className={`font-bold ${cellClass}`}>{turnout}</td>

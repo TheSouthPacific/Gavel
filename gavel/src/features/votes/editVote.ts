@@ -1,6 +1,6 @@
 import { doc, updateDoc, getDoc } from 'firebase/firestore';
 import { firestore } from '@/firebase';
-import { parseFirestoreDate, validateVoteID, validateTimestamp, numberFromForm, titleFromForm, statusFromForm } from '@/utilities/votesUtilities'
+import { parseFirestoreDate, validateVoteID, validateTimestamp, numberFromForm, titleFromForm, statusFromForm, typeFromForm } from '@/utilities/votesUtilities'
 import type { VoteEntryProps } from '@/components/entries/votes/VoteEntry';
 
 interface editVoteProps {
@@ -19,6 +19,7 @@ export async function getVote({ id }: editVoteProps): Promise<VoteEntryProps[]> 
       id: data.id ?? votesSnap.id,
       title: data.title ?? '',
       status: (data.status as 'Passed' | 'At Vote' | 'Failed') ?? 'At Vote',
+      type: (data.type as 'Standard' | 'Constitutional' | 'Appointment' | 'Nomination') ?? 'Standard',
       start: parseFirestoreDate(data.start),
       end: parseFirestoreDate(data.end),
       turnout: data.turnout ?? 0,
@@ -39,6 +40,7 @@ export async function editVote(formData: FormData): Promise<void> {
     // id: voteID,
     title: titleFromForm(formData, 'voteTitle'),
     status: statusFromForm(formData, 'voteStatus'),
+    type: typeFromForm(formData, 'voteType'),
     start: validateTimestamp(formData.get('voteStart'), 'Start date'),
     end: validateTimestamp(formData.get('voteEnd'), 'End date'),
     turnout: numberFromForm(formData, 'voteTurnout', 'Turnout'),

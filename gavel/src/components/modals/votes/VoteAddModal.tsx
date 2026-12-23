@@ -13,6 +13,7 @@ import { SuccessOverlay } from '@/interface/layout/SuccessOverlay';
 export function VoteAddModal() {
   const [voteID, setVoteID] = useState("");
   const [voteStatus, setVoteStatus] = useState("");
+  const [voteType, setVoteType] = useState("");
   const [voteTitle, setVoteTitle] = useState("");
   const [voteStart, setVoteStart] = useState("");
   const [voteEnd, setVoteEnd] = useState("");
@@ -31,6 +32,7 @@ export function VoteAddModal() {
   function handleReset() {
     setVoteID("");
     setVoteStatus("");
+    setVoteType("");
     setVoteTitle("");
     setVoteStart("");
     setVoteEnd("");
@@ -105,7 +107,7 @@ export function VoteAddModal() {
           <div className="grid gap-5 px-5 py-5">
           <fieldset className="grid gap-3">
             <legend className="mb-1 text-sm font-semibold text-black">Vote information</legend>
-            <div className="grid gap-4 sm:grid-cols-2">
+            <div className="grid gap-4 sm:grid-cols-3">
               <div className="grid gap-1.5">
                 <Label text="Vote ID" htmlFor="voteID" />
                 <Field name="voteID" id="voteID" placeholder="Please enter a vote ID" required type="text" value={voteID} onChange={(e) => setVoteID(e.target.value)} />
@@ -118,6 +120,18 @@ export function VoteAddModal() {
                   { label: "Passed", value: "Passed" },
                   { label: "Failed", value: "Failed" }
                 ]}/>
+              </div>
+              <div className="grid gap-1.5">
+                <Label text="Type" htmlFor="voteType" />
+                <Select name="voteType" id="voteType" required value={voteType} onChange={(e) => setVoteType(e.target.value)}
+                  options={[
+                    { label: "Select type", value: "", disabled: true },
+                    { label: "Standard", value: "Standard" },
+                    { label: "Constitutional", value: "Constitutional" },
+                    { label: "Appointment", value: "Appointment" },
+                    { label: "Nomination", value: "Nomination" },
+                  ]}
+                />
               </div>
             </div>
 

@@ -1,6 +1,6 @@
 import { collection, where, query, limit, doc, getDocs, setDoc } from 'firebase/firestore';
 import { firestore } from '@/firebase';
-import { validateVoteID, validateTimestamp, numberFromForm, titleFromForm, statusFromForm } from '@/utilities/votesUtilities'
+import { validateVoteID, validateTimestamp, numberFromForm, titleFromForm, statusFromForm, typeFromForm } from '@/utilities/votesUtilities'
 
 export async function addVote(formData: FormData): Promise<void> {
   const voteID = validateVoteID(formData.get('voteID'));
@@ -17,6 +17,7 @@ export async function addVote(formData: FormData): Promise<void> {
     id: voteID,
     title: titleFromForm(formData, 'voteTitle'),
     status: statusFromForm(formData, 'voteStatus'),
+    type: typeFromForm(formData, 'voteType'),
     start: validateTimestamp(formData.get('voteStart'), 'Start date'),
     end: validateTimestamp(formData.get('voteEnd'), 'End date'),
     turnout: numberFromForm(formData, 'voteTurnout', 'Turnout'),

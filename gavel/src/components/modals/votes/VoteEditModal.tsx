@@ -18,6 +18,7 @@ interface VoteEditModalProps {
 export function VoteEditModal({ entryID, onClose }: VoteEditModalProps) {
   // const [voteID, setVoteID] = useState("");
   const [voteStatus, setVoteStatus] = useState("");
+  const [voteType, setVoteType] = useState("");
   const [voteTitle, setVoteTitle] = useState("");
   const [voteStart, setVoteStart] = useState("");
   const [voteEnd, setVoteEnd] = useState("");
@@ -36,6 +37,7 @@ export function VoteEditModal({ entryID, onClose }: VoteEditModalProps) {
   function handleReset() {
     // setVoteID("");
     setVoteStatus("");
+    setVoteType("");
     setVoteTitle("");
     setVoteStart("");
     setVoteEnd("");
@@ -182,6 +184,18 @@ export function VoteEditModal({ entryID, onClose }: VoteEditModalProps) {
                       { label: "At Vote", value: "At Vote" },
                       { label: "Passed", value: "Passed" },
                       { label: "Failed", value: "Failed" },
+                    ]}
+                  />
+                </div>
+                <div className="grid gap-1.5">
+                  <Label text="Type" htmlFor="editVoteType" />
+                  <Select name="voteType" id="editVoteType" required value={voteType} onChange={(e) => setVoteType(e.target.value)}
+                    options={[
+                      { label: "Select type", value: "", disabled: true },
+                      { label: "Standard", value: "Standard" },
+                      { label: "Constitutional", value: "Constitutional" },
+                      { label: "Appointment", value: "Appointment" },
+                      { label: "Nomination", value: "Nomination" },
                     ]}
                   />
                 </div>
