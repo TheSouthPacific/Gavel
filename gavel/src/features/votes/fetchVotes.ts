@@ -17,7 +17,7 @@ export async function getVotes(): Promise<VoteEntryProps[]> {
       const data = doc.data();
 
       return {
-        id: (data.id || doc.id) as `A${string}`,
+        id: (data.id || doc.id) as string,
         title: data.title ?? '',
         type: data.type ?? '',
         status: data.status as "Passed" | "At Vote" | "Failed" ?? '',
