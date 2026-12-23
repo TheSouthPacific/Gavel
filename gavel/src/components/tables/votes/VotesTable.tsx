@@ -47,6 +47,7 @@ export function VotesTable({ onEdit, onDelete }: VotesTableProps) {
             <th className="text-center px-3 py-2.5">ID</th>
             <th className="text-center px-3 py-2.5">Title</th>
             <th className="text-center px-3 py-2.5">Status</th>
+            <th className="text-center px-3 py-2.5">Type</th>
             <th className="text-center px-3 py-2.5">Start</th>
             <th className="text-center px-3 py-2.5">End</th>
             <th className="text-center px-3 py-2.5">Turnout</th>

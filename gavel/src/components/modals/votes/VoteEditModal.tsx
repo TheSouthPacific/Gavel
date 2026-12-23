@@ -6,6 +6,7 @@ import { PrimaryButton } from '@/components/buttons/PrimaryButton';
 import { SecondaryButton } from '@/components/buttons/SecondaryButton';
 import { X } from 'lucide-react';
 import { editVote, getVote } from '@/features/votes/editVote';
+import { getVotes } from '@/features/votes/fetchVotes';
 import { LoadingOverlay } from '@/interface/layout/LoadingOverlay';
 import { ErrorOverlay } from '@/interface/layout/ErrorOverlay';
 import { SuccessOverlay } from '@/interface/layout/SuccessOverlay';
@@ -48,6 +49,10 @@ export function VoteEditModal({ entryID, onClose }: VoteEditModalProps) {
     setVoteNay(0);
     setVoteVoteTopic(0);
     setVoteDebateTopic(0);
+  }
+
+  async function refreshVotes() {
+    await getVotes();
   }
 
   const dialogRef = useRef<HTMLDialogElement>(null);
@@ -117,6 +122,7 @@ export function VoteEditModal({ entryID, onClose }: VoteEditModalProps) {
       setErrorMessage("");
       setLoading(false);
       setSuccess(false);
+      refreshVotes();
       dialogRef.current?.close();
     }, 10_000);
 

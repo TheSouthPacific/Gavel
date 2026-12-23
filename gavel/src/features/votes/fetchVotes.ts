@@ -15,6 +15,7 @@ export async function getVotes(): Promise<VoteEntryProps[]> {
         id: data.id ?? doc.id,
         title: data.title ?? '',
         status: (data.status as 'Passed' | 'At Vote' | 'Failed') ?? 'At Vote',
+        type: (data.type as 'Standard' | 'Constitutional' | 'Appointment' | 'Nomination') ?? 'Standard',
         start: parseFirestoreDate(data.start),
         end: parseFirestoreDate(data.end),
         turnout: data.turnout ?? 0,
