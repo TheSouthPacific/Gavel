@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { Footer } from '@/interface/layout/app/Footer';
 import { Header } from '@/interface/layout/app/Header';
 import { VotesTable } from '@/components/tables/votes/VotesTable';
@@ -8,13 +9,15 @@ import { VoteDeleteDialogue } from '@/components/dialogues/votes/VoteDeleteDialo
 // import { ConstructionOverlay } from '@/interface/layout/ConstructionOverlay';
 
 export function Votes() {
+  const [editVoteID, setEditVoteID] = useState<string | null>(null);
+  const [deleteVoteID, setDeleteVoteID] = useState<string | null>(null);
 
   return (
     <div className="flex h-full w-full min-h-0 flex-col overflow-hidden">
       <Header title="Votes" />
 
       <div className="flex flex-col h-full w-full min-h-0 min-w-0 overflow-x-auto overflow-y-hidden px-3 py-3 sm:px-4 md:overflow-auto">
-        <VotesTable />
+        <VotesTable onEdit={(id) => setEditVoteID(id)} onDelete={(id) => setDeleteVoteID(id)} />
       </div>
 
       {/* <div className="grid min-h-0 flex-1 overflow-y-auto md:grid-cols-[12rem_minmax(0,1fr)] md:overflow-hidden">
@@ -29,8 +32,8 @@ export function Votes() {
       {/* <ConstructionOverlay /> */}
 
       <VoteAddModal />
-      <VoteEditModal />
-      <VoteDeleteDialogue />
+      <VoteEditModal entryID={editVoteID} onClose={() => setEditVoteID(null)} />
+      <VoteDeleteDialogue entryID={deleteVoteID} onClose={() => setDeleteVoteID(null)} />
 
       <Footer />
     </div>

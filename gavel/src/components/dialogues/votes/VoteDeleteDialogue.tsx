@@ -8,11 +8,11 @@ import { ErrorOverlay } from '@/interface/layout/ErrorOverlay';
 import { SuccessOverlay } from '@/interface/layout/SuccessOverlay';
 
 interface VoteDeleteDialogueProps {
-  entryID?: string;
+  entryID: string | null;
+  onClose: () => void;
 }
 
-export function VoteDeleteDialogue({ entryID = "" }: VoteDeleteDialogueProps) {
-  const [activeEntryID, setActiveEntryID] = useState(entryID);
+export function VoteDeleteDialogue({ entryID, onClose }: VoteDeleteDialogueProps) {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(false);
   const [errorMessage, setErrorMessage] = useState("");
@@ -24,23 +24,17 @@ export function VoteDeleteDialogue({ entryID = "" }: VoteDeleteDialogueProps) {
     const modal = dialogRef.current;
     if (!modal) return;
 
-    const handleSelect = (event: Event) => {
-      const selectedID = (event as CustomEvent<string>).detail;
-      setActiveEntryID(selectedID);
-    };
-
-    modal.addEventListener("select-vote", handleSelect);
-    return () => modal.removeEventListener("select-vote", handleSelect);
-  }, []);
+    if (entryID) {
+      if (!modal.open) modal.showModal();
+    } else if (modal.open) {
+      modal.close();
+    }
+  }, [entryID]);
 
   useEffect(() => {
     if (!error && !success) return;
 
     const timeoutID = window.setTimeout(() => {
-      setError(false);
-      setErrorMessage("");
-      setLoading(false);
-      setSuccess(false);
       dialogRef.current?.close();
     }, 10_000);
 
@@ -49,25 +43,17 @@ export function VoteDeleteDialogue({ entryID = "" }: VoteDeleteDialogueProps) {
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-
-    if (!activeEntryID) {
-      setError(true);
-      setErrorMessage("No vote entry ID was selected for deletion.");
-      return;
-    }
+    if (!entryID) return;
 
     try {
       setError(false);
       setErrorMessage("");
       setSuccess(false);
       setLoading(true);
-      console.log('Deleting desired vote entry:', activeEntryID);
-      await deleteVote({ entryID: activeEntryID });
-      console.log('Desired vote entry successfully deleted');
+      await deleteVote({ entryID });
       setLoading(false);
       setSuccess(true);
     } catch (error: unknown) {
-      console.error('Error deleting vote entry:', error);
       setLoading(false);
       setSuccess(false);
       setError(true);
@@ -76,8 +62,7 @@ export function VoteDeleteDialogue({ entryID = "" }: VoteDeleteDialogueProps) {
   }
 
   return (
-    <dialog ref={dialogRef} aria-labelledby="voteDeleteDialogueTitle" id="voteDeleteDialogue" onClose={() => {setLoading(false); setError(false); setErrorMessage(""); setSuccess(false)}}
-      className="fixed m-auto max-h-[calc(100dvh-2rem)] w-[calc(100%-2rem)] max-w-xl overflow-y-auto rounded-xl border border-border-subtle bg-white p-0 shadow-xl backdrop:bg-black/40" onClick={(event) => {if (event.target === event.currentTarget) dialogRef.current?.close()}}>
+    <dialog ref={dialogRef} aria-labelledby="voteDeleteDialogueTitle" id="voteDeleteDialogue" onClose={() => {setLoading(false); setError(false); setErrorMessage(""); setSuccess(false); onClose()}} className="fixed m-auto max-h-[calc(100dvh-2rem)] w-[calc(100%-2rem)] max-w-xl overflow-y-auto rounded-xl border border-border-subtle bg-white p-0 shadow-xl backdrop:bg-black/40" onClick={(event) => {if (event.target === event.currentTarget) dialogRef.current?.close()}}>
       <form id="voteDeleteForm" onSubmit={handleSubmit} aria-busy={loading} className="flex min-h-80 flex-col">
         <div className="flex items-center justify-between border-b border-border-subtle px-5 py-4">
           <div>
@@ -97,7 +82,7 @@ export function VoteDeleteDialogue({ entryID = "" }: VoteDeleteDialogueProps) {
           <SuccessOverlay text="Desired vote entry successfully deleted" />
         ) : (
           <div className="px-5 py-5 text-sm text-gray-700">
-            Are you sure you want to delete vote <span className="font-semibold text-black">{activeEntryID}</span>?
+            Are you sure you want to delete vote <span className="font-semibold text-black">{entryID}</span>?
           </div>
         )}
 

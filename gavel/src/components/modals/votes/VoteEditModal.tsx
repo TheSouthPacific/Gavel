@@ -3,14 +3,30 @@ import { Label } from '@/components/fields/Label';
 import { Select } from '@/components/fields/Select';
 import { PrimaryButton } from '@/components/buttons/PrimaryButton';
 import { X } from 'lucide-react';
-import { useRef } from 'react';
+import { useEffect, useRef } from 'react';
 import { SecondaryButton } from '@/components/buttons/SecondaryButton';
 
-export function VoteEditModal() {
+interface VoteEditModalProps {
+  entryID: string | null;
+  onClose: () => void;
+}
+
+export function VoteEditModal({ entryID, onClose }: VoteEditModalProps) {
   const dialogRef = useRef<HTMLDialogElement>(null);
 
+  useEffect(() => {
+    const modal = dialogRef.current;
+    if (!modal) return;
+
+    if (entryID) {
+      if (!modal.open) modal.showModal();
+    } else if (modal.open) {
+      modal.close();
+    }
+  }, [entryID]);
+
   return (
-    <dialog ref={dialogRef} aria-labelledby="voteEditModalTitle" id="voteEditModal" className="fixed m-auto max-h-[calc(100dvh-2rem)] w-[calc(100%-2rem)] max-w-xl overflow-y-auto rounded-xl border border-border-subtle bg-white p-0 shadow-xl backdrop:bg-black/40" onClick={(event) => {if (event.target === event.currentTarget) dialogRef.current?.close()}}>
+    <dialog ref={dialogRef} aria-labelledby="voteEditModalTitle" id="voteEditModal" onClose={onClose} className="fixed m-auto max-h-[calc(100dvh-2rem)] w-[calc(100%-2rem)] max-w-xl overflow-y-auto rounded-xl border border-border-subtle bg-white p-0 shadow-xl backdrop:bg-black/40" onClick={(event) => {if (event.target === event.currentTarget) dialogRef.current?.close()}}>
       <form id="voteEditForm" className="flex flex-col">
         <div className="flex items-center justify-between border-b border-border-subtle px-5 py-4">
           <div>

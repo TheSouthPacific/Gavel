@@ -17,6 +17,11 @@ export interface VoteEntryProps {
   debatetopic: number;
 }
 
+interface VoteEntryFunctionsProps extends VoteEntryProps {
+  onEdit: (id: string) => void;
+  onDelete: (id: string) => void;
+}
+
 const cellClass = "align-middle text-center px-3 py-2.5";
 
 function formatDateTime(date: Date) {
@@ -47,7 +52,7 @@ function setStatusColour(status: "Passed" | "At Vote" | "Failed") {
   }
 }
 
-export function VoteEntry({ id, title, status, start, end, turnout, aye, nay, abstain, didnotvote, votetopic, debatetopic }: VoteEntryProps) {
+export function VoteEntry({ id, title, status, start, end, turnout, aye, nay, abstain, didnotvote, votetopic, debatetopic, onEdit, onDelete }: VoteEntryFunctionsProps) {
   return (
     <tr className="align-top border-b border-border-subtle">
       <td className={cellClass}>{id}</td>
@@ -67,10 +72,10 @@ export function VoteEntry({ id, title, status, start, end, turnout, aye, nay, ab
         <LinkButton link={`https://thesouthpacific.org/t/${debatetopic}`} type="Debate" />
       </td>
       <td className={cellClass}>
-        <EditButton entryID={id} />
+        <EditButton onClick={() => onEdit(id)} />
       </td>
       <td className={cellClass}>
-        <DeleteButton modalID="voteDeleteDialogue" entryID={id} />
+        <DeleteButton onClick={() => onDelete(id)} />
       </td>
     </tr>
   );

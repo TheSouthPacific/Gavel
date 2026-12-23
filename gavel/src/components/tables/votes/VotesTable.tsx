@@ -4,7 +4,12 @@ import { VoteEntry, type VoteEntryProps } from '@/components/entries/votes/VoteE
 import { LoadingOverlay } from '@/interface/layout/LoadingOverlay';
 import { ErrorOverlay } from '@/interface/layout/ErrorOverlay';
 
-export function VotesTable() {
+interface VotesTableProps {
+  onEdit: (id: string) => void;
+  onDelete: (id: string) => void;
+}
+
+export function VotesTable({ onEdit, onDelete }: VotesTableProps) {
   const [votes, setVotes] = useState<VoteEntryProps[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -12,12 +17,12 @@ export function VotesTable() {
   useEffect(() => {
     async function loadVotes() {
       try {
-        console.log("Fetching votes.");
+        console.log("Fetching votes");
         const data = await getVotes();
         setVotes(data);
       } catch (err) {
         console.error("There was an error fetching votes:", err);
-        setError("Failed to fetch votes.");
+        setError("Failed to fetch votes");
       } finally {
         setLoading(false);
       }
@@ -57,7 +62,7 @@ export function VotesTable() {
         </thead>
         <tbody className="divide-y divide-border-subtle align-top">
           {votes.map((vote) => (
-            <VoteEntry key={vote.id} {...vote} />
+            <VoteEntry key={vote.id} {...vote} onEdit={onEdit} onDelete={onDelete} />
           ))}
         </tbody>
       </table>
