@@ -13,8 +13,8 @@ export interface VoteEntryProps {
   nay: number;
   abstain: number;
   didnotvote: number;
-  votetopic: number;
-  debatetopic: number;
+  votetopicid: number;
+  debatetopicid: number;
 }
 
 interface VoteEntryFunctionsProps extends VoteEntryProps {
@@ -52,7 +52,7 @@ function setStatusColour(status: "Passed" | "At Vote" | "Failed") {
   }
 }
 
-export function VoteEntry({ id, title, status, start, end, turnout, aye, nay, abstain, didnotvote, votetopic, debatetopic, onEdit, onDelete }: VoteEntryFunctionsProps) {
+export function VoteEntry({ id, title, status, start, end, turnout, aye, nay, abstain, didnotvote, votetopicid, debatetopicid, onEdit, onDelete }: VoteEntryFunctionsProps) {
   return (
     <tr className="align-top border-b border-border-subtle">
       <td className={cellClass}>{id}</td>
@@ -66,10 +66,10 @@ export function VoteEntry({ id, title, status, start, end, turnout, aye, nay, ab
       <td className={`font-bold text-primaryamber ${cellClass}`}>{abstain}</td>
       <td className={`font-bold ${cellClass}`}>{didnotvote}</td>
       <td className={cellClass}>
-        <LinkButton link={`https://thesouthpacific.org/t/${votetopic}`} type="Vote" />
+        <LinkButton link={`https://thesouthpacific.org/t/${votetopicid}`} type="Vote" />
       </td>
       <td className={cellClass}>
-        <LinkButton link={`https://thesouthpacific.org/t/${debatetopic}`} type="Debate" />
+        <LinkButton link={`https://thesouthpacific.org/t/${debatetopicid}`} type="Debate" />
       </td>
       <td className={cellClass}>
         <EditButton onClick={() => onEdit(id)} />

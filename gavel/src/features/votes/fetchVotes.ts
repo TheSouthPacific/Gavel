@@ -1,12 +1,7 @@
-import { collection, getDocs, Timestamp } from 'firebase/firestore';
+import { collection, getDocs } from 'firebase/firestore';
 import { firestore } from '@/firebase';
+import { parseFirestoreDate } from '@/utilities/votesUtilities'
 import type { VoteEntryProps } from '@/components/entries/votes/VoteEntry';
-
-function parseFirestoreDate(value: unknown): Date {
-  if (value instanceof Timestamp) return value.toDate();
-  if (typeof value === 'string' || typeof value === 'number') return new Date(value);
-  return new Date();
-}
 
 export async function getVotes(): Promise<VoteEntryProps[]> {
   const querySnapshot = await getDocs(collection(firestore, 'votes'));
@@ -17,12 +12,9 @@ export async function getVotes(): Promise<VoteEntryProps[]> {
       const data = doc.data();
 
       return {
-        id: (data.id || doc.id) as `A${string}`,
+        id: data.id ?? doc.id,
         title: data.title ?? '',
-        type: data.type ?? '',
-        status: data.status as "Passed" | "At Vote" | "Failed" ?? '',
-        motion: data.motion ?? '',
-        second: data.second ?? '',
+        status: (data.status as 'Passed' | 'At Vote' | 'Failed') ?? 'At Vote',
         start: parseFirestoreDate(data.start),
         end: parseFirestoreDate(data.end),
         turnout: data.turnout ?? 0,
@@ -30,8 +22,8 @@ export async function getVotes(): Promise<VoteEntryProps[]> {
         nay: data.nay ?? 0,
         abstain: data.abstain ?? 0,
         didnotvote: data.didnotvote ?? 0,
-        votetopic: data.votetopic ?? 0,
-        debatetopic: data.debatetopic ?? 0,
+        votetopicid: data.votetopicid ?? 0,
+        debatetopicid: data.debatetopicid ?? 0,
       };
     });
 }

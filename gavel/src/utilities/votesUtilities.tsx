@@ -1,0 +1,71 @@
+import { Timestamp } from 'firebase/firestore';
+
+export function validateVoteID(voteID: FormDataEntryValue | null): string {
+  if (typeof voteID !== 'string' || !voteID.trim()) {
+    throw new Error('Vote ID is required');
+  }
+  return voteID;
+}
+
+export function validateTimestamp(value: FormDataEntryValue | null, name: string): Timestamp {
+  if (typeof value !== 'string' || !value.trim()) {
+    throw new Error(`${name} is required`);
+  }
+
+  const date = new Date(value);
+  if (Number.isNaN(date.getTime())) {
+    throw new Error(`${name} is not a valid date`);
+  }
+
+  return Timestamp.fromDate(date);
+}
+
+export function numberFromForm(formData: FormData, fieldName: string, name: string): number {
+  const raw = formData.get(fieldName);
+
+  if (raw === null || (typeof raw === 'string' && raw.trim() === '')) {
+    return 0;
+  }
+
+  if (typeof raw !== 'string') {
+    throw new Error(`${name} must be a number`);
+  }
+
+  const parsed = Number(raw.trim());
+  if (!Number.isFinite(parsed)) {
+    throw new Error(`${name} must be a valid number`);
+  }
+
+  if (parsed < 0) {
+    throw new Error(`${name} cannot be negative`);
+  }
+
+  return parsed;
+}
+
+const VALID_STATUSES = ['Passed', 'At Vote', 'Failed'] as const;
+export type VoteStatus = (typeof VALID_STATUSES)[number];
+
+export function titleFromForm(formData: FormData, name: string): string {
+  const raw = formData.get(name);
+
+  if (typeof raw !== 'string') {
+    throw new Error('Vote title must be a string');
+  }
+
+  return raw.trim();
+}
+
+export function statusFromForm(formData: FormData, name: string): VoteStatus {
+  const raw = formData.get(name);
+  if (typeof raw === 'string' && (VALID_STATUSES as readonly string[]).includes(raw)) {
+    return raw as VoteStatus;
+  }
+  throw new Error('Vote status must be Passed, At Vote, or Failed');
+}
+
+export function parseFirestoreDate(value: unknown): Date {
+  if (value instanceof Timestamp) return value.toDate();
+  if (typeof value === 'string' || typeof value === 'number') return new Date(value);
+  return new Date();
+}

@@ -1,43 +1,54 @@
-import { getDocs, Timestamp, collection, query, where } from 'firebase/firestore';
+import { doc, updateDoc, getDoc } from 'firebase/firestore';
 import { firestore } from '@/firebase';
+import { parseFirestoreDate, validateVoteID, validateTimestamp, numberFromForm, titleFromForm, statusFromForm } from '@/utilities/votesUtilities'
 import type { VoteEntryProps } from '@/components/entries/votes/VoteEntry';
 
 interface editVoteProps {
   id: string
 }
 
-function parseFirestoreDate(value: unknown): Date {
-  if (value instanceof Timestamp) return value.toDate();
-  if (typeof value === 'string' || typeof value === 'number') return new Date(value);
-  return new Date();
+export async function getVote({ id }: editVoteProps): Promise<VoteEntryProps[]> {
+  const voteRef = doc(firestore, 'votes', id);
+  const votesSnap = await getDoc(voteRef);
+
+  if (!votesSnap.exists()) return [];
+
+  const data = votesSnap.data();
+
+  return [
+    {
+      id: data.id ?? votesSnap.id,
+      title: data.title ?? '',
+      status: (data.status as 'Passed' | 'At Vote' | 'Failed') ?? 'At Vote',
+      start: parseFirestoreDate(data.start),
+      end: parseFirestoreDate(data.end),
+      turnout: data.turnout ?? 0,
+      aye: data.aye ?? 0,
+      nay: data.nay ?? 0,
+      abstain: data.abstain ?? 0,
+      didnotvote: data.didnotvote ?? 0,
+      votetopicid: data.votetopicid ?? 0,
+      debatetopicid: data.debatetopicid ?? 0,
+    },
+  ];
 }
 
-export async function getVote({ id }: editVoteProps): Promise<VoteEntryProps[]> {
-  const votesRef = collection(firestore, 'votes');
-  const q = query(votesRef, where('id', '==', id));
-  const querySnapshot = await getDocs(q);
+export async function editVote(formData: FormData): Promise<void> {
+  const voteID = validateVoteID(formData.get('voteID'));
+  const voteRef = doc(firestore, 'votes', voteID);
 
-  return querySnapshot.docs
-    .filter((doc) => doc.id !== 'template')
-    .map((doc) => {
-      const data = doc.data();
-
-      return {
-        id: (data.id || doc.id) as `A${string}`,
-        title: data.title ?? '',
-        type: data.type ?? '',
-        status: data.status as "Passed" | "At Vote" | "Failed" ?? '',
-        motion: data.motion ?? '',
-        second: data.second ?? '',
-        start: parseFirestoreDate(data.start),
-        end: parseFirestoreDate(data.end),
-        turnout: data.turnout ?? 0,
-        aye: data.aye ?? 0,
-        nay: data.nay ?? 0,
-        abstain: data.abstain ?? 0,
-        didnotvote: data.didnotvote ?? 0,
-        votetopic: data.votetopic ?? 0,
-        debatetopic: data.debatetopic ?? 0,
-      };
-    });
+  await updateDoc(voteRef, {
+    id: voteID,
+    title: titleFromForm(formData, 'voteTitle'),
+    status: statusFromForm(formData, 'voteStatus'),
+    start: validateTimestamp(formData.get('voteStart'), 'Start date'),
+    end: validateTimestamp(formData.get('voteEnd'), 'End date'),
+    turnout: numberFromForm(formData, 'voteTurnout', 'Turnout'),
+    aye: numberFromForm(formData, 'voteAye', 'Aye'),
+    nay: numberFromForm(formData, 'voteNay', 'Nay'),
+    abstain: numberFromForm(formData, 'voteAbstain', 'Abstain'),
+    didnotvote: numberFromForm(formData, 'voteDidNotVote', 'No Vote'),
+    votetopicid: numberFromForm(formData, 'voteVoteTopic', 'Vote topic'),
+    debatetopicid: numberFromForm(formData, 'voteDebateTopic', 'Debate topic'),
+  });
 }
