@@ -94,8 +94,8 @@ export function VoteEditModal({ id, onClose, onRefresh }: VoteEditModalProps) {
         setVoteStatus(vote.status);
         setVoteType(vote.type);
         setVoteTitle(vote.title);
-        // setVoteStart(vote.start.toISOString().slice(0, 16));
-        // setVoteEnd(vote.end.toISOString().slice(0, 16));
+        setVoteStart(vote.start.toISOString().slice(0, 16));
+        setVoteEnd(vote.end.toISOString().slice(0, 16));
         setVoteTurnout(vote.turnout);
         setVoteAbsent(vote.absent);
         setVoteAbstain(vote.abstain);
@@ -189,11 +189,11 @@ export function VoteEditModal({ id, onClose, onRefresh }: VoteEditModalProps) {
               <div className="grid gap-4 sm:grid-cols-2">
                 {/* <div className="grid gap-1.5">
                   <Label text="Vote ID" htmlFor="editVoteID" />
-                  <Field name="voteID" id="editVoteID" title="Please enter an ID" placeholder="Please enter an ID" required readOnly type="text" value={voteID} onChange={(e) => setVoteID(e.target.value)} />
+                  <Field name="editVoteID" id="editVoteID" title="Please enter an ID" placeholder="Please enter an ID" required readOnly type="text" value={voteID} onChange={(e) => setVoteID(e.target.value)} />
                 </div> */}
                 <div className="grid gap-1.5">
                   <Label text="Status" htmlFor="editVoteStatus" />
-                  <Select name="voteStatus" id="editVoteStatus" title="Please select a vote status" required value={voteStatus} onChange={(e) => setVoteStatus(e.target.value)}
+                  <Select name="editVoteStatus" id="editVoteStatus" title="Please select a vote status" required value={voteStatus} onChange={(e) => setVoteStatus(e.target.value)}
                     options={[
                       { label: "Select status", value: "", disabled: true },
                       { label: "At Vote", value: "At Vote" },
@@ -204,7 +204,7 @@ export function VoteEditModal({ id, onClose, onRefresh }: VoteEditModalProps) {
                 </div>
                 <div className="grid gap-1.5">
                   <Label text="Type" htmlFor="editVoteType" />
-                  <Select name="voteType" id="editVoteType" title="Please select a vote type" required value={voteType} onChange={(e) => setVoteType(e.target.value)}
+                  <Select name="editVoteType" id="editVoteType" title="Please select a vote type" required value={voteType} onChange={(e) => setVoteType(e.target.value)}
                     options={[
                       { label: "Select type", value: "", disabled: true },
                       { label: "Standard", value: "Standard" },
@@ -218,17 +218,17 @@ export function VoteEditModal({ id, onClose, onRefresh }: VoteEditModalProps) {
 
               <div className="grid gap-1.5">
                 <Label text="Vote title" htmlFor="editVoteTitle" />
-                <Field name="voteTitle" id="editVoteTitle" title="Please enter a title" placeholder="Please enter a title" required type="text" value={voteTitle} onChange={(e) => setVoteTitle(e.target.value)} />
+                <Field name="editVoteTitle" id="editVoteTitle" title="Please enter a title" placeholder="Please enter a title" required type="text" value={voteTitle} onChange={(e) => setVoteTitle(e.target.value)} />
               </div>
 
               <div className="grid gap-4 sm:grid-cols-2">
                 <div className="grid gap-1.5">
-                  <Label text="Start date" htmlFor="editVoteStart" />
-                  <Field name="voteStart" id="editVoteStart" title="Please provide a start date and time (IN UTC!)" required type="datetime-local" value={voteStart} onChange={(e) => setVoteStart(e.target.value)} />
+                  <Label text="Start" htmlFor="editVoteStart" />
+                  <Field name="editVoteStart" id="editVoteStart" title="Please provide a start date and time (IN UTC!)" required type="datetime-local" value={voteStart} onChange={(e) => setVoteStart(e.target.value)} />
                 </div>
                 <div className="grid gap-1.5">
-                  <Label text="End date" htmlFor="editVoteEnd" />
-                  <Field name="voteEnd" id="editVoteEnd" title="Please provide a end date and time (IN UTC!)" required type="datetime-local" value={voteEnd} onChange={(e) => setVoteEnd(e.target.value)} />
+                  <Label text="End" htmlFor="editVoteEnd" />
+                  <Field name="editVoteEnd" id="editVoteEnd" title="Please provide a end date and time (IN UTC!)" required type="datetime-local" value={voteEnd} onChange={(e) => setVoteEnd(e.target.value)} />
                 </div>
               </div>
             </fieldset>
@@ -237,11 +237,11 @@ export function VoteEditModal({ id, onClose, onRefresh }: VoteEditModalProps) {
               <legend className="mb-1 text-sm font-semibold text-black">Vote totals</legend>
               <div className="grid gap-3 sm:grid-cols-5">
                 {[
-                  { label: 'Turnout', name: 'voteTurnout', id: 'voteTurnout', value: voteTurnout, setValue: setVoteTurnout },
-                  { label: 'Absent', name: 'voteAbsent', id: 'voteAbsent', value: voteAbsent, setValue: setVoteAbsent },
-                  { label: 'Abstain', name: 'voteAbstain', id: 'voteAbstain', value: voteAbstain, setValue: setVoteAbstain },
-                  { label: 'Aye', name: 'voteAye', id: 'voteAye', value: voteAye, setValue: setVoteAye },
-                  { label: 'Nay', name: 'voteNay', id: 'voteNay', value: voteNay, setValue: setVoteNay },
+                  { label: 'Turnout', name: 'editVoteTurnout', id: 'editVoteTurnout', value: voteTurnout, setValue: setVoteTurnout },
+                  { label: 'Absent', name: 'editVoteAbsent', id: 'editVoteAbsent', value: voteAbsent, setValue: setVoteAbsent },
+                  { label: 'Abstain', name: 'editVoteAbstain', id: 'editVoteAbstain', value: voteAbstain, setValue: setVoteAbstain },
+                  { label: 'Aye', name: 'editVoteAye', id: 'editVoteAye', value: voteAye, setValue: setVoteAye },
+                  { label: 'Nay', name: 'editVoteNay', id: 'editVoteNay', value: voteNay, setValue: setVoteNay },
                 ].map((field) => (
                   <div key={field.id} className="grid gap-1.5">
                     <Label text={field.label} htmlFor={field.id} />
@@ -252,10 +252,10 @@ export function VoteEditModal({ id, onClose, onRefresh }: VoteEditModalProps) {
               <legend className="mb-1 text-sm font-semibold text-black">Caucus turnouts</legend>
               <div className="grid gap-3 sm:grid-cols-4">
                 {[
-                  { label: 'The Cakeists', name: 'voteTheCakeistsTurnout', id: 'voteTheCakeistsTurnout', value: voteTheCakeistsTurnout, setValue: setVoteTheCakeistsTurnout },
-                  { label: 'The Pieists', name: 'voteThePieistsTurnout', id: 'voteThePieistsTurnout', value: voteThePieistsTurnout, setValue: setVoteThePieistsTurnout },
-                  { label: 'The Ice Creamists', name: 'voteTheIceCreamistsTurnout', id: 'voteTheIceCreamistsTurnout', value: voteTheIceCreamistsTurnout, setValue: setVoteTheIceCreamistsTurnout },
-                  { label: 'Tndependent', name: 'voteIndependentTurnout', id: 'voteIndependentTurnout', value: voteIndependentTurnout, setValue: setVoteIndependentTurnout },
+                  { label: 'The Cakeists', name: 'editVoteTheCakeistsTurnout', id: 'editVoteTheCakeistsTurnout', value: voteTheCakeistsTurnout, setValue: setVoteTheCakeistsTurnout },
+                  { label: 'The Pieists', name: 'editVoteThePieistsTurnout', id: 'editVoteThePieistsTurnout', value: voteThePieistsTurnout, setValue: setVoteThePieistsTurnout },
+                  { label: 'The Ice Creamists', name: 'editVoteTheIceCreamistsTurnout', id: 'editVoteTheIceCreamistsTurnout', value: voteTheIceCreamistsTurnout, setValue: setVoteTheIceCreamistsTurnout },
+                  { label: 'Tndependent', name: 'editVoteIndependentTurnout', id: 'editVoteIndependentTurnout', value: voteIndependentTurnout, setValue: setVoteIndependentTurnout },
                 ].map((field) => (
                   <div key={field.id} className="grid gap-1.5">
                     <Label text={field.label} htmlFor={field.id} />
@@ -270,11 +270,11 @@ export function VoteEditModal({ id, onClose, onRefresh }: VoteEditModalProps) {
               <div className="grid gap-4 sm:grid-cols-2">
                 <div className="grid gap-1.5">
                   <Label text="Vote topic ID" htmlFor="editVoteVoteTopic" />
-                  <Field name="voteVoteTopic" id="editVoteVoteTopic" title="Please enter the vote topic ID" placeholder="Please enter the vote topic ID" required type="integer" min="0" step="1" value={voteVoteTopic} onChange={(e) => setVoteVoteTopic(Number(e.target.value))} />
+                  <Field name="editVoteVoteTopic" id="editVoteVoteTopic" title="Please enter the vote topic ID" placeholder="Please enter the vote topic ID" required type="integer" min="0" step="1" value={voteVoteTopic} onChange={(e) => setVoteVoteTopic(Number(e.target.value))} />
                 </div>
                 <div className="grid gap-1.5">
                   <Label text="Debate topic ID" htmlFor="editVoteDebateTopic" />
-                  <Field name="voteDebateTopic" id="editVoteDebateTopic" title="Please enter the debate topic ID" placeholder="Please enter the debate topic ID" required type="integer" min="0" step="1" value={voteDebateTopic} onChange={(e) => setVoteDebateTopic(Number(e.target.value))} />
+                  <Field name="editVoteDebateTopic" id="editVoteDebateTopic" title="Please enter the debate topic ID" placeholder="Please enter the debate topic ID" required type="integer" min="0" step="1" value={voteDebateTopic} onChange={(e) => setVoteDebateTopic(Number(e.target.value))} />
                 </div>
               </div>
             </fieldset>

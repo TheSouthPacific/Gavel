@@ -22,7 +22,11 @@ export async function getVotes(): Promise<VoteEntryProps[]> {
         aye: data.aye ?? 0,
         nay: data.nay ?? 0,
         abstain: data.abstain ?? 0,
-        didnotvote: data.didnotvote ?? 0,
+        absent: data.absent ?? 0,
+        thecakeiststurnout: data.thecakeiststurnout ?? 0,
+        thepieiststurnout: data.thepieiststurnout ?? 0,
+        theicecreamiststurnout: data.theicecreamiststurnout ?? 0,
+        independentturnout: data.independentturnout ?? 0,
         votetopicid: data.votetopicid ?? 0,
         debatetopicid: data.debatetopicid ?? 0,
       };
