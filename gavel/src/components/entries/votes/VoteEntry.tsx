@@ -1,6 +1,7 @@
 import { LinkButton } from '@/components/buttons/LinkButton'
 import { EditButton } from '@/components/buttons/EditButton'
 import { DeleteButton } from '@/components/buttons/DeleteButton'
+import { InformationButton } from '@/components/buttons/InformationButton';
 
 export interface VoteEntryProps {
   id: string;
@@ -19,6 +20,7 @@ export interface VoteEntryProps {
 }
 
 interface VoteEntryFunctionsProps extends VoteEntryProps {
+  onInformation: (id: string) => void;
   onEdit: (id: string) => void;
   onDelete: (id: string) => void;
 }
@@ -53,7 +55,7 @@ function setStatusColour(status: "Passed" | "At Vote" | "Failed") {
   }
 }
 
-export function VoteEntry({ id, title, status, type, start, end, turnout, aye, nay, abstain, didnotvote, votetopicid, debatetopicid, onEdit, onDelete }: VoteEntryFunctionsProps) {
+export function VoteEntry({ id, title, status, type, start, end, turnout, aye, nay, abstain, didnotvote, votetopicid, debatetopicid, onInformation, onEdit, onDelete }: VoteEntryFunctionsProps) {
   return (
     <tr className="align-top border-b border-border-subtle">
       <td className={cellClass}>{id}</td>
@@ -72,6 +74,9 @@ export function VoteEntry({ id, title, status, type, start, end, turnout, aye, n
       </td>
       <td className={cellClass}>
         <LinkButton link={`https://thesouthpacific.org/t/${debatetopicid}`} type="Debate" />
+      </td>
+      <td className={cellClass}>
+        <InformationButton onClick={() => onInformation(id)} />
       </td>
       <td className={cellClass}>
         <EditButton onClick={() => onEdit(id)} />
