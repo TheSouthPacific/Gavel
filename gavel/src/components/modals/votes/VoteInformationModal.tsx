@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { Field } from '@/components/fields/Field';
 import { Label } from '@/components/fields/Label';
+import { SecondaryButton } from '@/components/buttons/SecondaryButton';
 import { X } from 'lucide-react';
 import { getVote } from '@/features/votes/informationVote';
 import { LoadingOverlay } from '@/interface/layout/LoadingOverlay';
@@ -111,9 +112,7 @@ export function VoteInformationModal({ id, onClose }: VoteInformationModalProps)
   }, [id]);
 
   return (
-    <dialog ref={dialogRef} aria-labelledby="voteInformationModalTitle"
-      id="voteInformationModal"
-      onClose={() => {setLoading(false); setError(false); setErrorMessage(""); handleReset(); onClose()}} className="fixed m-auto max-h-[calc(100dvh-2rem)] w-[calc(100%-2rem)] max-w-xl overflow-y-auto rounded-xl border border-border-subtle bg-white p-0 shadow-xl backdrop:bg-black/40" onClick={(event) => {if (event.target === event.currentTarget) dialogRef.current?.close()}}>
+    <dialog ref={dialogRef} aria-labelledby="voteInformationModalTitle" id="voteInformationModal" onClose={() => {setLoading(false); setError(false); setErrorMessage(""); handleReset(); onClose()}} className="fixed m-auto max-h-[calc(100dvh-2rem)] w-[calc(100%-2rem)] max-w-xl overflow-y-auto rounded-xl border border-border-subtle bg-white p-0 shadow-xl backdrop:bg-black/40" onClick={(event) => {if (event.target === event.currentTarget) dialogRef.current?.close()}}>
       <form id="voteInformationForm" className="flex min-h-80 flex-col">
         <div className="flex items-center justify-between border-b border-border-subtle px-5 py-4">
           <div>
@@ -133,7 +132,7 @@ export function VoteInformationModal({ id, onClose }: VoteInformationModalProps)
           <div className="grid gap-5 px-5 py-5">
             <fieldset className="grid gap-3">
               <legend className="mb-1 text-sm font-semibold text-black">Vote information</legend>
-              <div className="grid gap-4 sm:grid-cols-2">
+              <div className="grid gap-4 sm:grid-cols-3">
                 <div className="grid gap-1.5">
                   <Label text="Vote ID" htmlFor="informationVoteID" />
                   <Field name="informationVoteID" id="informationVoteID" title="Vote ID" required readOnly type="text" value={voteID} />
@@ -196,20 +195,12 @@ export function VoteInformationModal({ id, onClose }: VoteInformationModalProps)
                 ))}
               </div>
             </fieldset>
+          </div>
+        )}
 
-            {/* <fieldset className="grid gap-3">
-              <legend className="mb-1 text-sm font-semibold text-black">Vote links</legend>
-              <div className="grid gap-4 sm:grid-cols-2">
-                <div className="grid gap-1.5">
-                  <Label text="Vote topic ID" htmlFor="editVoteVoteTopic" />
-                  <Field name="voteVoteTopic" id="editVoteVoteTopic" title="Please enter the vote topic ID" placeholder="Please enter the vote topic ID" required type="integer" min="0" step="1" value={voteVoteTopic} onChange={(e) => setVoteVoteTopic(Number(e.target.value))} />
-                </div>
-                <div className="grid gap-1.5">
-                  <Label text="Debate topic ID" htmlFor="editVoteDebateTopic" />
-                  <Field name="voteDebateTopic" id="editVoteDebateTopic" title="Please enter the debate topic ID" placeholder="Please enter the debate topic ID" required type="integer" min="0" step="1" value={voteDebateTopic} onChange={(e) => setVoteDebateTopic(Number(e.target.value))} />
-                </div>
-              </div>
-            </fieldset> */}
+        {!loading && !error && (
+          <div className="flex justify-end gap-2 border-t border-border-subtle px-5 py-4">
+            <SecondaryButton text="Cancel" name="cancelButton" type="button" onClick={() => {handleReset(); dialogRef.current?.close()}} />
           </div>
         )}
       </form>

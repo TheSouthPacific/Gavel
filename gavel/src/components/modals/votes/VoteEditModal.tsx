@@ -162,9 +162,7 @@ export function VoteEditModal({ id, onClose, onRefresh }: VoteEditModalProps) {
   }
 
   return (
-    <dialog ref={dialogRef} aria-labelledby="voteEditModalTitle"
-      id="voteEditModal"
-      onClose={() => {setLoading(false); setError(false); setErrorMessage(""); setSuccess(false); handleReset(); onClose()}} className="fixed m-auto max-h-[calc(100dvh-2rem)] w-[calc(100%-2rem)] max-w-xl overflow-y-auto rounded-xl border border-border-subtle bg-white p-0 shadow-xl backdrop:bg-black/40" onClick={(event) => {if (event.target === event.currentTarget) dialogRef.current?.close()}}>
+    <dialog ref={dialogRef} aria-labelledby="voteEditModalTitle" id="voteEditModal" onClose={() => {setLoading(false); setError(false); setErrorMessage(""); setSuccess(false); handleReset(); onClose()}} className="fixed m-auto max-h-[calc(100dvh-2rem)] w-[calc(100%-2rem)] max-w-xl overflow-y-auto rounded-xl border border-border-subtle bg-white p-0 shadow-xl backdrop:bg-black/40" onClick={(event) => {if (event.target === event.currentTarget) dialogRef.current?.close()}}>
       <form id="voteEditForm" onSubmit={handleSubmit} onReset={handleReset} aria-busy={loading} className="flex min-h-80 flex-col">
         <div className="flex items-center justify-between border-b border-border-subtle px-5 py-4">
           <div>
