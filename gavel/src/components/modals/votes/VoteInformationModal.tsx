@@ -177,7 +177,7 @@ export function VoteInformationModal({ id, onClose }: VoteInformationModalProps)
                 ].map((field) => (
                   <div key={field.id} className="grid gap-1.5">
                     <Label text={field.label} htmlFor={field.id} />
-                    <Field name={field.name} id={field.id} title={field.name} required type="integer" min="0" step="1" value={field.value.toString()} />
+                    <Field name={field.name} id={field.id} title={field.name} required readOnly type="integer" min="0" step="1" value={field.value.toString()} />
                   </div>
                 ))}
               </div>
@@ -191,7 +191,7 @@ export function VoteInformationModal({ id, onClose }: VoteInformationModalProps)
                 ].map((field) => (
                   <div key={field.id} className="grid gap-1.5">
                     <Label text={field.label} htmlFor={field.id} />
-                    <Field name={field.name} id={field.id} title={field.name} required type="integer" min="0" step="1" value={field.value.toString()} />
+                    <Field name={field.name} id={field.id} title={field.name} required readOnly type="integer" min="0" step="1" value={field.value.toString()} />
                   </div>
                 ))}
               </div>
