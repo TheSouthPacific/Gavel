@@ -57,7 +57,7 @@ export function VotesTable({ refreshVersion, onInformation, onEdit, onDelete }: 
             <th className="text-center px-3 py-2.5">Aye</th>
             <th className="text-center px-3 py-2.5">Nay</th>
             <th className="text-center px-3 py-2.5">Abstain</th>
-            <th className="text-center px-3 py-2.5">No Vote</th>
+            <th className="text-center px-3 py-2.5">Absent</th>
             <th className="text-center px-3 py-2.5">Vote</th>
             <th className="text-center px-3 py-2.5">Debate</th>
             <th className="text-center px-3 py-2.5">Information</th>

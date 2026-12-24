@@ -24,7 +24,11 @@ export async function addVote(formData: FormData): Promise<void> {
     aye: numberFromForm(formData, 'voteAye', 'Aye'),
     nay: numberFromForm(formData, 'voteNay', 'Nay'),
     abstain: numberFromForm(formData, 'voteAbstain', 'Abstain'),
-    didnotvote: numberFromForm(formData, 'voteDidNotVote', 'No Vote'),
+    absent: numberFromForm(formData, 'voteAbsent', 'Absent'),
+    thecakeiststurnout: numberFromForm(formData, 'voteTheCakeistsTurnout', 'The Cakeists Turnout'),
+    thepieiststurnout: numberFromForm(formData, 'voteThePieistsTurnout', 'The Pieists Turnout'),
+    theicecreamiststurnout: numberFromForm(formData, 'voteTheIceCreamistsTurnout', 'The Ice Creamists Turnout'),
+    independentturnout: numberFromForm(formData, 'voteIndependentTurnout', 'Independent Turnout'),
     votetopicid: numberFromForm(formData, 'voteVoteTopic', 'Vote topic'),
     debatetopicid: numberFromForm(formData, 'voteDebateTopic','Debate topic'),
   });

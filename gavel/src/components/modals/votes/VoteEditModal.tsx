@@ -24,10 +24,14 @@ export function VoteEditModal({ id, onClose, onRefresh }: VoteEditModalProps) {
   const [voteStart, setVoteStart] = useState("");
   const [voteEnd, setVoteEnd] = useState("");
   const [voteTurnout, setVoteTurnout] = useState(0);
-  const [voteDidNotVote, setVoteDidNotVote] = useState(0);
+  const [voteAbsent, setVoteAbsent] = useState(0);
   const [voteAbstain, setVoteAbstain] = useState(0);
   const [voteAye, setVoteAye] = useState(0);
   const [voteNay, setVoteNay] = useState(0);
+  const [voteTheCakeistsTurnout, setVoteTheCakeistsTurnout] = useState(0);
+  const [voteThePieistsTurnout, setVoteThePieistsTurnout] = useState(0);
+  const [voteTheIceCreamistsTurnout, setVoteTheIceCreamistsTurnout] = useState(0);
+  const [voteIndependentTurnout, setVoteIndependentTurnout] = useState(0);
   const [voteVoteTopic, setVoteVoteTopic] = useState(0);
   const [voteDebateTopic, setVoteDebateTopic] = useState(0);
   const [loading, setLoading] = useState(false);
@@ -43,10 +47,14 @@ export function VoteEditModal({ id, onClose, onRefresh }: VoteEditModalProps) {
     setVoteStart("");
     setVoteEnd("");
     setVoteTurnout(0);
-    setVoteDidNotVote(0);
+    setVoteAbsent(0);
     setVoteAbstain(0);
     setVoteAye(0);
     setVoteNay(0);
+    setVoteTheCakeistsTurnout(0);
+    setVoteThePieistsTurnout(0);
+    setVoteTheIceCreamistsTurnout(0);
+    setVoteIndependentTurnout(0);
     setVoteVoteTopic(0);
     setVoteDebateTopic(0);
   }
@@ -89,10 +97,14 @@ export function VoteEditModal({ id, onClose, onRefresh }: VoteEditModalProps) {
         // setVoteStart(vote.start.toISOString().slice(0, 16));
         // setVoteEnd(vote.end.toISOString().slice(0, 16));
         setVoteTurnout(vote.turnout);
-        setVoteDidNotVote(vote.didnotvote);
+        setVoteAbsent(vote.absent);
         setVoteAbstain(vote.abstain);
         setVoteAye(vote.aye);
         setVoteNay(vote.nay);
+        setVoteTheCakeistsTurnout(vote.thecakeiststurnout);
+        setVoteThePieistsTurnout(vote.thepieiststurnout);
+        setVoteTheIceCreamistsTurnout(vote.theicecreamiststurnout);
+        setVoteIndependentTurnout(vote.independentturnout);
         setVoteVoteTopic(vote.votetopicid);
         setVoteDebateTopic(vote.debatetopicid);
         setLoading(false);
@@ -225,15 +237,29 @@ export function VoteEditModal({ id, onClose, onRefresh }: VoteEditModalProps) {
               <legend className="mb-1 text-sm font-semibold text-black">Vote totals</legend>
               <div className="grid gap-3 sm:grid-cols-5">
                 {[
-                  { label: 'Turnout', name: 'voteTurnout', id: 'editVoteTurnout', value: voteTurnout, setValue: setVoteTurnout },
-                  { label: 'No Vote', name: 'voteDidNotVote', id: 'editVoteDidNotVote', value: voteDidNotVote, setValue: setVoteDidNotVote },
-                  { label: 'Abstain', name: 'voteAbstain', id: 'editVoteAbstain', value: voteAbstain, setValue: setVoteAbstain },
-                  { label: 'Aye', name: 'voteAye', id: 'editVoteAye', value: voteAye, setValue: setVoteAye },
-                  { label: 'Nay', name: 'voteNay', id: 'editVoteNay', value: voteNay, setValue: setVoteNay },
+                  { label: 'Turnout', name: 'voteTurnout', id: 'voteTurnout', value: voteTurnout, setValue: setVoteTurnout },
+                  { label: 'Absent', name: 'voteAbsent', id: 'voteAbsent', value: voteAbsent, setValue: setVoteAbsent },
+                  { label: 'Abstain', name: 'voteAbstain', id: 'voteAbstain', value: voteAbstain, setValue: setVoteAbstain },
+                  { label: 'Aye', name: 'voteAye', id: 'voteAye', value: voteAye, setValue: setVoteAye },
+                  { label: 'Nay', name: 'voteNay', id: 'voteNay', value: voteNay, setValue: setVoteNay },
                 ].map((field) => (
                   <div key={field.id} className="grid gap-1.5">
                     <Label text={field.label} htmlFor={field.id} />
-                    <Field name={field.name} id={field.id} title="Please provide a value" placeholder="0" required type="integer" min="0" step="1" value={field.value.toString()} onChange={(e) => field.setValue(Number(e.target.value))} />
+                    <Field name={field.name} id={field.id} title="Please provide a value" required type="integer" min="0" step="1" value={field.value.toString()} onChange={(e) => field.setValue(Number(e.target.value))} />
+                  </div>
+                ))}
+              </div>
+              <legend className="mb-1 text-sm font-semibold text-black">Caucus turnouts</legend>
+              <div className="grid gap-3 sm:grid-cols-4">
+                {[
+                  { label: 'The Cakeists', name: 'voteTheCakeistsTurnout', id: 'voteTheCakeistsTurnout', value: voteTheCakeistsTurnout, setValue: setVoteTheCakeistsTurnout },
+                  { label: 'The Pieists', name: 'voteThePieistsTurnout', id: 'voteThePieistsTurnout', value: voteThePieistsTurnout, setValue: setVoteThePieistsTurnout },
+                  { label: 'The Ice Creamists', name: 'voteTheIceCreamistsTurnout', id: 'voteTheIceCreamistsTurnout', value: voteTheIceCreamistsTurnout, setValue: setVoteTheIceCreamistsTurnout },
+                  { label: 'Tndependent', name: 'voteIndependentTurnout', id: 'voteIndependentTurnout', value: voteIndependentTurnout, setValue: setVoteIndependentTurnout },
+                ].map((field) => (
+                  <div key={field.id} className="grid gap-1.5">
+                    <Label text={field.label} htmlFor={field.id} />
+                    <Field name={field.name} id={field.id} title="Please provide a value" required type="integer" min="0" step="1" value={field.value.toString()} onChange={(e) => field.setValue(Number(e.target.value))} />
                   </div>
                 ))}
               </div>

@@ -14,7 +14,11 @@ export interface VoteEntryProps {
   aye: number;
   nay: number;
   abstain: number;
-  didnotvote: number;
+  absent: number;
+  thecakeiststurnout: number;
+  thepieiststurnout: number;
+  theicecreamiststurnout: number;
+  independentturnout: number;
   votetopicid: number;
   debatetopicid: number;
 }
@@ -55,7 +59,7 @@ function setStatusColour(status: "Passed" | "At Vote" | "Failed") {
   }
 }
 
-export function VoteEntry({ id, title, status, type, start, end, turnout, aye, nay, abstain, didnotvote, votetopicid, debatetopicid, onInformation, onEdit, onDelete }: VoteEntryFunctionsProps) {
+export function VoteEntry({ id, title, status, type, start, end, turnout, aye, nay, abstain, absent, votetopicid, debatetopicid, onInformation, onEdit, onDelete }: VoteEntryFunctionsProps) {
   return (
     <tr className="align-top border-b border-border-subtle">
       <td className={cellClass}>{id}</td>
@@ -68,7 +72,7 @@ export function VoteEntry({ id, title, status, type, start, end, turnout, aye, n
       <td className={`font-bold text-primarygreen ${cellClass}`}>{aye}</td>
       <td className={`font-bold text-primaryred ${cellClass}`}>{nay}</td>
       <td className={`font-bold text-primaryamber ${cellClass}`}>{abstain}</td>
-      <td className={`font-bold ${cellClass}`}>{didnotvote}</td>
+      <td className={`font-bold ${cellClass}`}>{absent}</td>
       <td className={cellClass}>
         <LinkButton link={`https://thesouthpacific.org/t/${votetopicid}`} type="Vote" />
       </td>
