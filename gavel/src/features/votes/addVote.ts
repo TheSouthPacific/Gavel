@@ -3,7 +3,7 @@ import { firestore } from '@/firebase';
 import { validateVoteID, validateTimestamp, numberFromForm, titleFromForm, statusFromForm, typeFromForm } from '@/utilities/votesUtilities'
 
 export async function addVote(formData: FormData): Promise<void> {
-  const voteID = validateVoteID(formData.get('voteID'));
+  const voteID = validateVoteID(formData.get('addVoteID'));
   const votesRef = collection(firestore, 'votes');
   const q = query(votesRef, where('id', '==', voteID), limit(1));
   const querySnapshot = await getDocs(q);
@@ -18,8 +18,8 @@ export async function addVote(formData: FormData): Promise<void> {
     title: titleFromForm(formData, 'addVoteTitle'),
     status: statusFromForm(formData, 'addVoteStatus'),
     type: typeFromForm(formData, 'addVoteType'),
-    start: validateTimestamp(formData.get('addVoteStart'), 'Start date'),
-    end: validateTimestamp(formData.get('addVoteEnd'), 'End date'),
+    start: validateTimestamp(formData.get('addVoteStart'), 'Start'),
+    end: validateTimestamp(formData.get('addVoteEnd'), 'End'),
     turnout: numberFromForm(formData, 'addVoteTurnout', 'Turnout'),
     aye: numberFromForm(formData, 'addVoteAye', 'Aye'),
     nay: numberFromForm(formData, 'addVoteNay', 'Nay'),
