@@ -59,7 +59,7 @@ export function VoteEntry({ id, title, status, type, start, end, turnout, aye, n
       <td className={cellClass}>{id}</td>
       <td className={cellClass}>{title}</td>
       <td className={`${setStatusColour(status)} ${cellClass}`}>{status}</td>
-      <td className={`font-italic ${cellClass}`}>{type}</td>
+      <td className={`italic ${cellClass}`}>{type}</td>
       <td className={cellClass}>{formatDateTime(start)}</td>
       <td className={cellClass}>{formatDateTime(end)}</td>
       <td className={`font-bold ${cellClass}`}>{turnout}</td>
