@@ -32,7 +32,7 @@ interface VoteEntryFunctionsProps extends VoteEntryProps {
 const cellClass = "align-middle text-center px-3 py-2.5";
 
 function formatDateTime(date: Date) {
-  return date.toLocaleString("en-GB", {
+  return date.toLocaleString(navigator.language, {
     timeZone: "UTC",
     year: "numeric",
     month: "short",
