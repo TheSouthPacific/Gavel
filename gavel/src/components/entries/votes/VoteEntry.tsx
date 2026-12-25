@@ -31,18 +31,18 @@ interface VoteEntryFunctionsProps extends VoteEntryProps {
 
 const cellClass = "align-middle text-center px-3 py-2.5";
 
-function formatDateTime(date: Date) {
-  return date.toLocaleString("en-GB", {
-    timeZone: "UTC",
-    year: "numeric",
-    month: "short",
-    day: "2-digit",
-    hour: "2-digit",
-    minute: "2-digit",
-    hour12: false,
-    timeZoneName: "short",
-  });
-}
+// function formatDateTime(date: Date) {
+//   return date.toLocaleString("en-GB", {
+//     timeZone: "UTC",
+//     year: "numeric",
+//     month: "short",
+//     day: "2-digit",
+//     hour: "2-digit",
+//     minute: "2-digit",
+//     hour12: false,
+//     timeZoneName: "short",
+//   });
+// }
 
 function setStatusColour(status: "Passed" | "At Vote" | "Failed") {
   if (status === "Passed") {
@@ -66,8 +66,10 @@ export function VoteEntry({ id, title, status, type, start, end, turnout, aye, n
       <td className={cellClass}>{title}</td>
       <td className={`${setStatusColour(status)} ${cellClass}`}>{status}</td>
       <td className={`italic ${cellClass}`}>{type}</td>
-      <td className={cellClass}>{formatDateTime(start)}</td>
-      <td className={cellClass}>{formatDateTime(end)}</td>
+      {/* <td className={cellClass}>{formatDateTime(start)}</td>
+      <td className={cellClass}>{formatDateTime(end)}</td> */}
+      <td className={cellClass}>{start.toUTCString()}</td>
+      <td className={cellClass}>{end.toUTCString()}</td>
       <td className={`font-bold ${cellClass}`}>{turnout}</td>
       <td className={`font-bold text-primarygreen ${cellClass}`}>{aye}</td>
       <td className={`font-bold text-primaryred ${cellClass}`}>{nay}</td>
