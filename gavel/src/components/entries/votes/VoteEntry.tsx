@@ -2,6 +2,7 @@ import { LinkButton } from '@/components/buttons/LinkButton'
 import { EditButton } from '@/components/buttons/EditButton'
 import { DeleteButton } from '@/components/buttons/DeleteButton'
 import { InformationButton } from '@/components/buttons/InformationButton';
+import { formatTimestampLocal } from '@/utilities/votesUtilities';
 
 export interface VoteEntryProps {
   id: string;
@@ -31,19 +32,6 @@ interface VoteEntryFunctionsProps extends VoteEntryProps {
 
 const cellClass = "align-middle text-center px-3 py-2.5";
 
-function formatDateTime(date: Date) {
-  return date.toLocaleString(navigator.language, {
-    timeZone: "UTC",
-    year: "numeric",
-    month: "short",
-    day: "2-digit",
-    hour: "2-digit",
-    minute: "2-digit",
-    hour12: false,
-    timeZoneName: "short",
-  });
-}
-
 function setStatusColour(status: "Passed" | "At Vote" | "Failed") {
   if (status === "Passed") {
     return "text-primarygreen";
@@ -66,8 +54,8 @@ export function VoteEntry({ id, title, status, type, start, end, turnout, aye, n
       <td className={cellClass}>{title}</td>
       <td className={`${setStatusColour(status)} ${cellClass}`}>{status}</td>
       <td className={`italic ${cellClass}`}>{type}</td>
-      <td className={cellClass}>{formatDateTime(start)}</td>
-      <td className={cellClass}>{formatDateTime(end)}</td>
+      <td className={cellClass}>{formatTimestampLocal(start)}</td>
+      <td className={cellClass}>{formatTimestampLocal(end)}</td>
       <td className={`font-bold ${cellClass}`}>{turnout}</td>
       <td className={`font-bold text-primarygreen ${cellClass}`}>{aye}</td>
       <td className={`font-bold text-primaryred ${cellClass}`}>{nay}</td>

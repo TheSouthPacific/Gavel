@@ -1,6 +1,6 @@
 import { collection, getDocs } from 'firebase/firestore';
 import { firestore } from '@/firebase';
-import { parseFirestoreDate } from '@/utilities/votesUtilities'
+import { convertTimestampToDate } from '@/utilities/votesUtilities'
 import type { VoteEntryProps } from '@/components/entries/votes/VoteEntry';
 
 export async function getVotes(): Promise<VoteEntryProps[]> {
@@ -16,8 +16,8 @@ export async function getVotes(): Promise<VoteEntryProps[]> {
         title: data.title ?? '',
         status: (data.status as 'Passed' | 'At Vote' | 'Failed') ?? 'At Vote',
         type: (data.type as 'Standard' | 'Constitutional' | 'Appointment' | 'Nomination') ?? 'Standard',
-        start: parseFirestoreDate(data.start),
-        end: parseFirestoreDate(data.end),
+        start: convertTimestampToDate(data.start),
+        end: convertTimestampToDate(data.end),
         turnout: data.turnout ?? 0,
         aye: data.aye ?? 0,
         nay: data.nay ?? 0,
