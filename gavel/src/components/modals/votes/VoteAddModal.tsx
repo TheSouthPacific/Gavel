@@ -187,7 +187,7 @@ export function VoteAddModal({ onRefresh }: VoteAddModalProps) {
                 { label: 'The Cakeists', name: 'addVoteTheCakeistsTurnout', id: 'addVoteTheCakeistsTurnout', value: voteTheCakeistsTurnout, setValue: setVoteTheCakeistsTurnout },
                 { label: 'The Pieists', name: 'addVoteThePieistsTurnout', id: 'addVoteThePieistsTurnout', value: voteThePieistsTurnout, setValue: setVoteThePieistsTurnout },
                 { label: 'The Ice Creamists', name: 'addVoteTheIceCreamistsTurnout', id: 'addVoteTheIceCreamistsTurnout', value: voteTheIceCreamistsTurnout, setValue: setVoteTheIceCreamistsTurnout },
-                { label: 'Tndependent', name: 'addVoteIndependentTurnout', id: 'addVoteIndependentTurnout', value: voteIndependentTurnout, setValue: setVoteIndependentTurnout },
+                { label: 'Independent', name: 'addVoteIndependentTurnout', id: 'addVoteIndependentTurnout', value: voteIndependentTurnout, setValue: setVoteIndependentTurnout },
               ].map((field) => (
                 <div key={field.id} className="grid gap-1.5">
                   <Label text={field.label} htmlFor={field.id} />
