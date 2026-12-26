@@ -108,9 +108,14 @@ export function validateTimestamp(value: FormDataEntryValue | null, name: string
 
 export function formatTimestampLocal(date: Date): string {
   return new Intl.DateTimeFormat(systemOptionsLocale(), {
+    hour: 'numeric',
+    minute: 'numeric',
+    weekday: 'short',
+    day: 'numeric',
+    month: 'short',
+    year: 'numeric',
+    timeZoneName: 'short',
     timeZone: systemOptionsTimezone(),
-    dateStyle: 'medium',
-    timeStyle: 'short',
   }).format(date);
 }
 
