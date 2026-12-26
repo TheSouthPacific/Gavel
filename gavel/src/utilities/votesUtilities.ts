@@ -1,51 +1,35 @@
 import { Timestamp } from 'firebase/firestore';
+import { systemOptionsLocale, systemOptionsTimezone } from './systemOptions';
 
-export function validateVoteID(voteID: FormDataEntryValue | null): string {
-  if (typeof voteID !== 'string' || !voteID.trim()) {
-    throw new Error('Vote ID is required');
+const VALID_STATUSES = ['Passed', 'At Vote', 'Failed'] as const;
+const VALID_TYPES = ['Standard', 'Constitutional', 'Appointment', 'Nomination'] as const;
+export type VoteStatus = (typeof VALID_STATUSES)[number];
+export type VoteType = (typeof VALID_TYPES)[number];
+
+export function statusFromForm(formData: FormData, name: string): VoteStatus {
+  const raw = formData.get(name);
+  if (typeof raw === 'string' && (VALID_STATUSES as readonly string[]).includes(raw)) {
+    return raw as VoteStatus;
   }
-  return voteID;
+  throw new Error('Vote status must be Passed, At Vote, or Failed');
 }
 
-export function validateTimestamp(value: FormDataEntryValue | null, name: string): Timestamp {
-  if (typeof value !== 'string' || !value.trim()) {
-    throw new Error(`${name} is required`);
+export function typeFromForm(formData: FormData, name: string): VoteType {
+  const raw = formData.get(name);
+  if (typeof raw === 'string' && (VALID_TYPES as readonly string[]).includes(raw)) {
+    return raw as VoteType;
   }
-
-  const match = /^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})(?::(\d{2})(?:\.(\d{1,3}))?)?$/.exec(value);
-  if (!match) {
-    throw new Error(`${name} is not a valid date`);
-  }
-
-  const [, year, month, day, hour, minute, second = '0', fraction = '0'] = match;
-  const millisecond = Number(fraction.padEnd(3, '0'));
-  const date = new Date(Date.UTC(
-    Number(year),
-    Number(month) - 1,
-    Number(day),
-    Number(hour),
-    Number(minute),
-    Number(second),
-    millisecond,
-  ));
-
-  if (
-    Number.isNaN(date.getTime())
-    || date.getUTCFullYear() !== Number(year)
-    || date.getUTCMonth() !== Number(month) - 1
-    || date.getUTCDate() !== Number(day)
-    || date.getUTCHours() !== Number(hour)
-    || date.getUTCMinutes() !== Number(minute)
-    || date.getUTCSeconds() !== Number(second)
-  ) {
-    throw new Error(`${name} is not a valid date`);
-  }
-
-  return Timestamp.fromDate(date);
+  throw new Error('Vote type must be Standard, Constitutional, Appointment or Nomination');
 }
 
-export function formatUtcDatetimeLocal(value: Date): string {
-  return value.toISOString().slice(0, 16);
+export function titleFromForm(formData: FormData, name: string): string {
+  const raw = formData.get(name);
+
+  if (typeof raw !== 'string') {
+    throw new Error('Vote title must be a string');
+  }
+
+  return raw.trim();
 }
 
 export function numberFromForm(formData: FormData, fieldName: string, name: string): number {
@@ -71,39 +55,105 @@ export function numberFromForm(formData: FormData, fieldName: string, name: stri
   return parsed;
 }
 
-const VALID_STATUSES = ['Passed', 'At Vote', 'Failed'] as const;
-const VALID_TYPES = ['Standard', 'Constitutional', 'Appointment', 'Nomination'] as const;
-export type VoteStatus = (typeof VALID_STATUSES)[number];
-export type VoteType = (typeof VALID_TYPES)[number];
-
-export function titleFromForm(formData: FormData, name: string): string {
-  const raw = formData.get(name);
-
-  if (typeof raw !== 'string') {
-    throw new Error('Vote title must be a string');
+export function validateVoteID(voteID: FormDataEntryValue | null): string {
+  if (typeof voteID !== 'string' || !voteID.trim()) {
+    throw new Error('Vote ID is required');
   }
-
-  return raw.trim();
+  return voteID;
 }
 
-export function statusFromForm(formData: FormData, name: string): VoteStatus {
-  const raw = formData.get(name);
-  if (typeof raw === 'string' && (VALID_STATUSES as readonly string[]).includes(raw)) {
-    return raw as VoteStatus;
+export function validateTimestamp(value: FormDataEntryValue | null, name: string): Timestamp {
+  if (typeof value !== 'string' || !value.trim()) {
+    throw new Error(`${name} is required`);
   }
-  throw new Error('Vote status must be Passed, At Vote, or Failed');
+
+  const trimmed = value.trim();
+  const match = /^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})(?::(\d{2}))?$/.exec(trimmed);
+  if (!match) {
+    throw new Error(`${name} is not a valid date`);
+  }
+
+  const [, y, m, d, hh, mm, ss = '0'] = match;
+  const year = Number(y);
+  const month = Number(m);
+  const day = Number(d);
+  const hour = Number(hh);
+  const minute = Number(mm);
+  const second = Number(ss);
+
+  const wallAsUtc = Date.UTC(year, month - 1, day, hour, minute, second);
+  const check = new Date(wallAsUtc);
+  if (
+    check.getUTCFullYear() !== year ||
+    check.getUTCMonth() !== month - 1 ||
+    check.getUTCDate() !== day ||
+    hour > 23 ||
+    minute > 59 ||
+    second > 59
+  ) {
+    throw new Error(`${name} is not a valid date`);
+  }
+
+  const timeZone = systemOptionsTimezone();
+  const initialOffset = getTimeZoneOffsetMs(new Date(wallAsUtc), timeZone);
+  let resolved = new Date(wallAsUtc - initialOffset);
+
+  const refinedOffset = getTimeZoneOffsetMs(resolved, timeZone);
+  if (refinedOffset !== initialOffset) {
+    resolved = new Date(wallAsUtc - refinedOffset);
+  }
+
+  return Timestamp.fromDate(resolved);
 }
 
-export function typeFromForm(formData: FormData, name: string): VoteType {
-  const raw = formData.get(name);
-  if (typeof raw === 'string' && (VALID_TYPES as readonly string[]).includes(raw)) {
-    return raw as VoteType;
-  }
-  throw new Error('Vote type must be Standard, Constitutional, Appointment or Nomination');
+export function formatTimestampLocal(date: Date): string {
+  return new Intl.DateTimeFormat(systemOptionsLocale(), {
+    timeZone: systemOptionsTimezone(),
+    dateStyle: 'medium',
+    timeStyle: 'short',
+  }).format(date);
 }
 
-export function parseFirestoreDate(value: unknown): Date {
-  if (value instanceof Timestamp) return value.toDate();
-  if (typeof value === 'string' || typeof value === 'number') return new Date(value);
-  return new Date();
+export function formatTimestampLocalValue(date: Date): string {
+  const parts = new Intl.DateTimeFormat('en-GB', {
+    timeZone: systemOptionsTimezone(),
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit',
+    hour: '2-digit',
+    minute: '2-digit',
+    hourCycle: 'h23',
+  }).formatToParts(date);
+
+  const map = Object.fromEntries(parts.map(({ type, value }) => [type, value]));
+  return `${map.year}-${map.month}-${map.day}T${map.hour}:${map.minute}`;
+}
+
+export function convertTimestampToDate(timestamp: Timestamp): Date {
+  return timestamp.toDate();
+}
+
+function getTimeZoneOffsetMs(date: Date, timeZone: string): number {
+  const parts = new Intl.DateTimeFormat('en-GB', {
+    timeZone,
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit',
+    hour: '2-digit',
+    minute: '2-digit',
+    second: '2-digit',
+    hourCycle: 'h23',
+  }).formatToParts(date);
+
+  const map = Object.fromEntries(parts.map(({ type, value }) => [type, Number(value)]));
+  const zonedAsUtc = Date.UTC(
+    map.year,
+    map.month - 1,
+    map.day,
+    map.hour,
+    map.minute,
+    map.second,
+  );
+
+  return zonedAsUtc - date.getTime();
 }

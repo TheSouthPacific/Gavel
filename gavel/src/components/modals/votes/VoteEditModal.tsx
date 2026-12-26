@@ -9,7 +9,7 @@ import { editVote, getVote } from '@/features/votes/editVote';
 import { LoadingOverlay } from '@/interface/layout/LoadingOverlay';
 import { ErrorOverlay } from '@/interface/layout/ErrorOverlay';
 import { SuccessOverlay } from '@/interface/layout/SuccessOverlay';
-import { formatUtcDatetimeLocal } from '@/utilities/votesUtilities';
+import { formatTimestampLocalValue } from '@/utilities/votesUtilities';
 
 interface VoteEditModalProps {
   id: string | null;
@@ -95,8 +95,8 @@ export function VoteEditModal({ id, onClose, onRefresh }: VoteEditModalProps) {
         setVoteStatus(vote.status);
         setVoteType(vote.type);
         setVoteTitle(vote.title);
-        setVoteStart(formatUtcDatetimeLocal(vote.start));
-        setVoteEnd(formatUtcDatetimeLocal(vote.end));
+        setVoteStart(formatTimestampLocalValue(vote.start));
+        setVoteEnd(formatTimestampLocalValue(vote.end));
         setVoteTurnout(vote.turnout);
         setVoteAbsent(vote.absent);
         setVoteAbstain(vote.abstain);
@@ -223,11 +223,11 @@ export function VoteEditModal({ id, onClose, onRefresh }: VoteEditModalProps) {
               <div className="grid gap-4 sm:grid-cols-2">
                 <div className="grid gap-1.5">
                   <Label text="Start" htmlFor="editVoteStart" />
-                  <Field name="editVoteStart" id="editVoteStart" title="Please provide a start date and time (IN UTC!)" required type="datetime-local" value={voteStart} onChange={(e) => setVoteStart(e.target.value)} />
+                  <Field name="editVoteStart" id="editVoteStart" title="Please provide a start date and time" required type="datetime-local" value={voteStart} onChange={(e) => setVoteStart(e.target.value)} />
                 </div>
                 <div className="grid gap-1.5">
                   <Label text="End" htmlFor="editVoteEnd" />
-                  <Field name="editVoteEnd" id="editVoteEnd" title="Please provide a end date and time (IN UTC!)" required type="datetime-local" value={voteEnd} onChange={(e) => setVoteEnd(e.target.value)} />
+                  <Field name="editVoteEnd" id="editVoteEnd" title="Please provide a end date and time" required type="datetime-local" value={voteEnd} onChange={(e) => setVoteEnd(e.target.value)} />
                 </div>
               </div>
             </fieldset>
