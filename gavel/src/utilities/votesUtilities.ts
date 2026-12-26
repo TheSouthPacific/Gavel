@@ -12,12 +12,40 @@ export function validateTimestamp(value: FormDataEntryValue | null, name: string
     throw new Error(`${name} is required`);
   }
 
-  const date = new Date(value);
-  if (Number.isNaN(date.getTime())) {
+  const match = /^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})(?::(\d{2})(?:\.(\d{1,3}))?)?$/.exec(value);
+  if (!match) {
+    throw new Error(`${name} is not a valid date`);
+  }
+
+  const [, year, month, day, hour, minute, second = '0', fraction = '0'] = match;
+  const millisecond = Number(fraction.padEnd(3, '0'));
+  const date = new Date(Date.UTC(
+    Number(year),
+    Number(month) - 1,
+    Number(day),
+    Number(hour),
+    Number(minute),
+    Number(second),
+    millisecond,
+  ));
+
+  if (
+    Number.isNaN(date.getTime())
+    || date.getUTCFullYear() !== Number(year)
+    || date.getUTCMonth() !== Number(month) - 1
+    || date.getUTCDate() !== Number(day)
+    || date.getUTCHours() !== Number(hour)
+    || date.getUTCMinutes() !== Number(minute)
+    || date.getUTCSeconds() !== Number(second)
+  ) {
     throw new Error(`${name} is not a valid date`);
   }
 
   return Timestamp.fromDate(date);
+}
+
+export function formatUtcDatetimeLocal(value: Date): string {
+  return value.toISOString().slice(0, 16);
 }
 
 export function numberFromForm(formData: FormData, fieldName: string, name: string): number {

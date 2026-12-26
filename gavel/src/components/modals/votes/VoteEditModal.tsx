@@ -9,6 +9,7 @@ import { editVote, getVote } from '@/features/votes/editVote';
 import { LoadingOverlay } from '@/interface/layout/LoadingOverlay';
 import { ErrorOverlay } from '@/interface/layout/ErrorOverlay';
 import { SuccessOverlay } from '@/interface/layout/SuccessOverlay';
+import { formatUtcDatetimeLocal } from '@/utilities/votesUtilities';
 
 interface VoteEditModalProps {
   id: string | null;
@@ -94,8 +95,8 @@ export function VoteEditModal({ id, onClose, onRefresh }: VoteEditModalProps) {
         setVoteStatus(vote.status);
         setVoteType(vote.type);
         setVoteTitle(vote.title);
-        setVoteStart(vote.start.toISOString().slice(0, 16));
-        setVoteEnd(vote.end.toISOString().slice(0, 16));
+        setVoteStart(formatUtcDatetimeLocal(vote.start));
+        setVoteEnd(formatUtcDatetimeLocal(vote.end));
         setVoteTurnout(vote.turnout);
         setVoteAbsent(vote.absent);
         setVoteAbstain(vote.abstain);

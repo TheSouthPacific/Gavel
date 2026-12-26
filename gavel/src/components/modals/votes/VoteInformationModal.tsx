@@ -6,6 +6,7 @@ import { X } from 'lucide-react';
 import { getVote } from '@/features/votes/informationVote';
 import { LoadingOverlay } from '@/interface/layout/LoadingOverlay';
 import { ErrorOverlay } from '@/interface/layout/ErrorOverlay';
+import { formatUtcDatetimeLocal } from '@/utilities/votesUtilities';
 
 interface VoteInformationModalProps {
   id: string | null;
@@ -84,8 +85,8 @@ export function VoteInformationModal({ id, onClose }: VoteInformationModalProps)
         setVoteStatus(vote.status);
         setVoteType(vote.type);
         setVoteTitle(vote.title);
-        setVoteStart(vote.start.toISOString().slice(0, 16));
-        setVoteEnd(vote.end.toISOString().slice(0, 16));
+        setVoteStart(formatUtcDatetimeLocal(vote.start));
+        setVoteEnd(formatUtcDatetimeLocal(vote.end));
         setVoteTurnout(vote.turnout);
         setVoteAbsent(vote.absent);
         setVoteAbstain(vote.abstain);
