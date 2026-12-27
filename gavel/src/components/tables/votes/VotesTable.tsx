@@ -14,7 +14,7 @@ interface VotesTableProps {
 export function VotesTable({ refreshVersion, onInformation, onEdit, onDelete }: VotesTableProps) {
   const [votes, setVotes] = useState<VoteEntryProps[]>([]);
   const [loading, setLoading] = useState(true);
-  const [error, setError] = useState<string | null>(null);
+  const [error, setError] = useState(false);
 
   useEffect(() => {
     async function loadVotes() {
@@ -22,10 +22,9 @@ export function VotesTable({ refreshVersion, onInformation, onEdit, onDelete }: 
         console.log("Fetching votes");
         const data = await getVotes();
         setVotes(data);
-        setError(null);
       } catch (err) {
         console.error("There was an error fetching votes:", err);
-        setError("Failed to fetch votes");
+        setError(true);
       } finally {
         setLoading(false);
       }
