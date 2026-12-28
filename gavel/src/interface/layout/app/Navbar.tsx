@@ -14,7 +14,7 @@ const navigation = [
     ],
   },
   { title: 'Votes', icon: FolderCheck, path: '/votes' },
-  { title: 'Debates', icon: FolderSymlink,path: '/debates' },
+  { title: 'Discussions', icon: FolderSymlink,path: '/discussions' },
   { title: 'Legislators', icon: UserRoundGroup, path: '/legislators' },
 ];
 
