@@ -9,7 +9,7 @@ export interface LegislatorEntryProps {
   discordusername: string;
   mainnation: string;
   regionnation: string;
-  caucus: 'The Cakeists' | 'The Pieists' | 'The Ice Creamists' | 'Independent';
+  caucus: 'The Cakeists' | 'The Ice Creamists' | 'The Pieists' | 'Independent';
 }
 
 interface LegislatorEntryFunctionsProps extends LegislatorEntryProps {
@@ -20,18 +20,18 @@ interface LegislatorEntryFunctionsProps extends LegislatorEntryProps {
 
 const cellClass = "align-middle text-center px-3 py-2.5";
 
-function setCaucusColour(caucus: "The Cakeists" | "The Pieists" | "The Ice Creamists" | "Independent") {
+function setCaucusColour(caucus: "The Cakeists" | "The Ice Creamists" | "The Pieists" | "Independent") {
   if (caucus === "The Cakeists") {
-    return "text-primarygreen";
-  }
-  else if (caucus === "The Pieists") {
-    return "text-primaryamber";
+    return "text-the-cakeists";
   }
   else if (caucus === "The Ice Creamists") {
-    return "text-primaryred";
+    return "text-the-ice-creamists";
+  }
+  else if (caucus === "The Pieists") {
+    return "text-the-pieists";
   }
   else if (caucus === "Independent") {
-    return "text-primaryred";
+    return "text-independent";
   }
   else {
     return "";
