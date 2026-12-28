@@ -111,6 +111,13 @@ export function LegislatorInformationModal({ id, onClose }: LegislatorInformatio
                   <Field name="informationLegislatorID" id="informationLegislatorID" title="Legislator ID" required readOnly type="text" value={legislatorID} />
                 </div>
                 <div className="grid gap-1.5">
+                  <Label text="Caucus" htmlFor="informationLegislatorCaucus" />
+                  <Field name="informationLegislatorCaucus" id="informationLegislatorCaucus" title="Legislator Caucus" required readOnly type="text" value={legislatorCaucus} />
+                </div>
+              </div>
+
+              <div className="grid gap-4 sm:grid-cols-2">
+                <div className="grid gap-1.5">
                   <Label text="Legislator Forum Username" htmlFor="informationLegislatorForumUsername" />
                   <Field name="informationLegislatorForumUsername" id="informationLegislatorForumUsername" title="Legislator Forum Username" required readOnly type="text" value={legislatorForumUsername} />
                 </div>
@@ -120,7 +127,7 @@ export function LegislatorInformationModal({ id, onClose }: LegislatorInformatio
                 </div>
               </div>
 
-              <div className="grid gap-4 sm:grid-cols-3">
+              <div className="grid gap-4 sm:grid-cols-2">
                 <div className="grid gap-1.5">
                   <Label text="Legislator Main Nation" htmlFor="editLegislatorMainNation" />
                   <Field name="informationLegislatorMainNation" id="informationLegislatorMainNation" title="Legislator Main Nation" required readOnly type="text" value={legislatorMainNation} />
@@ -128,10 +135,6 @@ export function LegislatorInformationModal({ id, onClose }: LegislatorInformatio
                 <div className="grid gap-1.5">
                   <Label text="Legislator Region Nation" htmlFor="informationLegislatorRegionNation" />
                   <Field name="informationLegislatorRegionNation" id="informationLegislatorRegionNation" title="Legislator Region Nation" required readOnly type="text" value={legislatorRegionNation} />
-                </div>
-                <div className="grid gap-1.5">
-                  <Label text="Caucus" htmlFor="informationLegislatorCaucus" />
-                  <Field name="informationLegislatorCaucus" id="informationLegislatorCaucus" title="Legislator Caucus" required readOnly type="text" value={legislatorCaucus} />
                 </div>
               </div>
             </fieldset>
