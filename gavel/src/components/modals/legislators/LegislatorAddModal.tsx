@@ -98,29 +98,10 @@ export function LegislatorAddModal({ onRefresh }: LegislatorAddModalProps) {
           <div className="grid gap-5 px-5 py-5">
             <fieldset className="grid gap-3">
               <legend className="mb-1 text-sm font-semibold text-black">Legislator details</legend>
-              <div className="grid gap-4 sm:grid-cols-3">
+              <div className="grid gap-4 sm:grid-cols-2">
                 <div className="grid gap-1.5">
                   <Label text="Legislator ID" htmlFor="addLegislatorID" />
                   <Field name="addLegislatorID" id="addLegislatorID" title="Please enter an ID" placeholder="Please enter an ID" required type="text" value={legislatorID} onChange={(e) => setLegislatorID(e.target.value)} />
-                </div>
-                <div className="grid gap-1.5">
-                  <Label text="Legislator Forum Username" htmlFor="addLegislatorForumUsername" />
-                  <Field name="addLegislatorForumUsername" id="addLegislatorForumUsername" title="Please enter a forum username" placeholder="Please enter a forum username" required type="text" value={legislatorForumUsername} onChange={(e) => setLegislatorForumUsername(e.target.value)} />
-                </div>
-                <div className="grid gap-1.5">
-                  <Label text="Legislator Discord Username" htmlFor="addLegislatorDiscordUsername" />
-                  <Field name="addLegislatorDiscordUsername" id="addLegislatorDiscordUsername" title="Please enter a discord username" placeholder="Please enter a discord username" required type="text" value={legislatorDiscordUsername} onChange={(e) => setLegislatorDiscordUsername(e.target.value)} />
-                </div>
-              </div>
-
-              <div className="grid gap-4 sm:grid-cols-3">
-                <div className="grid gap-1.5">
-                  <Label text="Legislator Main Nation" htmlFor="addLegislatorMainNation" />
-                  <Field name="addLegislatorMainNation" id="addLegislatorMainNation" title="Please enter a main nation" placeholder="Please enter a main nation" required type="text" value={legislatorMainNation} onChange={(e) => setLegislatorMainNation(e.target.value)} />
-                </div>
-                <div className="grid gap-1.5">
-                  <Label text="Legislator Region Nation" htmlFor="addLegislatorRegionNation" />
-                  <Field name="addLegislatorRegionNation" id="addLegislatorRegionNation" title="Please enter a region nation" placeholder="Please enter a region nation" required type="text" value={legislatorRegionNation} onChange={(e) => setLegislatorRegionNation(e.target.value)} />
                 </div>
                 <div className="grid gap-1.5">
                   <Label text="Caucus" htmlFor="addLegislatorCaucus" />
@@ -131,6 +112,28 @@ export function LegislatorAddModal({ onRefresh }: LegislatorAddModalProps) {
                     { label: "The Ice Creamists", value: "The Ice Creamists" },
                     { label: "Independent", value: "Independent" }
                   ]}/>
+                </div>
+              </div>
+
+              <div className="grid gap-4 sm:grid-cols-2">
+                <div className="grid gap-1.5">
+                  <Label text="Legislator Forum Username" htmlFor="addLegislatorForumUsername" />
+                  <Field name="addLegislatorForumUsername" id="addLegislatorForumUsername" title="Please enter a forum username" placeholder="Please enter a forum username" required type="text" value={legislatorForumUsername} onChange={(e) => setLegislatorForumUsername(e.target.value)} />
+                </div>
+                <div className="grid gap-1.5">
+                  <Label text="Legislator Discord Username" htmlFor="addLegislatorDiscordUsername" />
+                  <Field name="addLegislatorDiscordUsername" id="addLegislatorDiscordUsername" title="Please enter a discord username" placeholder="Please enter a discord username" required type="text" value={legislatorDiscordUsername} onChange={(e) => setLegislatorDiscordUsername(e.target.value)} />
+                </div>
+              </div>
+
+              <div className="grid gap-4 sm:grid-cols-2">
+                <div className="grid gap-1.5">
+                  <Label text="Legislator Main Nation" htmlFor="addLegislatorMainNation" />
+                  <Field name="addLegislatorMainNation" id="addLegislatorMainNation" title="Please enter a main nation" placeholder="Please enter a main nation" required type="text" value={legislatorMainNation} onChange={(e) => setLegislatorMainNation(e.target.value)} />
+                </div>
+                <div className="grid gap-1.5">
+                  <Label text="Legislator Region Nation" htmlFor="addLegislatorRegionNation" />
+                  <Field name="addLegislatorRegionNation" id="addLegislatorRegionNation" title="Please enter a region nation" placeholder="Please enter a region nation" required type="text" value={legislatorRegionNation} onChange={(e) => setLegislatorRegionNation(e.target.value)} />
                 </div>
               </div>
             </fieldset>

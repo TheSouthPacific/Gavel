@@ -53,6 +53,9 @@ export function LegislatorsTable({ refreshVersion, onInformation, onEdit, onDele
             <th className="text-center px-3 py-2.5">Main Nation</th>
             <th className="text-center px-3 py-2.5">Region Nation</th>
             <th className="text-center px-3 py-2.5">Caucus</th>
+            <th className="text-center px-3 py-2.5">Information</th>
+            <th className="text-center px-3 py-2.5">Edit</th>
+            <th className="text-center px-3 py-2.5">Delete</th>
           </tr>
         </thead>
         <tbody className="divide-y divide-border-subtle align-top">
