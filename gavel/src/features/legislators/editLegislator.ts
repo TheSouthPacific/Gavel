@@ -21,7 +21,7 @@ export async function getLegislator({ id }: editLegislatorProps): Promise<Legisl
     discordusername: data.discordusername ?? '',
     mainnation: data.mainnation ?? '',
     regionnation: data.regionnation ?? '',
-    caucus: (data.caucus as 'The Cakeists' | 'The Pieists' | 'The Ice Creamists' | 'Independent') ?? 'Independent',
+    caucus: (data.caucus as 'The Cakeists' | 'The Ice Creamists' | 'The Pieists' | 'Independent') ?? 'Independent',
   },];
 }
 

@@ -1,4 +1,3 @@
-import { LinkButton } from '@/components/buttons/LinkButton'
 import { EditButton } from '@/components/buttons/EditButton'
 import { DeleteButton } from '@/components/buttons/DeleteButton'
 import { InformationButton } from '@/components/buttons/InformationButton';
@@ -47,9 +46,6 @@ export function LegislatorEntry({ legislatorid, forumusername, discordusername, 
       <td className={cellClass}>{mainnation}</td>
       <td className={cellClass}>{regionnation}</td>
       <td className={`${setCaucusColour(caucus)} ${cellClass}`}>{caucus}</td>
-      <td className={cellClass}>
-        <LinkButton link={`https://thesouthpacific.org/u/${forumusername.toLowerCase()}`} type="Vote" />
-      </td>
       <td className={cellClass}>
         <InformationButton onClick={() => onInformation(legislatorid)} />
       </td>
