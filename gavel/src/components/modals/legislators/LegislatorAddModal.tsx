@@ -108,8 +108,8 @@ export function LegislatorAddModal({ onRefresh }: LegislatorAddModalProps) {
                   <Select name="addLegislatorCaucus" id="addLegislatorCaucus" title="Please select a legislator caucus" required value={legislatorCaucus} onChange={(e) => setLegislatorCaucus(e.target.value)} options={[
                     { label: "Select caucus", value: "", disabled: true },
                     { label: "The Cakeists", value: "The Cakeists" },
-                    { label: "The Pieists", value: "The Pieists" },
                     { label: "The Ice Creamists", value: "The Ice Creamists" },
+                    { label: "The Pieists", value: "The Pieists" },
                     { label: "Independent", value: "Independent" }
                   ]}/>
                 </div>
