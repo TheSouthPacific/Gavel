@@ -22,7 +22,7 @@ export async function getLegislator({ id }: editLegislatorProps): Promise<Legisl
     mainnation: data.mainnation ?? '',
     regionnation: data.regionnation ?? '',
     caucus: (data.caucus as 'The Cakeists' | 'The Pieists' | 'The Ice Creamists' | 'Independent') ?? 'Independent',
-    },];
+  },];
 }
 
 export async function editLegislator(formData: FormData, { id }: editLegislatorProps): Promise<void> {

@@ -16,7 +16,7 @@ interface LegislatorEditModalProps {
   onRefresh: () => void;
 }
 
-export function VoteEditModal({ id, onClose, onRefresh }: LegislatorEditModalProps) {
+export function LegislatorEditModal({ id, onClose, onRefresh }: LegislatorEditModalProps) {
   // const [legislatorID, setLegislatorID] = useState("");
   const [legislatorForumUsername, setLegislatorForumUsername] = useState("");
   const [legislatorDiscordUsername, setLegislatorDiscordUsername] = useState("");
