@@ -23,7 +23,8 @@ interface NavbarProps {
   settingsPath?: string;
 }
 
-export function Navbar({ onLogout, settingsPath = '/settings' }: NavbarProps) {
+// export function Navbar({ onLogout, settingsPath = '/settings' }: NavbarProps) {
+export function Navbar({ onLogout }: NavbarProps) {
   const location = useLocation();
   const [openMenu, setOpenMenu] = useState<string | null>(() =>
     navigation.find((item) => item.children && location.pathname.startsWith(`${item.path}/`))?.title ?? null,
