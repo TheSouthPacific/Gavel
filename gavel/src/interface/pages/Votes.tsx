@@ -6,7 +6,7 @@ import { VoteAddModal } from '@/components/modals/votes/VoteAddModal';
 import { VoteInformationModal } from '@/components/modals/votes/VoteInformationModal';
 import { VoteEditModal } from '@/components/modals/votes/VoteEditModal';
 import { VoteDeleteDialogue } from '@/components/dialogues/votes/VoteDeleteDialogue';
-// import { VotesSearchForm } from '@/components/forms/VotesSearchForm';
+// import { VotesSearchForm } from '@/components/forms/votes/VotesSearchForm';
 // import { ConstructionOverlay } from '@/interface/layout/ConstructionOverlay';
 
 export function Votes() {

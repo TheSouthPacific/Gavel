@@ -2,7 +2,7 @@ import { Link } from 'lucide-react';
 
 interface LinkButtonProps {
   link: string;
-  type: "Vote" | "Debate";
+  type: 'Vote' | 'Discussion';
   customStyling?: string;
 }
 

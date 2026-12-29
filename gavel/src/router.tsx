@@ -5,7 +5,7 @@ import { Login } from '@/interface/pages/Login';
 import { Dashboard } from '@/interface/pages/Dashboard';
 import { Formatter } from '@/interface/pages/Formatter';
 import { Votes } from '@/interface/pages/Votes';
-import { Debates } from '@/interface/pages/Debates';
+import { Discussions } from '@/interface/pages/Discussions';
 import { Legislators } from '@/interface/pages/Legislators';
 import { PublicOnly, RequireAuth } from '@/features/auth/RouteGuards';
 
@@ -51,9 +51,9 @@ export const router = createBrowserRouter([
             handle: { title: 'Votes' },
           },
           {
-            path: '/debates',
-            element: <Debates />,
-            handle: { title: 'Debates' },
+            path: '/discussions',
+            element: <Discussions />,
+            handle: { title: 'Discussions' },
           },
           {
             path: '/legislators',

@@ -18,6 +18,11 @@
   --color-secondaryamber: #D97706;      /* Hover/focus state for amber */
   --color-primarypurple: #8B5CF6;       /* Primary purple for project */
   --color-secondarypurple: #7C3AED;     /* Hover/focus state for primary purple */
+
+  --color-the-cakeists: #009BEE;        /* Caucus colour for The Cakeists */
+  --color-the-ice-creamists: #E1C494;   /* Caucus colour for The Ice Creamists */
+  --color-the-pieists: #FF9A01;         /* Caucus colour for The Pieists */
+  --color-independent: #898989;         /* Caucus colour for Independent */
 }
 
 html, body, #root {

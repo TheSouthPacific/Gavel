@@ -4,7 +4,7 @@ interface SecondaryButtonProps {
   text: string;
   name?: string;
   form?: string;
-  type: "button" | "reset" | "submit";
+  type: 'button' | 'reset' | 'submit';
   onClick?: MouseEventHandler<HTMLButtonElement>;
   disabled?: boolean;
   customStyling?: string;
