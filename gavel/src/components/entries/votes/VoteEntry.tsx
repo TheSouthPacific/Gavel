@@ -65,7 +65,7 @@ export function VoteEntry({ id, title, status, type, start, end, turnout, aye, n
         <LinkButton link={`https://thesouthpacific.org/t/${votetopicid}`} type="Vote" />
       </td>
       <td className={cellClass}>
-        <LinkButton link={`https://thesouthpacific.org/t/${discussiontopicid}`} type="Debate" />
+        <LinkButton link={`https://thesouthpacific.org/t/${discussiontopicid}`} type="Discussion" />
       </td>
       <td className={cellClass}>
         <InformationButton onClick={() => onInformation(id)} />

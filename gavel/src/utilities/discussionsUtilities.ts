@@ -1,0 +1,154 @@
+import { Timestamp } from 'firebase/firestore';
+import { systemOptionsLocale, systemOptionsTimezone } from './systemOptions';
+
+const VALID_STATUSES = ['Active', 'Inactive'] as const;
+export type VoteStatus = (typeof VALID_STATUSES)[number];
+
+export function statusFromForm(formData: FormData, name: string): VoteStatus {
+  const raw = formData.get(name);
+  if (typeof raw === 'string' && (VALID_STATUSES as readonly string[]).includes(raw)) {
+    return raw as VoteStatus;
+  }
+  throw new Error('Discussion status must be Active or Inactive');
+}
+
+export function titleFromForm(formData: FormData, name: string): string {
+  const raw = formData.get(name);
+
+  if (typeof raw !== 'string') {
+    throw new Error('Discussion title must be a string');
+  }
+
+  return raw.trim();
+}
+
+export function numberFromForm(formData: FormData, fieldName: string, name: string): number {
+  const raw = formData.get(fieldName);
+
+  if (raw === null || (typeof raw === 'string' && raw.trim() === '')) {
+    return 0;
+  }
+
+  if (typeof raw !== 'string') {
+    throw new Error(`${name} must be a number`);
+  }
+
+  const parsed = Number(raw.trim());
+  if (!Number.isFinite(parsed)) {
+    throw new Error(`${name} must be a valid number`);
+  }
+
+  if (parsed < 0) {
+    throw new Error(`${name} cannot be negative`);
+  }
+
+  return parsed;
+}
+
+export function validateDiscussionID(discussionID: FormDataEntryValue | null): string {
+  if (typeof discussionID !== 'string' || !discussionID.trim()) {
+    throw new Error('Discussion ID is required');
+  }
+  return discussionID;
+}
+
+export function validateTimestamp(value: FormDataEntryValue | null, name: string): Timestamp {
+  if (typeof value !== 'string' || !value.trim()) {
+    throw new Error(`${name} is required`);
+  }
+
+  const trimmed = value.trim();
+  const match = /^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})(?::(\d{2}))?$/.exec(trimmed);
+  if (!match) {
+    throw new Error(`${name} is not a valid date`);
+  }
+
+  const [, y, m, d, hh, mm, ss = '0'] = match;
+  const year = Number(y);
+  const month = Number(m);
+  const day = Number(d);
+  const hour = Number(hh);
+  const minute = Number(mm);
+  const second = Number(ss);
+
+  const wallAsUtc = Date.UTC(year, month - 1, day, hour, minute, second);
+  const check = new Date(wallAsUtc);
+  if (
+    check.getUTCFullYear() !== year ||
+    check.getUTCMonth() !== month - 1 ||
+    check.getUTCDate() !== day ||
+    hour > 23 ||
+    minute > 59 ||
+    second > 59
+  ) {
+    throw new Error(`${name} is not a valid date`);
+  }
+
+  const timeZone = systemOptionsTimezone();
+  const initialOffset = getTimeZoneOffsetMs(new Date(wallAsUtc), timeZone);
+  let resolved = new Date(wallAsUtc - initialOffset);
+
+  const refinedOffset = getTimeZoneOffsetMs(resolved, timeZone);
+  if (refinedOffset !== initialOffset) {
+    resolved = new Date(wallAsUtc - refinedOffset);
+  }
+
+  return Timestamp.fromDate(resolved);
+}
+
+export function formatTimestampLocal(date: Date): string {
+  return new Intl.DateTimeFormat(systemOptionsLocale(), {
+    hour: 'numeric',
+    minute: 'numeric',
+    weekday: 'short',
+    day: 'numeric',
+    month: 'short',
+    year: 'numeric',
+    timeZoneName: 'short',
+    timeZone: systemOptionsTimezone(),
+  }).format(date);
+}
+
+export function formatTimestampLocalValue(date: Date): string {
+  const parts = new Intl.DateTimeFormat('en-GB', {
+    timeZone: systemOptionsTimezone(),
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit',
+    hour: '2-digit',
+    minute: '2-digit',
+    hourCycle: 'h23',
+  }).formatToParts(date);
+
+  const map = Object.fromEntries(parts.map(({ type, value }) => [type, value]));
+  return `${map.year}-${map.month}-${map.day}T${map.hour}:${map.minute}`;
+}
+
+export function convertTimestampToDate(timestamp: Timestamp): Date {
+  return timestamp.toDate();
+}
+
+function getTimeZoneOffsetMs(date: Date, timeZone: string): number {
+  const parts = new Intl.DateTimeFormat('en-GB', {
+    timeZone,
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit',
+    hour: '2-digit',
+    minute: '2-digit',
+    second: '2-digit',
+    hourCycle: 'h23',
+  }).formatToParts(date);
+
+  const map = Object.fromEntries(parts.map(({ type, value }) => [type, Number(value)]));
+  const zonedAsUtc = Date.UTC(
+    map.year,
+    map.month - 1,
+    map.day,
+    map.hour,
+    map.minute,
+    map.second,
+  );
+
+  return zonedAsUtc - date.getTime();
+}

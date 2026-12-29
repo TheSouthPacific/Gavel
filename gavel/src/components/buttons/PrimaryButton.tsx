@@ -2,7 +2,7 @@ interface PrimaryButtonProps {
   text: string;
   name?: string;
   form?: string;
-  type: "button" | "reset" | "submit";
+  type: 'button' | 'reset' | 'submit';
   disabled?: boolean;
   customStyling?: string;
 }
