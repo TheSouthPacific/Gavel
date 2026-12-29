@@ -34,7 +34,7 @@ export function VoteEditModal({ id, onClose, onRefresh }: VoteEditModalProps) {
   const [voteTheIceCreamistsTurnout, setVoteTheIceCreamistsTurnout] = useState(0);
   const [voteIndependentTurnout, setVoteIndependentTurnout] = useState(0);
   const [voteVoteTopic, setVoteVoteTopic] = useState(0);
-  const [voteDebateTopic, setVoteDebateTopic] = useState(0);
+  const [voteDiscussionTopic, setVoteDiscussionTopic] = useState(0);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(false);
   const [errorMessage, setErrorMessage] = useState("");
@@ -57,7 +57,7 @@ export function VoteEditModal({ id, onClose, onRefresh }: VoteEditModalProps) {
     setVoteTheIceCreamistsTurnout(0);
     setVoteIndependentTurnout(0);
     setVoteVoteTopic(0);
-    setVoteDebateTopic(0);
+    setVoteDiscussionTopic(0);
   }
 
   const dialogRef = useRef<HTMLDialogElement>(null);
@@ -107,7 +107,7 @@ export function VoteEditModal({ id, onClose, onRefresh }: VoteEditModalProps) {
         setVoteTheIceCreamistsTurnout(vote.theicecreamiststurnout);
         setVoteIndependentTurnout(vote.independentturnout);
         setVoteVoteTopic(vote.votetopicid);
-        setVoteDebateTopic(vote.debatetopicid);
+        setVoteDiscussionTopic(vote.discussiontopicid);
         setLoading(false);
       } catch (err: unknown) {
         if (cancelled) return;
@@ -266,8 +266,8 @@ export function VoteEditModal({ id, onClose, onRefresh }: VoteEditModalProps) {
                   <Field name="editVoteVoteTopic" id="editVoteVoteTopic" title="Please enter the vote topic ID" placeholder="Please enter the vote topic ID" required type="integer" min="0" step="1" value={voteVoteTopic} onChange={(e) => setVoteVoteTopic(Number(e.target.value))} />
                 </div>
                 <div className="grid gap-1.5">
-                  <Label text="Debate topic ID" htmlFor="editVoteDebateTopic" />
-                  <Field name="editVoteDebateTopic" id="editVoteDebateTopic" title="Please enter the debate topic ID" placeholder="Please enter the debate topic ID" required type="integer" min="0" step="1" value={voteDebateTopic} onChange={(e) => setVoteDebateTopic(Number(e.target.value))} />
+                  <Label text="Discussion topic ID" htmlFor="editVoteDiscussionTopic" />
+                  <Field name="editVoteDiscussionTopic" id="editVoteDiscussionTopic" title="Please enter the discussion topic ID" placeholder="Please enter the discussion topic ID" required type="integer" min="0" step="1" value={voteDiscussionTopic} onChange={(e) => setVoteDiscussionTopic(Number(e.target.value))} />
                 </div>
               </div>
             </fieldset>

@@ -30,6 +30,6 @@ export async function addVote(formData: FormData): Promise<void> {
     theicecreamiststurnout: numberFromForm(formData, 'addVoteTheIceCreamistsTurnout', 'The Ice Creamists Turnout'),
     independentturnout: numberFromForm(formData, 'addVoteIndependentTurnout', 'Independent Turnout'),
     votetopicid: numberFromForm(formData, 'addVoteVoteTopic', 'Vote topic'),
-    debatetopicid: numberFromForm(formData, 'addVoteDebateTopic','Debate topic'),
+    discussiontopicid: numberFromForm(formData, 'addVoteDiscussionTopic','Discussion topic'),
   });
 }

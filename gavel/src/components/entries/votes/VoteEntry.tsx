@@ -21,7 +21,7 @@ export interface VoteEntryProps {
   theicecreamiststurnout: number;
   independentturnout: number;
   votetopicid: number;
-  debatetopicid: number;
+  discussiontopicid: number;
 }
 
 interface VoteEntryFunctionsProps extends VoteEntryProps {
