@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { NavLink, useLocation } from 'react-router-dom';
-import { ChevronRight, FolderCheck, FolderSymlink, LayoutGrid, LogOut, MessagesCircle, Newspaper, PencilRuler, Presentation, Settings, UserRoundGroup, Vote } from 'lucide-react';
+import { ChevronRight, FolderCheck, FolderSymlink, LayoutGrid, LogOut, MessagesCircle, Newspaper, PencilRuler, Presentation, UserRoundGroup, Vote } from 'lucide-react';
 import { NavButton } from '@/components/buttons/NavButton';
 
 const navigation = [
@@ -14,7 +14,7 @@ const navigation = [
     ],
   },
   { title: 'Votes', icon: FolderCheck, path: '/votes' },
-  { title: 'Debates', icon: FolderSymlink,path: '/debates' },
+  { title: 'Discussions', icon: FolderSymlink,path: '/discussions' },
   { title: 'Legislators', icon: UserRoundGroup, path: '/legislators' },
 ];
 
@@ -23,7 +23,8 @@ interface NavbarProps {
   settingsPath?: string;
 }
 
-export function Navbar({ onLogout, settingsPath = '/settings' }: NavbarProps) {
+// export function Navbar({ onLogout, settingsPath = '/settings' }: NavbarProps) {
+export function Navbar({ onLogout }: NavbarProps) {
   const location = useLocation();
   const [openMenu, setOpenMenu] = useState<string | null>(() =>
     navigation.find((item) => item.children && location.pathname.startsWith(`${item.path}/`))?.title ?? null,
@@ -90,7 +91,7 @@ export function Navbar({ onLogout, settingsPath = '/settings' }: NavbarProps) {
       </div>
 
       <div className="flex h-full shrink-0 items-stretch gap-1 border-l border-border-subtle px-2 md:h-auto md:w-full md:mt-auto md:flex-col md:items-stretch md:gap-2 md:border-l-0 md:border-t md:p-4">
-        <NavButton icon={Settings} label="Settings" to={settingsPath} fullWidth />
+        {/* <NavButton icon={Settings} label="Settings" to={settingsPath} fullWidth /> */}
 
         {onLogout && (
           <NavButton icon={LogOut} label="Logout" fullWidth onClick={onLogout} />

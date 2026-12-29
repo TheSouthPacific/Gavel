@@ -167,13 +167,12 @@ export function VoteInformationModal({ id, onClose }: VoteInformationModalProps)
 
             <fieldset className="grid gap-3">
               <legend className="mb-1 text-sm font-semibold text-black">Vote totals</legend>
-              <div className="grid gap-3 sm:grid-cols-5">
-                {[
-                  { label: 'Turnout', name: 'informationVoteTurnout', id: 'informationVoteTurnout', value: voteTurnout, setValue: setVoteTurnout },
-                  { label: 'Absent', name: 'informationVoteAbsent', id: 'informationVoteAbsent', value: voteAbsent, setValue: setVoteAbsent },
-                  { label: 'Abstain', name: 'informationVoteAbstain', id: 'informationVoteAbstain', value: voteAbstain, setValue: setVoteAbstain },
-                  { label: 'Aye', name: 'informationVoteAye', id: 'informationVoteAye', value: voteAye, setValue: setVoteAye },
-                  { label: 'Nay', name: 'informationVoteNay', id: 'informationVoteNay', value: voteNay, setValue: setVoteNay },
+              <div className="grid gap-3 sm:grid-cols-5"> {[
+                { label: 'Turnout', name: 'informationVoteTurnout', id: 'informationVoteTurnout', value: voteTurnout, setValue: setVoteTurnout },
+                { label: 'Absent', name: 'informationVoteAbsent', id: 'informationVoteAbsent', value: voteAbsent, setValue: setVoteAbsent },
+                { label: 'Abstain', name: 'informationVoteAbstain', id: 'informationVoteAbstain', value: voteAbstain, setValue: setVoteAbstain },
+                { label: 'Aye', name: 'informationVoteAye', id: 'informationVoteAye', value: voteAye, setValue: setVoteAye },
+                { label: 'Nay', name: 'informationVoteNay', id: 'informationVoteNay', value: voteNay, setValue: setVoteNay },
                 ].map((field) => (
                   <div key={field.id} className="grid gap-1.5">
                     <Label text={field.label} htmlFor={field.id} />
@@ -182,12 +181,11 @@ export function VoteInformationModal({ id, onClose }: VoteInformationModalProps)
                 ))}
               </div>
               <legend className="mb-1 text-sm font-semibold text-black">Caucus turnouts</legend>
-              <div className="grid gap-3 sm:grid-cols-4">
-                {[
-                  { label: 'The Cakeists', name: 'informationVoteTheCakeistsTurnout', id: 'informationVoteTheCakeistsTurnout', value: voteTheCakeistsTurnout, setValue: setVoteTheCakeistsTurnout },
-                  { label: 'The Pieists', name: 'informationVoteThePieistsTurnout', id: 'informationVoteThePieistsTurnout', value: voteThePieistsTurnout, setValue: setVoteThePieistsTurnout },
-                  { label: 'The Ice Creamists', name: 'informationVoteTheIceCreamistsTurnout', id: 'informationVoteTheIceCreamistsTurnout', value: voteTheIceCreamistsTurnout, setValue: setVoteTheIceCreamistsTurnout },
-                  { label: 'Independent', name: 'informationVoteIndependentTurnout', id: 'informationVoteIndependentTurnout', value: voteIndependentTurnout, setValue: setVoteIndependentTurnout },
+              <div className="grid gap-3 sm:grid-cols-4"> {[
+                { label: 'The Cakeists', name: 'informationVoteTheCakeistsTurnout', id: 'informationVoteTheCakeistsTurnout', value: voteTheCakeistsTurnout, setValue: setVoteTheCakeistsTurnout },
+                { label: 'The Pieists', name: 'informationVoteThePieistsTurnout', id: 'informationVoteThePieistsTurnout', value: voteThePieistsTurnout, setValue: setVoteThePieistsTurnout },
+                { label: 'The Ice Creamists', name: 'informationVoteTheIceCreamistsTurnout', id: 'informationVoteTheIceCreamistsTurnout', value: voteTheIceCreamistsTurnout, setValue: setVoteTheIceCreamistsTurnout },
+                { label: 'Independent', name: 'informationVoteIndependentTurnout', id: 'informationVoteIndependentTurnout', value: voteIndependentTurnout, setValue: setVoteIndependentTurnout },
                 ].map((field) => (
                   <div key={field.id} className="grid gap-1.5">
                     <Label text={field.label} htmlFor={field.id} />

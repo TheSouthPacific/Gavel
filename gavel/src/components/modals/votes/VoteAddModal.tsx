@@ -31,7 +31,7 @@ export function VoteAddModal({ onRefresh }: VoteAddModalProps) {
   const [voteTheIceCreamistsTurnout, setVoteTheIceCreamistsTurnout] = useState(0);
   const [voteIndependentTurnout, setVoteIndependentTurnout] = useState(0);
   const [voteVoteTopic, setVoteVoteTopic] = useState(0);
-  const [voteDebateTopic, setVoteDebateTopic] = useState(0);
+  const [voteDiscussionTopic, setVoteDiscussionTopic] = useState(0);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(false);
   const [errorMessage, setErrorMessage] = useState("");
@@ -54,7 +54,7 @@ export function VoteAddModal({ onRefresh }: VoteAddModalProps) {
     setVoteTheIceCreamistsTurnout(0);
     setVoteIndependentTurnout(0);
     setVoteVoteTopic(0);
-    setVoteDebateTopic(0);
+    setVoteDiscussionTopic(0);
   }
 
   const dialogRef = useRef<HTMLDialogElement>(null);
@@ -128,23 +128,21 @@ export function VoteAddModal({ onRefresh }: VoteAddModalProps) {
               <div className="grid gap-1.5">
                 <Label text="Status" htmlFor="addVoteStatus" />
                 <Select name="addVoteStatus" id="addVoteStatus" title="Please select a vote status" required value={voteStatus} onChange={(e) => setVoteStatus(e.target.value)} options={[
-                  { label: "Select status", value: "", disabled: true },
-                  { label: "At Vote", value: "At Vote" },
-                  { label: "Passed", value: "Passed" },
-                  { label: "Failed", value: "Failed" }
+                { label: "Select status", value: "", disabled: true },
+                { label: "At Vote", value: "At Vote" },
+                { label: "Passed", value: "Passed" },
+                { label: "Failed", value: "Failed" }
                 ]}/>
               </div>
               <div className="grid gap-1.5">
                 <Label text="Type" htmlFor="addVoteType" />
-                <Select name="addVoteType" id="addVoteType" title="Please select a vote type" required value={voteType} onChange={(e) => setVoteType(e.target.value)}
-                  options={[
-                    { label: "Select type", value: "", disabled: true },
-                    { label: "Standard", value: "Standard" },
-                    { label: "Constitutional", value: "Constitutional" },
-                    { label: "Appointment", value: "Appointment" },
-                    { label: "Nomination", value: "Nomination" },
-                  ]}
-                />
+                <Select name="addVoteType" id="addVoteType" title="Please select a vote type" required value={voteType} onChange={(e) => setVoteType(e.target.value)} options={[
+                { label: "Select type", value: "", disabled: true },
+                { label: "Standard", value: "Standard" },
+                { label: "Constitutional", value: "Constitutional" },
+                { label: "Appointment", value: "Appointment" },
+                { label: "Nomination", value: "Nomination" },
+                ]}/>
               </div>
             </div>
 
@@ -167,8 +165,7 @@ export function VoteAddModal({ onRefresh }: VoteAddModalProps) {
 
           <fieldset className="grid gap-3">
             <legend className="mb-1 text-sm font-semibold text-black">Vote totals</legend>
-            <div className="grid gap-3 sm:grid-cols-5">
-              {[
+            <div className="grid gap-3 sm:grid-cols-5"> {[
                 { label: 'Turnout', name: 'addVoteTurnout', id: 'addVoteTurnout', value: voteTurnout, setValue: setVoteTurnout },
                 { label: 'Absent', name: 'addVoteAbsent', id: 'addVoteAbsent', value: voteAbsent, setValue: setVoteAbsent },
                 { label: 'Abstain', name: 'addVoteAbstain', id: 'addVoteAbstain', value: voteAbstain, setValue: setVoteAbstain },
@@ -182,8 +179,7 @@ export function VoteAddModal({ onRefresh }: VoteAddModalProps) {
               ))}
             </div>
             <legend className="mb-1 text-sm font-semibold text-black">Caucus turnouts</legend>
-            <div className="grid gap-3 sm:grid-cols-4">
-              {[
+            <div className="grid gap-3 sm:grid-cols-4"> {[
                 { label: 'The Cakeists', name: 'addVoteTheCakeistsTurnout', id: 'addVoteTheCakeistsTurnout', value: voteTheCakeistsTurnout, setValue: setVoteTheCakeistsTurnout },
                 { label: 'The Pieists', name: 'addVoteThePieistsTurnout', id: 'addVoteThePieistsTurnout', value: voteThePieistsTurnout, setValue: setVoteThePieistsTurnout },
                 { label: 'The Ice Creamists', name: 'addVoteTheIceCreamistsTurnout', id: 'addVoteTheIceCreamistsTurnout', value: voteTheIceCreamistsTurnout, setValue: setVoteTheIceCreamistsTurnout },
@@ -205,8 +201,8 @@ export function VoteAddModal({ onRefresh }: VoteAddModalProps) {
                 <Field name="addVoteVoteTopic" id="addVoteVoteTopic" title="Please enter the vote topic ID" required type="integer" min="0" step="1" value={voteVoteTopic} onChange={(e) => setVoteVoteTopic(Number(e.target.value))} />
               </div>
               <div className="grid gap-1.5">
-                <Label text="Debate topic ID" htmlFor="addVoteDebateTopic" />
-                <Field name="addVoteDebateTopic" id="addVoteDebateTopic" title="Please enter the debate topic ID" required type="integer" min="0" step="1" value={voteDebateTopic} onChange={(e) => setVoteDebateTopic(Number(e.target.value))} />
+                <Label text="Discussion topic ID" htmlFor="addVoteDiscussionTopic" />
+                <Field name="addVoteDiscussionTopic" id="addVoteDiscussionTopic" title="Please enter the discussion topic ID" required type="integer" min="0" step="1" value={voteDiscussionTopic} onChange={(e) => setVoteDiscussionTopic(Number(e.target.value))} />
               </div>
             </div>
           </fieldset>

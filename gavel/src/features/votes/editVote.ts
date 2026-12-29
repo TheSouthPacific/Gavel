@@ -32,7 +32,7 @@ export async function getVote({ id }: editVoteProps): Promise<VoteEntryProps[]> 
       theicecreamiststurnout: data.theicecreamiststurnout ?? 0,
       independentturnout: data.independentturnout ?? 0,
       votetopicid: data.votetopicid ?? 0,
-      debatetopicid: data.debatetopicid ?? 0,
+      discussiontopicid: data.discussiontopicid ?? 0,
     },];
 }
 
@@ -56,6 +56,6 @@ export async function editVote(formData: FormData, { id }: editVoteProps): Promi
     theicecreamiststurnout: numberFromForm(formData, 'editVoteTheIceCreamistsTurnout', 'The Ice Creamists Turnout'),
     independentturnout: numberFromForm(formData, 'editVoteIndependentTurnout', 'Independent Turnout'),
     votetopicid: numberFromForm(formData, 'editVoteVoteTopic', 'Vote topic'),
-    debatetopicid: numberFromForm(formData, 'editVoteDebateTopic', 'Debate topic'),
+    discussiontopicid: numberFromForm(formData, 'editVoteDiscussionTopic', 'Discussion topic'),
   });
 }

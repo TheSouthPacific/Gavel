@@ -21,7 +21,7 @@ export interface VoteEntryProps {
   theicecreamiststurnout: number;
   independentturnout: number;
   votetopicid: number;
-  debatetopicid: number;
+  discussiontopicid: number;
 }
 
 interface VoteEntryFunctionsProps extends VoteEntryProps {
@@ -47,7 +47,7 @@ function setStatusColour(status: "Passed" | "At Vote" | "Failed") {
   }
 }
 
-export function VoteEntry({ id, title, status, type, start, end, turnout, aye, nay, abstain, absent, votetopicid, debatetopicid, onInformation, onEdit, onDelete }: VoteEntryFunctionsProps) {
+export function VoteEntry({ id, title, status, type, start, end, turnout, aye, nay, abstain, absent, votetopicid, discussiontopicid, onInformation, onEdit, onDelete }: VoteEntryFunctionsProps) {
   return (
     <tr className="align-top border-b border-border-subtle">
       <td className={cellClass}>{id}</td>
@@ -65,7 +65,7 @@ export function VoteEntry({ id, title, status, type, start, end, turnout, aye, n
         <LinkButton link={`https://thesouthpacific.org/t/${votetopicid}`} type="Vote" />
       </td>
       <td className={cellClass}>
-        <LinkButton link={`https://thesouthpacific.org/t/${debatetopicid}`} type="Debate" />
+        <LinkButton link={`https://thesouthpacific.org/t/${discussiontopicid}`} type="Discussion" />
       </td>
       <td className={cellClass}>
         <InformationButton onClick={() => onInformation(id)} />
