@@ -185,7 +185,7 @@ export function DiscussionEditModal({ id, onClose, onRefresh }: DiscussionEditMo
 
             <fieldset className="grid gap-3">
               <legend className="mb-1 text-sm font-semibold text-black">Discussion links</legend>
-              <div className="grid gap-4 sm:grid-cols-2">
+              <div className="grid gap-4 sm:grid-cols-1">
                 <div className="grid gap-1.5">
                   <Label text="Discussion topic ID" htmlFor="editDiscussionDiscussionTopic" />
                   <Field name="editDiscussionDiscussionTopic" id="editDiscussionDiscussionTopic" title="Please enter the discussion topic ID" placeholder="Please enter the discussion topic ID" required type="integer" min="0" step="1" value={discussionDiscussionTopic} onChange={(e) => setDiscussionDiscussionTopic(Number(e.target.value))} />

@@ -98,7 +98,7 @@ export function DiscussionAddModal({ onRefresh }: DiscussionAddModalProps) {
           <div className="grid gap-5 px-5 py-5">
           <fieldset className="grid gap-3">
             <legend className="mb-1 text-sm font-semibold text-black">Discussion information</legend>
-            <div className="grid gap-4 sm:grid-cols-3">
+            <div className="grid gap-4 sm:grid-cols-2">
               <div className="grid gap-1.5">
                 <Label text="Discussion ID" htmlFor="addDiscussionID" />
                 <Field name="addDiscussionID" id="addDiscussionID" title="Please enter an ID" placeholder="Please enter an ID" required type="text" value={discussionID} onChange={(e) => setDiscussionID(e.target.value)} />
@@ -132,7 +132,7 @@ export function DiscussionAddModal({ onRefresh }: DiscussionAddModalProps) {
 
           <fieldset className="grid gap-3">
             <legend className="mb-1 text-sm font-semibold text-black">Discussion link</legend>
-            <div className="grid gap-4 sm:grid-cols-2">
+            <div className="grid gap-4 sm:grid-cols-1">
               <div className="grid gap-1.5">
                 <Label text="Discussion topic ID" htmlFor="addDiscussionDiscussionTopic" />
                 <Field name="addDiscussionDiscussionTopic" id="addDiscussionDiscussionTopic" title="Please enter the discussion topic ID" required type="integer" min="0" step="1" value={discussionDiscussionTopic} onChange={(e) => setDiscussionDiscussionTopic(Number(e.target.value))} />
