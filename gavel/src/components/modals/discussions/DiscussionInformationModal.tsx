@@ -119,7 +119,7 @@ export function DiscussionInformationModal({ id, onClose }: DiscussionInformatio
                 <Field name="informationDiscussionTitle" id="informationDiscussionTitle" title="Discussion Title" required readOnly type="text" value={discussionTitle} />
               </div>
 
-              <div className="grid gap-4 sm:grid-cols-1">
+              <div className="grid gap-4 sm:grid-cols-2">
                 <div className="grid gap-1.5">
                   <Label text="Start" htmlFor="informationDiscussionStart" />
                   <Field name="informationDiscussionStart" id="informationDiscussionStart" title="Discussion Start" required readOnly type="datetime-local" value={discussionStart} />
