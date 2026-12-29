@@ -28,7 +28,7 @@ export async function getVotes(): Promise<VoteEntryProps[]> {
         theicecreamiststurnout: data.theicecreamiststurnout ?? 0,
         independentturnout: data.independentturnout ?? 0,
         votetopicid: data.votetopicid ?? 0,
-        debatetopicid: data.debatetopicid ?? 0,
+        discussiontopicid: data.discussiontopicid ?? 0,
       };
     });
 }
