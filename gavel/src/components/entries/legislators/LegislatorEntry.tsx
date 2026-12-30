@@ -12,6 +12,7 @@ export interface LegislatorEntryProps {
 }
 
 interface LegislatorEntryFunctionsProps extends LegislatorEntryProps {
+  canManage: boolean;
   onInformation: (id: string) => void;
   onEdit: (id: string) => void;
   onDelete: (id: string) => void;
@@ -37,7 +38,7 @@ function setCaucusColour(caucus: "The Cakeists" | "The Ice Creamists" | "The Pie
   }
 }
 
-export function LegislatorEntry({ legislatorid, forumusername, discordusername, mainnation, regionnation, caucus, onInformation, onEdit, onDelete }: LegislatorEntryFunctionsProps) {
+export function LegislatorEntry({ legislatorid, forumusername, discordusername, mainnation, regionnation, caucus, canManage, onInformation, onEdit, onDelete }: LegislatorEntryFunctionsProps) {
   return (
     <tr className="align-top border-b border-border-subtle">
       <td className={cellClass}>{legislatorid}</td>
@@ -49,12 +50,16 @@ export function LegislatorEntry({ legislatorid, forumusername, discordusername, 
       <td className={cellClass}>
         <InformationButton onClick={() => onInformation(legislatorid)} />
       </td>
-      <td className={cellClass}>
-        <EditButton onClick={() => onEdit(legislatorid)} />
-      </td>
-      <td className={cellClass}>
-        <DeleteButton onClick={() => onDelete(legislatorid)} />
-      </td>
+      {canManage && (
+        <td className={cellClass}>
+          <EditButton onClick={() => onEdit(legislatorid)} />
+        </td>
+      )}
+      {canManage && (
+        <td className={cellClass}>
+          <DeleteButton onClick={() => onDelete(legislatorid)} />
+        </td>
+      )}
     </tr>
   );
 }

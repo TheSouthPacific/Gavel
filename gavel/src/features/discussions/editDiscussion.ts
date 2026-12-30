@@ -1,6 +1,6 @@
 import { doc, updateDoc, getDoc } from 'firebase/firestore';
 import { firestore } from '@/firebase';
-import { convertTimestampToDate, validateTimestamp, numberFromForm, titleFromForm, statusFromForm } from '@/utilities/votesUtilities'
+import { convertTimestampToDate, validateTimestamp, numberFromForm, titleFromForm, statusFromForm } from '@/utilities/discussionsUtilities'
 import type { DiscussionEntryProps } from '@/components/entries/discussions/DiscussionEntry';
 
 interface editDiscussionProps {
@@ -30,10 +30,10 @@ export async function editDiscussion(formData: FormData, { id }: editDiscussionP
 
   await updateDoc(discussionRef, {
     id: id,
-    title: titleFromForm(formData, 'editVoteTitle'),
-    status: statusFromForm(formData, 'editVoteStatus'),
-    start: validateTimestamp(formData.get('editVoteStart'), 'Start date'),
-    end: validateTimestamp(formData.get('editVoteEnd'), 'End date'),
-    discussiontopicid: numberFromForm(formData, 'editVoteDiscussionTopic', 'Discussion topic'),
+    title: titleFromForm(formData, 'editDiscussionTitle'),
+    status: statusFromForm(formData, 'editDiscussionStatus'),
+    start: validateTimestamp(formData.get('editDiscussionStart'), 'Start date'),
+    end: validateTimestamp(formData.get('editDiscussionEnd'), 'End date'),
+    discussiontopicid: numberFromForm(formData, 'editDiscussionDiscussionTopic', 'Discussion topic'),
   });
 }

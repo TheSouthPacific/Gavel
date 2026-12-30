@@ -1,7 +1,8 @@
 import { useState } from 'react';
-import { NavLink, useLocation } from 'react-router-dom';
-import { ChevronRight, FolderCheck, FolderSymlink, LayoutGrid, LogOut, MessagesCircle, Newspaper, PencilRuler, Presentation, UserRoundGroup, Vote } from 'lucide-react';
+import { NavLink, useLocation, useNavigate } from 'react-router-dom';
+import { ChevronRight, FolderCheck, FolderSymlink, LayoutGrid, LogIn, LogOut, MessagesCircle, Newspaper, PencilRuler, Presentation, UserRoundGroup, Vote } from 'lucide-react';
 import { NavButton } from '@/components/buttons/NavButton';
+import { useAuth } from '@/features/auth/useAuth';
 
 const navigation = [
   { title: 'Dashboard', icon: LayoutGrid, path: '/dashboard' },
@@ -26,6 +27,11 @@ interface NavbarProps {
 // export function Navbar({ onLogout, settingsPath = '/settings' }: NavbarProps) {
 export function Navbar({ onLogout }: NavbarProps) {
   const location = useLocation();
+  const navigate = useNavigate();
+  const { isAuthenticated } = useAuth();
+  const visibleNavigation = isAuthenticated
+    ? navigation
+    : navigation.filter((item) => ['/votes', '/discussions', '/legislators'].includes(item.path));
   const [openMenu, setOpenMenu] = useState<string | null>(() =>
     navigation.find((item) => item.children && location.pathname.startsWith(`${item.path}/`))?.title ?? null,
   );
@@ -33,7 +39,7 @@ export function Navbar({ onLogout }: NavbarProps) {
   return (
     <nav aria-label="Main navigation" className="fixed inset-x-0 bottom-0 z-50 flex h-[calc(4rem+env(safe-area-inset-bottom))] items-stretch border-t border-border-subtle bg-surface pb-[env(safe-area-inset-bottom)] md:static md:h-full md:w-48 md:flex-col md:items-stretch md:border-r md:border-t-0 md:pb-0">
       <div className="hide-scrollbar flex h-full min-w-0 flex-1 items-stretch overflow-x-auto overscroll-x-contain px-2 md:h-auto md:min-h-0 md:w-full md:flex-1 md:flex-col md:items-stretch md:gap-2 md:overflow-x-hidden md:overflow-y-auto md:p-4">
-        {navigation.map((item) => {
+        {visibleNavigation.map((item) => {
           const Icon = item.icon;
           const hasChildren = Boolean(item.children);
           const isOpen = openMenu === item.title;
@@ -92,6 +98,10 @@ export function Navbar({ onLogout }: NavbarProps) {
 
       <div className="flex h-full shrink-0 items-stretch gap-1 border-l border-border-subtle px-2 md:h-auto md:w-full md:mt-auto md:flex-col md:items-stretch md:gap-2 md:border-l-0 md:border-t md:p-4">
         {/* <NavButton icon={Settings} label="Settings" to={settingsPath} fullWidth /> */}
+
+        {!isAuthenticated && (
+          <NavButton icon={LogIn} label="Login" fullWidth onClick={() => navigate('/login')} />
+        )}
 
         {onLogout && (
           <NavButton icon={LogOut} label="Logout" fullWidth onClick={onLogout} />

@@ -25,6 +25,7 @@ export interface VoteEntryProps {
 }
 
 interface VoteEntryFunctionsProps extends VoteEntryProps {
+  canManage: boolean;
   onInformation: (id: string) => void;
   onEdit: (id: string) => void;
   onDelete: (id: string) => void;
@@ -47,7 +48,7 @@ function setStatusColour(status: "Passed" | "At Vote" | "Failed") {
   }
 }
 
-export function VoteEntry({ id, title, status, type, start, end, turnout, aye, nay, abstain, absent, votetopicid, discussiontopicid, onInformation, onEdit, onDelete }: VoteEntryFunctionsProps) {
+export function VoteEntry({ id, title, status, type, start, end, turnout, aye, nay, abstain, absent, votetopicid, discussiontopicid, canManage, onInformation, onEdit, onDelete }: VoteEntryFunctionsProps) {
   return (
     <tr className="align-top border-b border-border-subtle">
       <td className={cellClass}>{id}</td>
@@ -70,12 +71,16 @@ export function VoteEntry({ id, title, status, type, start, end, turnout, aye, n
       <td className={cellClass}>
         <InformationButton onClick={() => onInformation(id)} />
       </td>
-      <td className={cellClass}>
-        <EditButton onClick={() => onEdit(id)} />
-      </td>
-      <td className={cellClass}>
-        <DeleteButton onClick={() => onDelete(id)} />
-      </td>
+      {canManage && (
+        <td className={cellClass}>
+          <EditButton onClick={() => onEdit(id)} />
+        </td>
+      )}
+      {canManage && (
+        <td className={cellClass}>
+          <DeleteButton onClick={() => onDelete(id)} />
+        </td>
+      )}
     </tr>
   );
 }

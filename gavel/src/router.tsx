@@ -26,15 +26,30 @@ export const router = createBrowserRouter([
     ],
   },
   {
-    element: <RequireAuth />,
+    element: <AppLayout />,
     children: [
       {
-        element: <AppLayout />,
+        path: '/',
+        element: <Navigate to="/votes" replace />,
+      },
+      {
+        path: '/votes',
+        element: <Votes />,
+        handle: { title: 'Votes' },
+      },
+      {
+        path: '/discussions',
+        element: <Discussions />,
+        handle: { title: 'Discussions' },
+      },
+      {
+        path: '/legislators',
+        element: <Legislators />,
+        handle: { title: 'Legislators' },
+      },
+      {
+        element: <RequireAuth />,
         children: [
-          {
-            path: '/',
-            element: <Navigate to="/dashboard" replace />,
-          },
           {
             path: '/dashboard',
             element: <Dashboard />,
@@ -45,27 +60,12 @@ export const router = createBrowserRouter([
             element: <Formatter />,
             handle: { title: 'Formatter' },
           },
-          {
-            path: '/votes',
-            element: <Votes />,
-            handle: { title: 'Votes' },
-          },
-          {
-            path: '/discussions',
-            element: <Discussions />,
-            handle: { title: 'Discussions' },
-          },
-          {
-            path: '/legislators',
-            element: <Legislators />,
-            handle: { title: 'Legislators' },
-          },
         ],
       },
     ],
   },
   {
     path: '*',
-    element: <Navigate to="/dashboard" replace />,
+    element: <Navigate to="/votes" replace />,
   },
 ]);

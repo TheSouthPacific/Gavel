@@ -5,13 +5,14 @@ import { LoadingOverlay } from '@/interface/layout/LoadingOverlay';
 import { ErrorOverlay } from '@/interface/layout/ErrorOverlay';
 
 interface LegislatorsTableProps {
+  canManage: boolean;
   refreshVersion: number;
   onInformation: (id: string) => void;
   onEdit: (id: string) => void;
   onDelete: (id: string) => void;
 }
 
-export function LegislatorsTable({ refreshVersion, onInformation, onEdit, onDelete }: LegislatorsTableProps) {
+export function LegislatorsTable({ canManage, refreshVersion, onInformation, onEdit, onDelete }: LegislatorsTableProps) {
   const [legislators, setLegislators] = useState<LegislatorEntryProps[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -54,13 +55,13 @@ export function LegislatorsTable({ refreshVersion, onInformation, onEdit, onDele
             <th className="text-center px-3 py-2.5">Region Nation</th>
             <th className="text-center px-3 py-2.5">Caucus</th>
             <th className="text-center px-3 py-2.5">Information</th>
-            <th className="text-center px-3 py-2.5">Edit</th>
-            <th className="text-center px-3 py-2.5">Delete</th>
+            {canManage && <th className="text-center px-3 py-2.5">Edit</th>}
+            {canManage && <th className="text-center px-3 py-2.5">Delete</th>}
           </tr>
         </thead>
         <tbody className="divide-y divide-border-subtle align-top">
           {legislators.map((legislator) => (
-            <LegislatorEntry key={legislator.legislatorid} {...legislator} onInformation={onInformation} onEdit={onEdit} onDelete={onDelete} />
+            <LegislatorEntry key={legislator.legislatorid} {...legislator} canManage={canManage} onInformation={onInformation} onEdit={onEdit} onDelete={onDelete} />
           ))}
         </tbody>
       </table>

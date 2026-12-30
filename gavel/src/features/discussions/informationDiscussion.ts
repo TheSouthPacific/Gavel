@@ -1,6 +1,6 @@
 import { doc, getDoc } from 'firebase/firestore';
 import { firestore } from '@/firebase';
-import { convertTimestampToDate } from '@/utilities/votesUtilities'
+import { convertTimestampToDate } from '@/utilities/discussionsUtilities'
 import type { DiscussionEntryProps } from '@/components/entries/discussions/DiscussionEntry';
 
 interface informationDiscussionProps {

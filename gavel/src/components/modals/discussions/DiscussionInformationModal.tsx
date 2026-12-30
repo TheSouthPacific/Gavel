@@ -103,7 +103,7 @@ export function DiscussionInformationModal({ id, onClose }: DiscussionInformatio
           <div className="grid gap-5 px-5 py-5">
             <fieldset className="grid gap-3">
               <legend className="mb-1 text-sm font-semibold text-black">Discussion information</legend>
-              <div className="grid gap-4 sm:grid-cols-3">
+              <div className="grid gap-4 sm:grid-cols-2">
                 <div className="grid gap-1.5">
                   <Label text="Discussion ID" htmlFor="informationDiscussionID" />
                   <Field name="informationDiscussionID" id="informationDiscussionID" title="Discussion ID" required readOnly type="text" value={discussionID} />

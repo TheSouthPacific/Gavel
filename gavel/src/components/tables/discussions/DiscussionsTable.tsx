@@ -5,13 +5,14 @@ import { LoadingOverlay } from '@/interface/layout/LoadingOverlay';
 import { ErrorOverlay } from '@/interface/layout/ErrorOverlay';
 
 interface DiscussionsTableProps {
+  canManage: boolean;
   refreshVersion: number;
   onInformation: (id: string) => void;
   onEdit: (id: string) => void;
   onDelete: (id: string) => void;
 }
 
-export function DiscussionsTable({ refreshVersion, onInformation, onEdit, onDelete }: DiscussionsTableProps) {
+export function DiscussionsTable({ canManage, refreshVersion, onInformation, onEdit, onDelete }: DiscussionsTableProps) {
   const [discussions, setDiscussions] = useState<DiscussionEntryProps[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(false);
@@ -53,13 +54,13 @@ export function DiscussionsTable({ refreshVersion, onInformation, onEdit, onDele
             <th className="text-center px-3 py-2.5">End</th>
             <th className="text-center px-3 py-2.5">Discussion</th>
             <th className="text-center px-3 py-2.5">Information</th>
-            <th className="text-center px-3 py-2.5">Edit</th>
-            <th className="text-center px-3 py-2.5">Delete</th>
+            {canManage && <th className="text-center px-3 py-2.5">Edit</th>}
+            {canManage && <th className="text-center px-3 py-2.5">Delete</th>}
           </tr>
         </thead>
         <tbody className="divide-y divide-border-subtle align-top">
           {discussions.map((discussion) => (
-            <DiscussionEntry key={discussion.id} {...discussion} onInformation={onInformation} onEdit={onEdit} onDelete={onDelete} />
+            <DiscussionEntry key={discussion.id} {...discussion} canManage={canManage} onInformation={onInformation} onEdit={onEdit} onDelete={onDelete} />
           ))}
         </tbody>
       </table>
