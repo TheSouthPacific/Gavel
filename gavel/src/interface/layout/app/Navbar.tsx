@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { NavLink, useLocation } from 'react-router-dom';
+import { NavLink, useLocation, useNavigate } from 'react-router-dom';
 import { ChevronRight, FolderCheck, FolderSymlink, LayoutGrid, LogIn, LogOut, MessagesCircle, Newspaper, PencilRuler, Presentation, UserRoundGroup, Vote } from 'lucide-react';
 import { NavButton } from '@/components/buttons/NavButton';
 import { useAuth } from '@/features/auth/useAuth';
@@ -27,6 +27,7 @@ interface NavbarProps {
 // export function Navbar({ onLogout, settingsPath = '/settings' }: NavbarProps) {
 export function Navbar({ onLogout }: NavbarProps) {
   const location = useLocation();
+  const navigate = useNavigate();
   const { isAuthenticated } = useAuth();
   const visibleNavigation = isAuthenticated
     ? navigation
@@ -99,7 +100,7 @@ export function Navbar({ onLogout }: NavbarProps) {
         {/* <NavButton icon={Settings} label="Settings" to={settingsPath} fullWidth /> */}
 
         {!isAuthenticated && (
-          <NavButton icon={LogIn} label="Login" to="/login" fullWidth />
+          <NavButton icon={LogIn} label="Login" fullWidth onClick={() => navigate('/login')} />
         )}
 
         {onLogout && (
