@@ -3,6 +3,7 @@ import { onAuthStateChanged, type User } from 'firebase/auth';
 import { auth } from '@/firebase';
 import { AuthContext } from '@/features/auth/authContext';
 import { devAuthBypass } from '@/features/auth/devAuthBypass';
+import { LoadingOverlay } from '@/interface/layout/LoadingOverlay';
 
 export function AuthProvider({ children }: { children: ReactNode }) {
   const [user, setUser] = useState<User | null>(null);
@@ -30,7 +31,11 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
   return (
     <AuthContext.Provider value={{ user, loading, isAuthenticated, devAuthBypass }}>
-      {children}
+      {loading ? (
+        <div className="h-dvh w-full" role="status" aria-live="polite">
+          <LoadingOverlay text="Loading..." />
+        </div>
+      ) : children}
     </AuthContext.Provider>
   );
 }
