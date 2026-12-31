@@ -1,6 +1,7 @@
 import { collection, where, query, limit, doc, getDocs, setDoc } from 'firebase/firestore';
 import { firestore } from '@/firebase';
 import { validateVoteID, validateTimestamp, numberFromForm, titleFromForm, statusFromForm, typeFromForm } from '@/utilities/votesUtilities'
+import type { SelectOptionProps } from '@/components/fields/Select';
 
 export async function addVote(formData: FormData): Promise<void> {
   const voteID = validateVoteID(formData.get('addVoteID'));
@@ -32,4 +33,18 @@ export async function addVote(formData: FormData): Promise<void> {
     votetopicid: numberFromForm(formData, 'addVoteVoteTopic', 'Vote topic'),
     discussiontopicid: numberFromForm(formData, 'addVoteDiscussionTopic','Discussion topic'),
   });
+}
+
+export async function getAddLegislatorsList(): Promise<SelectOptionProps[]> {
+  const querySnapshot = await getDocs(collection(firestore, 'legislators'));
+
+  return querySnapshot.docs
+    .filter((doc) => doc.id !== 'template')
+    .map((doc): string => String(doc.data().forumusername ?? '').trim())
+    .filter(Boolean)
+    .sort((a, b) => a.localeCompare(b, undefined, { sensitivity: 'base' }))
+    .map((forumname): SelectOptionProps => ({
+      label: forumname,
+      value: forumname,
+    }));
 }
