@@ -19,6 +19,7 @@ export function DiscussionInformationModal({ id, onClose }: DiscussionInformatio
   const [discussionTitle, setDiscussionTitle] = useState("");
   const [discussionStart, setDiscussionStart] = useState("");
   const [discussionEnd, setDiscussionEnd] = useState("");
+  const [discussionTopicID, setDiscussionTopicID] = useState(0);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(false);
   const [errorMessage, setErrorMessage] = useState("");
@@ -29,6 +30,7 @@ export function DiscussionInformationModal({ id, onClose }: DiscussionInformatio
     setDiscussionTitle("");
     setDiscussionStart("");
     setDiscussionEnd("");
+    setDiscussionTopicID(0);
   }
 
   const dialogRef = useRef<HTMLDialogElement>(null);
@@ -66,6 +68,7 @@ export function DiscussionInformationModal({ id, onClose }: DiscussionInformatio
         setDiscussionTitle(discussion.title);
         setDiscussionStart(formatTimestampLocalValue(discussion.start));
         setDiscussionEnd(formatTimestampLocalValue(discussion.end));
+        setDiscussionTopicID(discussion.discussiontopicid);
         setLoading(false);
       } catch (err: unknown) {
         if (cancelled) return;
@@ -87,7 +90,7 @@ export function DiscussionInformationModal({ id, onClose }: DiscussionInformatio
       <form id="discussionInformationForm" className="flex min-h-80 flex-col">
         <div className="flex items-center justify-between border-b border-border-subtle px-5 py-4">
           <div>
-            <h2 id="discussionEditModalTitle" className="text-lg font-bold text-black">Information Discussion</h2>
+            <h2 id="discussionInformationModalTitle" className="text-lg font-bold text-black">Discussion Information</h2>
             <p className="mt-0.5 text-sm text-gray-500">Please view discussion information below</p>
           </div>
           <button type="button" aria-label="Close information discussion modal" onClick={() => dialogRef.current?.close()} className="inline-flex size-9 shrink-0 items-center justify-center rounded-lg text-gray-500 hover:bg-text-black hover:text-black focus:outline-2 focus:outline-offset-2 focus:outline-text-black">
@@ -128,6 +131,14 @@ export function DiscussionInformationModal({ id, onClose }: DiscussionInformatio
                   <Label text="End" htmlFor="informationDiscussionEnd" />
                   <Field name="informationDiscussionEnd" id="informationDiscussionEnd" title="Discussion End" required readOnly type="datetime-local" value={discussionEnd} />
                 </div>
+              </div>
+            </fieldset>
+
+            <fieldset className="grid gap-3">
+              <legend className="mb-1 text-sm font-semibold text-black">Discussion link</legend>
+              <div className="grid gap-1.5">
+                <Label text="Discussion topic ID" htmlFor="informationDiscussionDiscussionTopic" />
+                <Field name="informationDiscussionDiscussionTopic" id="informationDiscussionDiscussionTopic" title="Discussion topic ID" required readOnly type="integer" min="0" step="1" value={discussionTopicID} />
               </div>
             </fieldset>
           </div>

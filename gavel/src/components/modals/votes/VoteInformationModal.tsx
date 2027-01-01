@@ -117,7 +117,7 @@ export function VoteInformationModal({ id, onClose }: VoteInformationModalProps)
       <form id="voteInformationForm" className="flex min-h-80 flex-col">
         <div className="flex items-center justify-between border-b border-border-subtle px-5 py-4">
           <div>
-            <h2 id="voteEditModalTitle" className="text-lg font-bold text-black">Vote Information</h2>
+            <h2 id="voteInformationModalTitle" className="text-lg font-bold text-black">Vote Information</h2>
             <p className="mt-0.5 text-sm text-gray-500">Please view vote information below</p>
           </div>
           <button type="button" aria-label="Close information vote modal" onClick={() => dialogRef.current?.close()} className="inline-flex size-9 shrink-0 items-center justify-center rounded-lg text-gray-500 hover:bg-text-black hover:text-black focus:outline-2 focus:outline-offset-2 focus:outline-text-black">

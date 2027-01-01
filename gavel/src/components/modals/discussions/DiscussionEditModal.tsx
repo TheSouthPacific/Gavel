@@ -153,10 +153,6 @@ export function DiscussionEditModal({ id, onClose, onRefresh }: DiscussionEditMo
             <fieldset className="grid gap-3">
               <legend className="mb-1 text-sm font-semibold text-black">Discussion information</legend>
               <div className="grid gap-4 sm:grid-cols-2">
-                {/* <div className="grid gap-1.5">
-                  <Label text="Discussion ID" htmlFor="editDiscussionID" />
-                  <Field name="editDiscussionID" id="editDiscussionID" title="Please enter an ID" placeholder="Please enter an ID" required readOnly type="text" value={discussionID} onChange={(e) => setDiscussionID(e.target.value)} />
-                </div> */}
                 <div className="grid gap-1.5">
                   <Label text="Status" htmlFor="editDiscussionStatus" />
                   <Select name="editDiscussionStatus" id="editDiscussionStatus" title="Please select a discussion status" required value={discussionStatus} onChange={(e) => setDiscussionStatus(e.target.value)} options={[
@@ -165,10 +161,11 @@ export function DiscussionEditModal({ id, onClose, onRefresh }: DiscussionEditMo
                     { label: "Inactive", value: "Inactive" }
                   ]}/>
                 </div>
-                <div className="grid gap-1.5">
-                  <Label text="Discussion title" htmlFor="editDiscussionTitle" />
-                  <Field name="editDiscussionTitle" id="editDiscussionTitle" title="Please enter a title" placeholder="Please enter a title" required type="text" value={discussionTitle} onChange={(e) => setDiscussionTitle(e.target.value)} />
-                </div>
+              </div>
+
+              <div className="grid gap-1.5">
+                <Label text="Discussion title" htmlFor="editDiscussionTitle" />
+                <Field name="editDiscussionTitle" id="editDiscussionTitle" title="Please enter a title" placeholder="Please enter a title" required type="text" value={discussionTitle} onChange={(e) => setDiscussionTitle(e.target.value)} />
               </div>
 
               <div className="grid gap-4 sm:grid-cols-2">

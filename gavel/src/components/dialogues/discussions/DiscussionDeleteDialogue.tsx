@@ -68,7 +68,7 @@ export function DiscussionDeleteDialogue({ id, onClose, onRefresh }: DiscussionD
       <form id="discussionDeleteForm" onSubmit={handleSubmit} aria-busy={loading} className="flex min-h-80 flex-col">
         <div className="flex items-center justify-between border-b border-border-subtle px-5 py-4">
           <div>
-            <h2 id="voteDeleteDialogueTitle" className="text-lg font-bold text-black">Delete Discussion</h2>
+            <h2 id="discussionDeleteDialogueTitle" className="text-lg font-bold text-black">Delete Discussion</h2>
             <p className="mt-0.5 text-sm text-gray-500">Please confirm this action below</p>
           </div>
           <button type="button" aria-label="Close delete discussion modal" onClick={() => dialogRef.current?.close()} className="inline-flex size-9 shrink-0 items-center justify-center rounded-lg text-gray-500 hover:bg-text-black hover:text-black focus:outline-2 focus:outline-offset-2 focus:outline-text-black">

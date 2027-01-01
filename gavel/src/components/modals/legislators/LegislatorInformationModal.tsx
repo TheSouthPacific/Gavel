@@ -57,7 +57,7 @@ export function LegislatorInformationModal({ id, onClose }: LegislatorInformatio
 
         if (!legislator) {
           setError(true);
-          setErrorMessage(`Vote "${id}" could not be found.`);
+          setErrorMessage(`Legislator "${id}" could not be found.`);
           setLoading(false);
           return;
         }
@@ -89,7 +89,7 @@ export function LegislatorInformationModal({ id, onClose }: LegislatorInformatio
       <form id="legislatorInformationForm" className="flex min-h-80 flex-col">
         <div className="flex items-center justify-between border-b border-border-subtle px-5 py-4">
           <div>
-            <h2 id="voteEditModalTitle" className="text-lg font-bold text-black">Legislator Information</h2>
+            <h2 id="legislatorInformationModalTitle" className="text-lg font-bold text-black">Legislator Information</h2>
             <p className="mt-0.5 text-sm text-gray-500">Please view legislator information below</p>
           </div>
           <button type="button" aria-label="Close legislator information modal" onClick={() => dialogRef.current?.close()} className="inline-flex size-9 shrink-0 items-center justify-center rounded-lg text-gray-500 hover:bg-text-black hover:text-black focus:outline-2 focus:outline-offset-2 focus:outline-text-black">
@@ -129,7 +129,7 @@ export function LegislatorInformationModal({ id, onClose }: LegislatorInformatio
 
               <div className="grid gap-4 sm:grid-cols-2">
                 <div className="grid gap-1.5">
-                  <Label text="Legislator Main Nation" htmlFor="editLegislatorMainNation" />
+                  <Label text="Legislator Main Nation" htmlFor="informationLegislatorMainNation" />
                   <Field name="informationLegislatorMainNation" id="informationLegislatorMainNation" title="Legislator Main Nation" required readOnly type="text" value={legislatorMainNation} />
                 </div>
                 <div className="grid gap-1.5">

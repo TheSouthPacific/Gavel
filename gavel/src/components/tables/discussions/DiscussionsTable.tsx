@@ -43,9 +43,9 @@ export function DiscussionsTable({ canManage, refreshVersion, onInformation, onE
   }
 
   return (
-    <div className="h-full w-full min-w-6xl overflow-hidden rounded-xl border border-border-subtle">
+    <div className="h-full min-h-0 w-full overflow-auto rounded-xl border border-border-subtle overscroll-contain">
       <table aria-label="Discussions table" className="w-full min-w-6xl table-auto border-collapse text-sm">
-        <thead>
+        <thead className="sticky top-0 z-10 bg-white">
           <tr className="border-b border-border-subtle">
             <th className="text-center px-3 py-2.5">ID</th>
             <th className="text-center px-3 py-2.5">Title</th>
