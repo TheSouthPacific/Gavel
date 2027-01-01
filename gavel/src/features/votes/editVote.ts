@@ -1,6 +1,6 @@
 import { doc, updateDoc, getDoc } from 'firebase/firestore';
 import { firestore } from '@/firebase';
-import { convertTimestampToDate, validateTimestamp, numberFromForm, titleFromForm, statusFromForm, typeFromForm, voteRecordsFromForm, voteRecordsTotals } from '@/utilities/votesUtilities'
+import { convertTimestampToDate, validateTimestamp, numberFromForm, titleFromForm, statusFromForm, typeFromForm, voteRecordsFromForm, voteRecordsTotals, voteCaucusesValues } from '@/utilities/votesUtilities'
 import type { VoteEntryProps } from '@/components/entries/votes/VoteEntry';
 import { getAddLegislatorsList } from '@/features/votes/addVote';
 import type { VoteChoice } from '@/utilities/votesUtilities';
@@ -29,10 +29,10 @@ export async function getVote({ id }: editVoteProps): Promise<VoteEntryProps[]> 
       nay: data.nay ?? 0,
       abstain: data.abstain ?? 0,
       absent: data.absent ?? 0,
-      thecakeiststurnout: data.thecakeiststurnout ?? 0,
-      thepieiststurnout: data.thepieiststurnout ?? 0,
-      theicecreamiststurnout: data.theicecreamiststurnout ?? 0,
-      independentturnout: data.independentturnout ?? 0,
+      thecakeists: data.thecakeists ?? 0,
+      thepieists: data.thepieists ?? 0,
+      theicecreamists: data.theicecreamists ?? 0,
+      independent: data.independent ?? 0,
       records: (data.records as Record<string, VoteChoice>) ?? {},
       votetopicid: data.votetopicid ?? 0,
       discussiontopicid: data.discussiontopicid ?? 0,
@@ -42,11 +42,9 @@ export async function getVote({ id }: editVoteProps): Promise<VoteEntryProps[]> 
 export async function editVote(formData: FormData, { id }: editVoteProps): Promise<void> {
   const voteRef = doc(firestore, 'votes', id);
   const legislators = await getAddLegislatorsList();
-  const records = voteRecordsFromForm(
-    formData,
-    legislators.map((legislator) => legislator.legislatorid),
-  );
+  const records = voteRecordsFromForm(formData, legislators.map((legislator) => legislator.legislatorid));
   const totals = voteRecordsTotals(records);
+  const caucuses = await voteCaucusesValues(records);
 
   await updateDoc(voteRef, {
     id: id,
@@ -61,10 +59,10 @@ export async function editVote(formData: FormData, { id }: editVoteProps): Promi
     nay: totals.nay,
     abstain: totals.abstain,
     absent: totals.absent,
-    thecakeiststurnout: numberFromForm(formData, 'editVoteTheCakeistsTurnout', 'The Cakeists Turnout'),
-    thepieiststurnout: numberFromForm(formData, 'editVoteThePieistsTurnout', 'The Pieists Turnout'),
-    theicecreamiststurnout: numberFromForm(formData, 'editVoteTheIceCreamistsTurnout', 'The Ice Creamists Turnout'),
-    independentturnout: numberFromForm(formData, 'editVoteIndependentTurnout', 'Independent Turnout'),
+    thecakeists: caucuses.thecakeists,
+    thepieists: caucuses.thepieists,
+    theicecreamists: caucuses.theicecreamists,
+    independent: caucuses.independent,
     votetopicid: numberFromForm(formData, 'editVoteVoteTopic', 'Vote topic'),
     discussiontopicid: numberFromForm(formData, 'editVoteDiscussionTopic', 'Discussion topic'),
   });

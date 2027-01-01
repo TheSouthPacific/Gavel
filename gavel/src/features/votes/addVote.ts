@@ -1,6 +1,6 @@
 import { collection, where, query, limit, doc, getDocs, setDoc } from 'firebase/firestore';
 import { firestore } from '@/firebase';
-import { validateVoteID, validateTimestamp, numberFromForm, titleFromForm, statusFromForm, typeFromForm, voteRecordsFromForm, voteRecordsTotals } from '@/utilities/votesUtilities'
+import { validateVoteID, validateTimestamp, numberFromForm, titleFromForm, statusFromForm, typeFromForm, voteRecordsFromForm, voteRecordsTotals, voteCaucusesValues } from '@/utilities/votesUtilities'
 import type { VoteRecordEntryProps } from '@/components/entries/votes/VoteRecordEntry';
 
 export async function addVote(formData: FormData): Promise<void> {
@@ -15,11 +15,9 @@ export async function addVote(formData: FormData): Promise<void> {
 
   const voteRef = doc(firestore, 'votes', voteID);
   const legislators = await getAddLegislatorsList();
-  const records = voteRecordsFromForm(
-    formData,
-    legislators.map((legislator) => legislator.legislatorid),
-  );
+  const records = voteRecordsFromForm(formData, legislators.map((legislator) => legislator.legislatorid));
   const totals = voteRecordsTotals(records);
+  const caucuses = await voteCaucusesValues(records);
 
   await setDoc(voteRef, {
     id: voteID,
@@ -34,6 +32,10 @@ export async function addVote(formData: FormData): Promise<void> {
     nay: totals.nay,
     abstain: totals.abstain,
     absent: totals.absent,
+    thecakeists: caucuses.thecakeists,
+    thepieists: caucuses.thepieists,
+    theicecreamists: caucuses.theicecreamists,
+    independent: caucuses.independent,
     votetopicid: numberFromForm(formData, 'addVoteVoteTopic', 'Vote topic'),
     discussiontopicid: numberFromForm(formData, 'addVoteDiscussionTopic','Discussion topic'),
   });
