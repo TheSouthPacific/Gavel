@@ -152,7 +152,7 @@ export function DiscussionEditModal({ id, onClose, onRefresh }: DiscussionEditMo
           <div className="grid gap-5 px-5 py-5">
             <fieldset className="grid gap-3">
               <legend className="mb-1 text-sm font-semibold text-black">Discussion information</legend>
-              <div className="grid gap-4 sm:grid-cols-2">
+              <div className="grid gap-4 sm:grid-cols-1">
                 <div className="grid gap-1.5">
                   <Label text="Status" htmlFor="editDiscussionStatus" />
                   <Select name="editDiscussionStatus" id="editDiscussionStatus" title="Please select a discussion status" required value={discussionStatus} onChange={(e) => setDiscussionStatus(e.target.value)} options={[
