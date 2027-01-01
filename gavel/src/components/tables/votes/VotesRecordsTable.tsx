@@ -35,7 +35,8 @@ export function VotesRecordsTable({ records = {} }: VotesRecordsTableProps) {
       <table aria-label="Votes records table" className="w-full table-auto border-collapse text-sm">
         <thead className="sticky top-0 z-10 bg-white">
           <tr className="border-b border-border-subtle">
-            <th className="text-center px-3 py-2.5">Forum username</th>
+            <th className="text-center px-3 py-2.5">Forum Username</th>
+            <th className="text-center px-3 py-2.5">Legislator ID</th>
             <th className="text-center px-3 py-2.5">Aye</th>
             <th className="text-center px-3 py-2.5">Nay</th>
             <th className="text-center px-3 py-2.5">Abstain</th>
@@ -44,11 +45,7 @@ export function VotesRecordsTable({ records = {} }: VotesRecordsTableProps) {
         </thead>
         <tbody className="divide-y divide-border-subtle align-top">
           {legislators.map((legislator) => (
-            <VoteRecordEntry
-              key={legislator.legislatorid}
-              {...legislator}
-              selectedChoice={records[legislator.legislatorid]}
-            />
+            <VoteRecordEntry key={legislator.legislatorid} {...legislator} selectedChoice={records[legislator.legislatorid]}/>
           ))}
         </tbody>
       </table>
