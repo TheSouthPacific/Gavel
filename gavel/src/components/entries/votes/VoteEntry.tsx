@@ -21,6 +21,7 @@ export interface VoteEntryProps {
   thepieiststurnout: number;
   theicecreamiststurnout: number;
   independentturnout: number;
+  records?: Record<string, 'Aye' | 'Nay' | 'Abstain' | 'Absent'>;
   votetopicid: number;
   discussiontopicid: number;
 }
