@@ -9,7 +9,6 @@ import { addVote, getAddLegislatorsList } from '@/features/votes/addVote';
 import { LoadingOverlay } from '@/interface/layout/LoadingOverlay';
 import { ErrorOverlay } from '@/interface/layout/ErrorOverlay';
 import { SuccessOverlay } from '@/interface/layout/SuccessOverlay';
-import type { SelectOptionProps } from '@/components/fields/Select';
 import { VotesRecordsTable } from '@/components/tables/votes/VotesRecordsTable';
 
 interface VoteAddModalProps {
@@ -23,9 +22,6 @@ export function VoteAddModal({ onRefresh }: VoteAddModalProps) {
   const [voteTitle, setVoteTitle] = useState("");
   const [voteStart, setVoteStart] = useState("");
   const [voteEnd, setVoteEnd] = useState("");
-  const [, setVoteAyes] = useState<SelectOptionProps[]>([]);
-  const [, setVoteNays] = useState<SelectOptionProps[]>([]);
-  const [, setVoteAbstains] = useState<SelectOptionProps[]>([]);
   const [voteVoteTopic, setVoteVoteTopic] = useState(0);
   const [voteDiscussionTopic, setVoteDiscussionTopic] = useState(0);
   const [loading, setLoading] = useState(false);
@@ -40,9 +36,6 @@ export function VoteAddModal({ onRefresh }: VoteAddModalProps) {
     setVoteTitle("");
     setVoteStart("");
     setVoteEnd("");
-    setVoteAyes([]);
-    setVoteNays([]);
-    setVoteAbstains([]);
     setVoteVoteTopic(0);
     setVoteDiscussionTopic(0);
   }
@@ -72,9 +65,6 @@ export function VoteAddModal({ onRefresh }: VoteAddModalProps) {
           return;
         }
 
-        setVoteAyes(options);
-        setVoteNays(options);
-        setVoteAbstains(options);
         setLoading(false);
       } catch (err: unknown) {
         if (cancelled) return;

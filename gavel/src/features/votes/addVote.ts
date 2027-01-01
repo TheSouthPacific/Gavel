@@ -1,7 +1,7 @@
 import { collection, where, query, limit, doc, getDocs, setDoc } from 'firebase/firestore';
 import { firestore } from '@/firebase';
-import { validateVoteID, validateTimestamp, numberFromForm, titleFromForm, statusFromForm, typeFromForm } from '@/utilities/votesUtilities'
-import type { SelectOptionProps } from '@/components/fields/Select';
+import { validateVoteID, validateTimestamp, numberFromForm, titleFromForm, statusFromForm, typeFromForm, voteRecordsFromForm, voteRecordsTotals } from '@/utilities/votesUtilities'
+import type { VoteRecordEntryProps } from '@/components/entries/votes/VoteRecordEntry';
 
 export async function addVote(formData: FormData): Promise<void> {
   const voteID = validateVoteID(formData.get('addVoteID'));
@@ -14,6 +14,13 @@ export async function addVote(formData: FormData): Promise<void> {
   }
 
   const voteRef = doc(firestore, 'votes', voteID);
+  const legislators = await getAddLegislatorsList();
+  const records = voteRecordsFromForm(
+    formData,
+    legislators.map((legislator) => legislator.legislatorid),
+  );
+  const totals = voteRecordsTotals(records);
+
   await setDoc(voteRef, {
     id: voteID,
     title: titleFromForm(formData, 'addVoteTitle'),
@@ -21,30 +28,31 @@ export async function addVote(formData: FormData): Promise<void> {
     type: typeFromForm(formData, 'addVoteType'),
     start: validateTimestamp(formData.get('addVoteStart'), 'Start'),
     end: validateTimestamp(formData.get('addVoteEnd'), 'End'),
-    turnout: numberFromForm(formData, 'addVoteTurnout', 'Turnout'),
-    aye: numberFromForm(formData, 'addVoteAye', 'Aye'),
-    nay: numberFromForm(formData, 'addVoteNay', 'Nay'),
-    abstain: numberFromForm(formData, 'addVoteAbstain', 'Abstain'),
-    absent: numberFromForm(formData, 'addVoteAbsent', 'Absent'),
-    thecakeiststurnout: numberFromForm(formData, 'addVoteTheCakeistsTurnout', 'The Cakeists Turnout'),
-    thepieiststurnout: numberFromForm(formData, 'addVoteThePieistsTurnout', 'The Pieists Turnout'),
-    theicecreamiststurnout: numberFromForm(formData, 'addVoteTheIceCreamistsTurnout', 'The Ice Creamists Turnout'),
-    independentturnout: numberFromForm(formData, 'addVoteIndependentTurnout', 'Independent Turnout'),
+    records,
+    turnout: totals.turnout,
+    aye: totals.aye,
+    nay: totals.nay,
+    abstain: totals.abstain,
+    absent: totals.absent,
     votetopicid: numberFromForm(formData, 'addVoteVoteTopic', 'Vote topic'),
     discussiontopicid: numberFromForm(formData, 'addVoteDiscussionTopic','Discussion topic'),
   });
 }
 
-export async function getAddLegislatorsList(): Promise<SelectOptionProps[]> {
+export async function getAddLegislatorsList(): Promise<VoteRecordEntryProps[]> {
   const querySnapshot = await getDocs(collection(firestore, 'legislators'));
 
   return querySnapshot.docs
     .filter((doc) => doc.id !== 'template')
-    .map((doc): string => String(doc.data().forumusername ?? '').trim())
-    .filter(Boolean)
-    .sort((a, b) => a.localeCompare(b, undefined, { sensitivity: 'base' }))
-    .map((forumname): SelectOptionProps => ({
-      label: forumname,
-      value: forumname,
-    }));
+    .map((legislatorDoc): VoteRecordEntryProps => {
+      const data = legislatorDoc.data();
+      return {
+        legislatorid: String(data.legislatorid ?? legislatorDoc.id),
+        forumusername: String(data.forumusername ?? '').trim(),
+      };
+    })
+    .filter((legislator) => legislator.legislatorid && legislator.forumusername)
+    .sort((a, b) =>
+      a.forumusername.localeCompare(b.forumusername, undefined, { sensitivity: 'base' }),
+    );
 }

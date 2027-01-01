@@ -60,8 +60,8 @@ export function VotesTable({ canManage, refreshVersion, onRecord, onInformation,
             <th className="text-center px-3 py-2.5">Abstain</th>
             <th className="text-center px-3 py-2.5">Absent</th>
             <th className="text-center px-3 py-2.5">Vote</th>
-            <th className="text-center px-3 py-2.5">Record</th>
             <th className="text-center px-3 py-2.5">Discussion</th>
+            <th className="text-center px-3 py-2.5">Record</th>
             <th className="text-center px-3 py-2.5">Information</th>
             {canManage && <th className="text-center px-3 py-2.5">Edit</th>}
             {canManage && <th className="text-center px-3 py-2.5">Delete</th>}
