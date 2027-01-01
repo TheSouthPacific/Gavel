@@ -8,6 +8,7 @@ export async function getVotes(): Promise<VoteEntryProps[]> {
 
   return querySnapshot.docs
     .filter((doc) => doc.id !== 'template')
+    .sort((a, b) => b.id.localeCompare(a.id, undefined, { numeric: true }))
     .map((doc) => {
       const data = doc.data();
 

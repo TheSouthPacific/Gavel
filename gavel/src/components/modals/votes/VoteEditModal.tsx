@@ -176,7 +176,7 @@ export function VoteEditModal({ id, onClose, onRefresh }: VoteEditModalProps) {
         </div>
 
         {loading ? (
-          <LoadingOverlay text="Loading / submitting vote entry..." />
+          <LoadingOverlay text="Loading... / Submitting vote entry..." />
         ) : error ? (
           <ErrorOverlay text={errorMessage} />
         ) : success ? (

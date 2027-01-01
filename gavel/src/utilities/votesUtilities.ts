@@ -5,6 +5,54 @@ const VALID_STATUSES = ['Passed', 'At Vote', 'Failed'] as const;
 const VALID_TYPES = ['Standard', 'Constitutional', 'Appointment', 'Nomination'] as const;
 export type VoteStatus = (typeof VALID_STATUSES)[number];
 export type VoteType = (typeof VALID_TYPES)[number];
+export type VoteChoice = 'Aye' | 'Nay' | 'Abstain' | 'Absent';
+
+export interface VoteRecordsTotals {
+  turnout: number;
+  aye: number;
+  nay: number;
+  abstain: number;
+  absent: number;
+}
+
+export function voteRecordsFromForm(
+  formData: FormData,
+  legislatorIDs: readonly string[],
+): Record<string, VoteChoice> {
+  const records: Record<string, VoteChoice> = {};
+
+  for (const legislatorID of legislatorIDs) {
+    const raw = formData.get(`voteRecord.${legislatorID}`);
+    if (
+      raw !== 'Aye'
+      && raw !== 'Nay'
+      && raw !== 'Abstain'
+      && raw !== 'Absent'
+    ) {
+      throw new Error(`A vote record is required for legislator "${legislatorID}"`);
+    }
+
+    records[legislatorID] = raw;
+  }
+
+  return records;
+}
+
+export function voteRecordsTotals(records: Record<string, VoteChoice>): VoteRecordsTotals {
+  const counts = Object.values(records).reduce(
+    (totals, choice) => {
+      if (choice === 'Aye') totals.aye += 1;
+      if (choice === 'Nay') totals.nay += 1;
+      if (choice === 'Abstain') totals.abstain += 1;
+      if (choice === 'Absent') totals.absent += 1;
+      return totals;
+    },
+    { turnout: 0, aye: 0, nay: 0, abstain: 0, absent: 0 },
+  );
+
+  counts.turnout = counts.aye + counts.nay + counts.abstain;
+  return counts;
+}
 
 export function statusFromForm(formData: FormData, name: string): VoteStatus {
   const raw = formData.get(name);
