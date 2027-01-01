@@ -25,10 +25,10 @@ export function VoteInformationModal({ id, onClose }: VoteInformationModalProps)
   const [voteAbstain, setVoteAbstain] = useState(0);
   const [voteAye, setVoteAye] = useState(0);
   const [voteNay, setVoteNay] = useState(0);
-  const [voteTheCakeistsTurnout, setVoteTheCakeistsTurnout] = useState(0);
-  const [voteThePieistsTurnout, setVoteThePieistsTurnout] = useState(0);
-  const [voteTheIceCreamistsTurnout, setVoteTheIceCreamistsTurnout] = useState(0);
-  const [voteIndependentTurnout, setVoteIndependentTurnout] = useState(0);
+  const [voteTheCakeists, setVoteTheCakeists] = useState(0);
+  const [voteThePieists, setVoteThePieists] = useState(0);
+  const [voteTheIceCreamists, setVoteTheIceCreamists] = useState(0);
+  const [voteIndependent, setVoteIndependent] = useState(0);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(false);
   const [errorMessage, setErrorMessage] = useState("");
@@ -45,10 +45,10 @@ export function VoteInformationModal({ id, onClose }: VoteInformationModalProps)
     setVoteAbstain(0);
     setVoteAye(0);
     setVoteNay(0);
-    setVoteTheCakeistsTurnout(0);
-    setVoteThePieistsTurnout(0);
-    setVoteTheIceCreamistsTurnout(0);
-    setVoteIndependentTurnout(0);
+    setVoteTheCakeists(0);
+    setVoteThePieists(0);
+    setVoteTheIceCreamists(0);
+    setVoteIndependent(0);
   }
 
   const dialogRef = useRef<HTMLDialogElement>(null);
@@ -92,10 +92,10 @@ export function VoteInformationModal({ id, onClose }: VoteInformationModalProps)
         setVoteAbstain(vote.abstain);
         setVoteAye(vote.aye);
         setVoteNay(vote.nay);
-        setVoteTheCakeistsTurnout(vote.thecakeiststurnout);
-        setVoteThePieistsTurnout(vote.thepieiststurnout);
-        setVoteTheIceCreamistsTurnout(vote.theicecreamiststurnout);
-        setVoteIndependentTurnout(vote.independentturnout);
+        setVoteTheCakeists(vote.thecakeists);
+        setVoteThePieists(vote.thepieists);
+        setVoteTheIceCreamists(vote.theicecreamists);
+        setVoteIndependent(vote.independent);
         setLoading(false);
       } catch (err: unknown) {
         if (cancelled) return;
@@ -182,10 +182,10 @@ export function VoteInformationModal({ id, onClose }: VoteInformationModalProps)
               </div>
               <legend className="mb-1 text-sm font-semibold text-black">Caucus turnouts</legend>
               <div className="grid gap-3 sm:grid-cols-4"> {[
-                { label: 'The Cakeists', name: 'informationVoteTheCakeistsTurnout', id: 'informationVoteTheCakeistsTurnout', value: voteTheCakeistsTurnout, setValue: setVoteTheCakeistsTurnout },
-                { label: 'The Pieists', name: 'informationVoteThePieistsTurnout', id: 'informationVoteThePieistsTurnout', value: voteThePieistsTurnout, setValue: setVoteThePieistsTurnout },
-                { label: 'The Ice Creamists', name: 'informationVoteTheIceCreamistsTurnout', id: 'informationVoteTheIceCreamistsTurnout', value: voteTheIceCreamistsTurnout, setValue: setVoteTheIceCreamistsTurnout },
-                { label: 'Independent', name: 'informationVoteIndependentTurnout', id: 'informationVoteIndependentTurnout', value: voteIndependentTurnout, setValue: setVoteIndependentTurnout },
+                { label: 'The Cakeists', name: 'informationVoteTheCakeistsTurnout', id: 'informationVoteTheCakeistsTurnout', value: voteTheCakeists, setValue: setVoteTheCakeists },
+                { label: 'The Pieists', name: 'informationVoteThePieistsTurnout', id: 'informationVoteThePieistsTurnout', value: voteThePieists, setValue: setVoteThePieists },
+                { label: 'The Ice Creamists', name: 'informationVoteTheIceCreamistsTurnout', id: 'informationVoteTheIceCreamistsTurnout', value: voteTheIceCreamists, setValue: setVoteTheIceCreamists },
+                { label: 'Independent', name: 'informationVoteIndependentTurnout', id: 'informationVoteIndependentTurnout', value: voteIndependent, setValue: setVoteIndependent },
                 ].map((field) => (
                   <div key={field.id} className="grid gap-1.5">
                     <Label text={field.label} htmlFor={field.id} />

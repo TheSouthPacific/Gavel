@@ -27,10 +27,6 @@ export function VoteEditModal({ id, onClose, onRefresh }: VoteEditModalProps) {
   const [voteStart, setVoteStart] = useState("");
   const [voteEnd, setVoteEnd] = useState("");
   const [voteRecords, setVoteRecords] = useState<Record<string, VoteChoice>>({});
-  const [voteTheCakeistsTurnout, setVoteTheCakeistsTurnout] = useState(0);
-  const [voteThePieistsTurnout, setVoteThePieistsTurnout] = useState(0);
-  const [voteTheIceCreamistsTurnout, setVoteTheIceCreamistsTurnout] = useState(0);
-  const [voteIndependentTurnout, setVoteIndependentTurnout] = useState(0);
   const [voteVoteTopic, setVoteVoteTopic] = useState(0);
   const [voteDiscussionTopic, setVoteDiscussionTopic] = useState(0);
   const [loading, setLoading] = useState(false);
@@ -46,10 +42,6 @@ export function VoteEditModal({ id, onClose, onRefresh }: VoteEditModalProps) {
     setVoteStart("");
     setVoteEnd("");
     setVoteRecords({});
-    setVoteTheCakeistsTurnout(0);
-    setVoteThePieistsTurnout(0);
-    setVoteTheIceCreamistsTurnout(0);
-    setVoteIndependentTurnout(0);
     setVoteVoteTopic(0);
     setVoteDiscussionTopic(0);
   }
@@ -92,10 +84,6 @@ export function VoteEditModal({ id, onClose, onRefresh }: VoteEditModalProps) {
         setVoteStart(formatTimestampLocalValue(vote.start));
         setVoteEnd(formatTimestampLocalValue(vote.end));
         setVoteRecords(vote.records ?? {});
-        setVoteTheCakeistsTurnout(vote.thecakeiststurnout);
-        setVoteThePieistsTurnout(vote.thepieiststurnout);
-        setVoteTheIceCreamistsTurnout(vote.theicecreamiststurnout);
-        setVoteIndependentTurnout(vote.independentturnout);
         setVoteVoteTopic(vote.votetopicid);
         setVoteDiscussionTopic(vote.discussiontopicid);
         setLoading(false);
@@ -224,22 +212,6 @@ export function VoteEditModal({ id, onClose, onRefresh }: VoteEditModalProps) {
                 <div className="grid gap-1.5">
                   <VotesRecordsTable records={voteRecords} />
                 </div>
-              </div>
-            </fieldset>
-
-            <fieldset className="grid gap-3">
-              <legend className="mb-1 text-sm font-semibold text-black">Caucus turnouts</legend>
-              <div className="grid gap-3 sm:grid-cols-4"> {[
-                { label: 'The Cakeists', name: 'editVoteTheCakeistsTurnout', id: 'editVoteTheCakeistsTurnout', value: voteTheCakeistsTurnout, setValue: setVoteTheCakeistsTurnout },
-                { label: 'The Pieists', name: 'editVoteThePieistsTurnout', id: 'editVoteThePieistsTurnout', value: voteThePieistsTurnout, setValue: setVoteThePieistsTurnout },
-                { label: 'The Ice Creamists', name: 'editVoteTheIceCreamistsTurnout', id: 'editVoteTheIceCreamistsTurnout', value: voteTheIceCreamistsTurnout, setValue: setVoteTheIceCreamistsTurnout },
-                { label: 'Independent', name: 'editVoteIndependentTurnout', id: 'editVoteIndependentTurnout', value: voteIndependentTurnout, setValue: setVoteIndependentTurnout },
-                ].map((field) => (
-                  <div key={field.id} className="grid gap-1.5">
-                    <Label text={field.label} htmlFor={field.id} />
-                    <Field name={field.name} id={field.id} title="Please provide a value" required type="integer" min="0" step="1" value={field.value.toString()} onChange={(e) => field.setValue(Number(e.target.value))} />
-                  </div>
-                ))}
               </div>
             </fieldset>
 

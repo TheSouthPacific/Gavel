@@ -1,4 +1,5 @@
-import { Timestamp } from 'firebase/firestore';
+import { getDocs, collection, Timestamp } from 'firebase/firestore';
+import { firestore } from '@/firebase';
 import { systemOptionsLocale, systemOptionsTimezone } from './systemOptions';
 
 const VALID_STATUSES = ['Passed', 'At Vote', 'Failed'] as const;
@@ -15,10 +16,14 @@ export interface VoteRecordsTotals {
   absent: number;
 }
 
-export function voteRecordsFromForm(
-  formData: FormData,
-  legislatorIDs: readonly string[],
-): Record<string, VoteChoice> {
+export interface VoteCaucusesTotals {
+  thecakeists: number;
+  thepieists: number;
+  theicecreamists: number;
+  independent: number;
+}
+
+export function voteRecordsFromForm(formData: FormData, legislatorIDs: readonly string[]): Record<string, VoteChoice> {
   const records: Record<string, VoteChoice> = {};
 
   for (const legislatorID of legislatorIDs) {
@@ -51,6 +56,28 @@ export function voteRecordsTotals(records: Record<string, VoteChoice>): VoteReco
   );
 
   counts.turnout = counts.aye + counts.nay + counts.abstain;
+  return counts;
+}
+
+export async function voteCaucusesValues(records: Record<string, VoteChoice>): Promise<VoteCaucusesTotals> {
+  const querySnapshot = await getDocs(collection(firestore, 'legislators'));
+  const counts: VoteCaucusesTotals = { thecakeists: 0, thepieists: 0, theicecreamists: 0, independent: 0 };
+
+  for (const legislatorDoc of querySnapshot.docs) {
+    if (legislatorDoc.id === 'template') continue;
+
+    const data = legislatorDoc.data();
+    const legislatorID = String(data.legislatorid ?? legislatorDoc.id);
+    const choice = records[legislatorID];
+
+    if (!choice || choice === 'Absent') continue;
+
+    if (data.caucus === 'The Cakeists') counts.thecakeists += 1;
+    if (data.caucus === 'The Pieists') counts.thepieists += 1;
+    if (data.caucus === 'The Ice Creamists') counts.theicecreamists += 1;
+    if (data.caucus === 'Independent') counts.independent += 1;
+  }
+
   return counts;
 }
 

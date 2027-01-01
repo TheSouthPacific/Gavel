@@ -17,10 +17,10 @@ export interface VoteEntryProps {
   nay: number;
   abstain: number;
   absent: number;
-  thecakeiststurnout: number;
-  thepieiststurnout: number;
-  theicecreamiststurnout: number;
-  independentturnout: number;
+  thecakeists: number;
+  thepieists: number;
+  theicecreamists: number;
+  independent: number;
   records?: Record<string, 'Aye' | 'Nay' | 'Abstain' | 'Absent'>;
   votetopicid: number;
   discussiontopicid: number;
