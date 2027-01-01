@@ -13,6 +13,7 @@ export function VoteRecordEntry({ legislatorid, forumusername, selectedChoice }:
   return (
     <tr className="align-top border-b border-border-subtle">
       <td className="align-middle text-center px-3 py-2.5">{forumusername}</td>
+      <td className="align-middle text-center px-3 py-2.5">{legislatorid}</td>
       <td className="align-middle text-center px-3 py-2.5"><input type="radio" id={`${legislatorid}-aye`} name={fieldName} value="Aye" defaultChecked={selectedChoice === 'Aye'} required /></td>
       <td className="align-middle text-center px-3 py-2.5"><input type="radio" id={`${legislatorid}-nay`} name={fieldName} value="Nay" defaultChecked={selectedChoice === 'Nay'} required /></td>
       <td className="align-middle text-center px-3 py-2.5"><input type="radio" id={`${legislatorid}-abstain`} name={fieldName} value="Abstain" defaultChecked={selectedChoice === 'Abstain'} required /></td>
