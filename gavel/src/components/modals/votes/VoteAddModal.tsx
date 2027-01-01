@@ -5,7 +5,7 @@ import { Select } from '@/components/fields/Select';
 import { PrimaryButton } from '@/components/buttons/PrimaryButton';
 import { SecondaryButton } from '@/components/buttons/SecondaryButton';
 import { X } from 'lucide-react';
-import { addVote, getAddLegislatorsList } from '@/features/votes/addVote';
+import { addVote, getLegislatorsList } from '@/features/votes/addVote';
 import { LoadingOverlay } from '@/interface/layout/LoadingOverlay';
 import { ErrorOverlay } from '@/interface/layout/ErrorOverlay';
 import { SuccessOverlay } from '@/interface/layout/SuccessOverlay';
@@ -55,7 +55,7 @@ export function VoteAddModal({ onRefresh }: VoteAddModalProps) {
       setSuccess(false);
 
       try {
-        const options = await getAddLegislatorsList();
+        const options = await getLegislatorsList();
         if (cancelled) return;
 
         if (!options) {
