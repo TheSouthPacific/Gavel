@@ -10,6 +10,7 @@ import { LoadingOverlay } from '@/interface/layout/LoadingOverlay';
 import { ErrorOverlay } from '@/interface/layout/ErrorOverlay';
 import { SuccessOverlay } from '@/interface/layout/SuccessOverlay';
 import type { SelectOptionProps } from '@/components/fields/Select';
+import { VotesRecordsTable } from '@/components/tables/votes/VotesRecordsTable';
 
 interface VoteAddModalProps {
   onRefresh: () => void;
@@ -22,9 +23,9 @@ export function VoteAddModal({ onRefresh }: VoteAddModalProps) {
   const [voteTitle, setVoteTitle] = useState("");
   const [voteStart, setVoteStart] = useState("");
   const [voteEnd, setVoteEnd] = useState("");
-  const [voteAyes, setVoteAyes] = useState<SelectOptionProps[]>([]);
-  const [voteNays, setVoteNays] = useState<SelectOptionProps[]>([]);
-  const [voteAbstains, setVoteAbstains] = useState<SelectOptionProps[]>([]);
+  const [, setVoteAyes] = useState<SelectOptionProps[]>([]);
+  const [, setVoteNays] = useState<SelectOptionProps[]>([]);
+  const [, setVoteAbstains] = useState<SelectOptionProps[]>([]);
   const [voteVoteTopic, setVoteVoteTopic] = useState(0);
   const [voteDiscussionTopic, setVoteDiscussionTopic] = useState(0);
   const [loading, setLoading] = useState(false);
@@ -192,29 +193,20 @@ export function VoteAddModal({ onRefresh }: VoteAddModalProps) {
               <div className="grid gap-4 sm:grid-cols-2">
                 <div className="grid gap-1.5">
                   <Label text="Start" htmlFor="addVoteStart" />
-                  <Field name="addVoteStart" id="addVoteStart" title="Please provide a start date and time (IN UTC!)" required type="datetime-local" value={voteStart} onChange={(e) => setVoteStart(e.target.value)} />
+                  <Field name="addVoteStart" id="addVoteStart" title="Please provide a start date and time" required type="datetime-local" value={voteStart} onChange={(e) => setVoteStart(e.target.value)} />
                 </div>
                 <div className="grid gap-1.5">
                   <Label text="End" htmlFor="addVoteEnd" />
-                  <Field name="addVoteEnd" id="addVoteEnd" title="Please provide a end date and time (IN UTC!)" required type="datetime-local" value={voteEnd} onChange={(e) => setVoteEnd(e.target.value)} />
+                  <Field name="addVoteEnd" id="addVoteEnd" title="Please provide a end date and time" required type="datetime-local" value={voteEnd} onChange={(e) => setVoteEnd(e.target.value)} />
                 </div>
               </div>
             </fieldset>
 
             <fieldset className="grid gap-3">
-              <legend className="mb-1 text-sm font-semibold text-black">Vote totals</legend>
-              <div className="grid gap-3 sm:grid-cols-3">
+              <legend className="mb-1 text-sm font-semibold text-black">Vote records</legend>
+              <div className="grid gap-3 sm:grid-cols-1">
                 <div className="grid gap-1.5">
-                  <Label text="Vote ayes" htmlFor="addVoteAyes" />
-                  <Select name="addVoteAyes" id="addVoteAyes" multiple options={voteAyes}></Select>
-                </div>
-                <div className="grid gap-1.5">
-                  <Label text="Vote nays" htmlFor="addVoteNays" />
-                  <Select name="addVoteNays" id="addVoteNays" multiple options={voteNays}></Select>
-                </div>
-                <div className="grid gap-1.5">
-                  <Label text="Vote abstains" htmlFor="addVoteAbstains" />
-                  <Select name="addVoteAbstains" id="addVoteAbstains" multiple options={voteAbstains}></Select>
+                  <VotesRecordsTable />
                 </div>
               </div>
             </fieldset>
