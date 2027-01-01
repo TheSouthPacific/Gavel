@@ -10,6 +10,8 @@ import { LoadingOverlay } from '@/interface/layout/LoadingOverlay';
 import { ErrorOverlay } from '@/interface/layout/ErrorOverlay';
 import { SuccessOverlay } from '@/interface/layout/SuccessOverlay';
 import { formatTimestampLocalValue } from '@/utilities/votesUtilities';
+import { VotesRecordsTable } from '@/components/tables/votes/VotesRecordsTable';
+import type { VoteChoice } from '@/utilities/votesUtilities';
 
 interface VoteEditModalProps {
   id: string | null;
@@ -24,11 +26,7 @@ export function VoteEditModal({ id, onClose, onRefresh }: VoteEditModalProps) {
   const [voteTitle, setVoteTitle] = useState("");
   const [voteStart, setVoteStart] = useState("");
   const [voteEnd, setVoteEnd] = useState("");
-  const [voteTurnout, setVoteTurnout] = useState(0);
-  const [voteAbsent, setVoteAbsent] = useState(0);
-  const [voteAbstain, setVoteAbstain] = useState(0);
-  const [voteAye, setVoteAye] = useState(0);
-  const [voteNay, setVoteNay] = useState(0);
+  const [voteRecords, setVoteRecords] = useState<Record<string, VoteChoice>>({});
   const [voteTheCakeistsTurnout, setVoteTheCakeistsTurnout] = useState(0);
   const [voteThePieistsTurnout, setVoteThePieistsTurnout] = useState(0);
   const [voteTheIceCreamistsTurnout, setVoteTheIceCreamistsTurnout] = useState(0);
@@ -47,11 +45,7 @@ export function VoteEditModal({ id, onClose, onRefresh }: VoteEditModalProps) {
     setVoteTitle("");
     setVoteStart("");
     setVoteEnd("");
-    setVoteTurnout(0);
-    setVoteAbsent(0);
-    setVoteAbstain(0);
-    setVoteAye(0);
-    setVoteNay(0);
+    setVoteRecords({});
     setVoteTheCakeistsTurnout(0);
     setVoteThePieistsTurnout(0);
     setVoteTheIceCreamistsTurnout(0);
@@ -97,11 +91,7 @@ export function VoteEditModal({ id, onClose, onRefresh }: VoteEditModalProps) {
         setVoteTitle(vote.title);
         setVoteStart(formatTimestampLocalValue(vote.start));
         setVoteEnd(formatTimestampLocalValue(vote.end));
-        setVoteTurnout(vote.turnout);
-        setVoteAbsent(vote.absent);
-        setVoteAbstain(vote.abstain);
-        setVoteAye(vote.aye);
-        setVoteNay(vote.nay);
+        setVoteRecords(vote.records ?? {});
         setVoteTheCakeistsTurnout(vote.thecakeiststurnout);
         setVoteThePieistsTurnout(vote.thepieiststurnout);
         setVoteTheIceCreamistsTurnout(vote.theicecreamiststurnout);
@@ -229,20 +219,15 @@ export function VoteEditModal({ id, onClose, onRefresh }: VoteEditModalProps) {
             </fieldset>
 
             <fieldset className="grid gap-3">
-              <legend className="mb-1 text-sm font-semibold text-black">Vote totals</legend>
-              <div className="grid gap-3 sm:grid-cols-5"> {[
-                { label: 'Turnout', name: 'editVoteTurnout', id: 'editVoteTurnout', value: voteTurnout, setValue: setVoteTurnout },
-                { label: 'Absent', name: 'editVoteAbsent', id: 'editVoteAbsent', value: voteAbsent, setValue: setVoteAbsent },
-                { label: 'Abstain', name: 'editVoteAbstain', id: 'editVoteAbstain', value: voteAbstain, setValue: setVoteAbstain },
-                { label: 'Aye', name: 'editVoteAye', id: 'editVoteAye', value: voteAye, setValue: setVoteAye },
-                { label: 'Nay', name: 'editVoteNay', id: 'editVoteNay', value: voteNay, setValue: setVoteNay },
-                ].map((field) => (
-                  <div key={field.id} className="grid gap-1.5">
-                    <Label text={field.label} htmlFor={field.id} />
-                    <Field name={field.name} id={field.id} title="Please provide a value" required type="integer" min="0" step="1" value={field.value.toString()} onChange={(e) => field.setValue(Number(e.target.value))} />
-                  </div>
-                ))}
+              <legend className="mb-1 text-sm font-semibold text-black">Vote records</legend>
+              <div className="grid gap-3 sm:grid-cols-1">
+                <div className="grid gap-1.5">
+                  <VotesRecordsTable records={voteRecords} />
+                </div>
               </div>
+            </fieldset>
+
+            <fieldset className="grid gap-3">
               <legend className="mb-1 text-sm font-semibold text-black">Caucus turnouts</legend>
               <div className="grid gap-3 sm:grid-cols-4"> {[
                 { label: 'The Cakeists', name: 'editVoteTheCakeistsTurnout', id: 'editVoteTheCakeistsTurnout', value: voteTheCakeistsTurnout, setValue: setVoteTheCakeistsTurnout },

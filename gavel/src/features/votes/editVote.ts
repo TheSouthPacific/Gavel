@@ -1,7 +1,9 @@
 import { doc, updateDoc, getDoc } from 'firebase/firestore';
 import { firestore } from '@/firebase';
-import { convertTimestampToDate, validateTimestamp, numberFromForm, titleFromForm, statusFromForm, typeFromForm } from '@/utilities/votesUtilities'
+import { convertTimestampToDate, validateTimestamp, numberFromForm, titleFromForm, statusFromForm, typeFromForm, voteRecordsFromForm, voteRecordsTotals } from '@/utilities/votesUtilities'
 import type { VoteEntryProps } from '@/components/entries/votes/VoteEntry';
+import { getAddLegislatorsList } from '@/features/votes/addVote';
+import type { VoteChoice } from '@/utilities/votesUtilities';
 
 interface editVoteProps {
   id: string
@@ -31,6 +33,7 @@ export async function getVote({ id }: editVoteProps): Promise<VoteEntryProps[]> 
       thepieiststurnout: data.thepieiststurnout ?? 0,
       theicecreamiststurnout: data.theicecreamiststurnout ?? 0,
       independentturnout: data.independentturnout ?? 0,
+      records: (data.records as Record<string, VoteChoice>) ?? {},
       votetopicid: data.votetopicid ?? 0,
       discussiontopicid: data.discussiontopicid ?? 0,
     },];
@@ -38,6 +41,12 @@ export async function getVote({ id }: editVoteProps): Promise<VoteEntryProps[]> 
 
 export async function editVote(formData: FormData, { id }: editVoteProps): Promise<void> {
   const voteRef = doc(firestore, 'votes', id);
+  const legislators = await getAddLegislatorsList();
+  const records = voteRecordsFromForm(
+    formData,
+    legislators.map((legislator) => legislator.legislatorid),
+  );
+  const totals = voteRecordsTotals(records);
 
   await updateDoc(voteRef, {
     id: id,
@@ -46,11 +55,12 @@ export async function editVote(formData: FormData, { id }: editVoteProps): Promi
     type: typeFromForm(formData, 'editVoteType'),
     start: validateTimestamp(formData.get('editVoteStart'), 'Start date'),
     end: validateTimestamp(formData.get('editVoteEnd'), 'End date'),
-    turnout: numberFromForm(formData, 'editVoteTurnout', 'Turnout'),
-    aye: numberFromForm(formData, 'editVoteAye', 'Aye'),
-    nay: numberFromForm(formData, 'editVoteNay', 'Nay'),
-    abstain: numberFromForm(formData, 'editVoteAbstain', 'Abstain'),
-    absent: numberFromForm(formData, 'editVoteAbsent', 'Absent'),
+    records,
+    turnout: totals.turnout,
+    aye: totals.aye,
+    nay: totals.nay,
+    abstain: totals.abstain,
+    absent: totals.absent,
     thecakeiststurnout: numberFromForm(formData, 'editVoteTheCakeistsTurnout', 'The Cakeists Turnout'),
     thepieiststurnout: numberFromForm(formData, 'editVoteThePieistsTurnout', 'The Pieists Turnout'),
     theicecreamiststurnout: numberFromForm(formData, 'editVoteTheIceCreamistsTurnout', 'The Ice Creamists Turnout'),

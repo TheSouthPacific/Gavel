@@ -3,11 +3,11 @@ import { getAddLegislatorsList } from '@/features/votes/addVote';
 import { VoteRecordEntry, type VoteRecordEntryProps } from '@/components/entries/votes/VoteRecordEntry';
 import { ErrorOverlay } from '@/interface/layout/ErrorOverlay';
 
-// interface VotesRecordsTableProps{
-  
-// }
+interface VotesRecordsTableProps {
+  records?: Record<string, 'Aye' | 'Nay' | 'Abstain' | 'Absent'>;
+}
 
-export function VotesRecordsTable() {
+export function VotesRecordsTable({ records = {} }: VotesRecordsTableProps) {
   const [legislators, setLegislators] = useState<VoteRecordEntryProps[]>([]);
   const [error, setError] = useState(false);
 
@@ -44,7 +44,11 @@ export function VotesRecordsTable() {
         </thead>
         <tbody className="divide-y divide-border-subtle align-top">
           {legislators.map((legislator) => (
-            <VoteRecordEntry key={legislator.forumusername} {...legislator} />
+            <VoteRecordEntry
+              key={legislator.legislatorid}
+              {...legislator}
+              selectedChoice={records[legislator.legislatorid]}
+            />
           ))}
         </tbody>
       </table>
