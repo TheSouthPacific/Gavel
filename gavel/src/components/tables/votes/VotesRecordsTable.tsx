@@ -1,13 +1,14 @@
 import { useEffect, useState } from 'react';
-import { getAddLegislatorsList } from '@/features/votes/addVote';
+import { getLegislatorsList } from '@/features/votes/addVote';
 import { VoteRecordEntry, type VoteRecordEntryProps } from '@/components/entries/votes/VoteRecordEntry';
 import { ErrorOverlay } from '@/interface/layout/ErrorOverlay';
 
 interface VotesRecordsTableProps {
   records?: Record<string, 'Aye' | 'Nay' | 'Abstain' | 'Absent'>;
+  readOnly?: boolean;
 }
 
-export function VotesRecordsTable({ records = {} }: VotesRecordsTableProps) {
+export function VotesRecordsTable({ records = {}, readOnly = false }: VotesRecordsTableProps) {
   const [legislators, setLegislators] = useState<VoteRecordEntryProps[]>([]);
   const [error, setError] = useState(false);
 
@@ -15,7 +16,7 @@ export function VotesRecordsTable({ records = {} }: VotesRecordsTableProps) {
     async function fetchLegislators() {
       try {
         console.log("Fetching legislators");
-        const data = await getAddLegislatorsList();
+        const data = await getLegislatorsList();
         setLegislators(data);
       } catch (err) {
         console.error("There was an error fetching legislators:", err);
@@ -45,7 +46,7 @@ export function VotesRecordsTable({ records = {} }: VotesRecordsTableProps) {
         </thead>
         <tbody className="divide-y divide-border-subtle align-top">
           {legislators.map((legislator) => (
-            <VoteRecordEntry key={legislator.legislatorid} {...legislator} selectedChoice={records[legislator.legislatorid]}/>
+            <VoteRecordEntry key={legislator.legislatorid} {...legislator} selectedChoice={records[legislator.legislatorid]} readOnly={readOnly}/>
           ))}
         </tbody>
       </table>

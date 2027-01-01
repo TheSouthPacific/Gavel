@@ -2,7 +2,7 @@ import { doc, updateDoc, getDoc } from 'firebase/firestore';
 import { firestore } from '@/firebase';
 import { convertTimestampToDate, validateTimestamp, numberFromForm, titleFromForm, statusFromForm, typeFromForm, voteRecordsFromForm, voteRecordsTotals, voteCaucusesValues } from '@/utilities/votesUtilities'
 import type { VoteEntryProps } from '@/components/entries/votes/VoteEntry';
-import { getAddLegislatorsList } from '@/features/votes/addVote';
+import { getLegislatorsList } from '@/features/votes/addVote';
 import type { VoteChoice } from '@/utilities/votesUtilities';
 
 interface editVoteProps {
@@ -41,7 +41,7 @@ export async function getVote({ id }: editVoteProps): Promise<VoteEntryProps[]> 
 
 export async function editVote(formData: FormData, { id }: editVoteProps): Promise<void> {
   const voteRef = doc(firestore, 'votes', id);
-  const legislators = await getAddLegislatorsList();
+  const legislators = await getLegislatorsList();
   const records = voteRecordsFromForm(formData, legislators.map((legislator) => legislator.legislatorid));
   const totals = voteRecordsTotals(records);
   const caucuses = await voteCaucusesValues(records);

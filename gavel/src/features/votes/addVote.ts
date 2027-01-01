@@ -14,7 +14,7 @@ export async function addVote(formData: FormData): Promise<void> {
   }
 
   const voteRef = doc(firestore, 'votes', voteID);
-  const legislators = await getAddLegislatorsList();
+  const legislators = await getLegislatorsList();
   const records = voteRecordsFromForm(formData, legislators.map((legislator) => legislator.legislatorid));
   const totals = voteRecordsTotals(records);
   const caucuses = await voteCaucusesValues(records);
@@ -41,7 +41,7 @@ export async function addVote(formData: FormData): Promise<void> {
   });
 }
 
-export async function getAddLegislatorsList(): Promise<VoteRecordEntryProps[]> {
+export async function getLegislatorsList(): Promise<VoteRecordEntryProps[]> {
   const querySnapshot = await getDocs(collection(firestore, 'legislators'));
 
   return querySnapshot.docs
